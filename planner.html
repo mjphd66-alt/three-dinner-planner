@@ -20,7 +20,7 @@
 <div id="rows"></div><button type="button" id="another">+ Ingredient</button>
 <button class="primary">Use this dinner</button><p role="status" id="problem"></p></form></details><button id="undo" hidden>Undo dinner change</button><div id="meals"></div><small>Quantities are estimates. Water, oil and seasoning are pantry staples. Adjust portions and textures for your household.</small></section>
 <aside id="list"><div class="row"><h2>Shopping list</h2><button onclick="window.print()">Print</button></div><small id="count"></small><div id="delta" role="status"></div><p id="guide">Enter what you have in the same units as the recipe. Check a row once you have enough.</p><div class="stock stockhead"><span>Still to buy</span><span>At home</span></div><div id="items"></div><button class="primary" id="copy">Copy remaining list</button><div role="status" id="notice"></div></aside></div>
-<div class="invite"><b>Already shopped?</b> <a href="https://supper-swap-three.mattejay128.chatgpt.site/grocery-feedback" target="_blank" rel="noopener noreferrer">Give feedback on the grocery list</a><br><small>Optional for adults. Opens a separate site. No list or recipes are sent.</small></div><div class="sharing">
+<div class="invite"><b>Already shopped?</b> <a href="feedback.html" target="_blank" rel="noopener noreferrer">Give feedback on the grocery list</a><br><small>Optional for adults. Opens a new tab. No list or recipes are sent.</small></div><div class="sharing">
 <button type="button" id="copyDemo">Copy sample link</button>
 <span id="copyResult" role="status"></span>
 <small>Share the original three dinners. Your changes and pantry stay private.</small>
@@ -29,6 +29,7 @@
 <a href="https://github.com/mjphd66-alt/three-dinner-planner/issues/new?template=planner.yml" target="_blank" rel="noopener noreferrer">Report a technical issue on GitHub (public)</a></details>
 </div>
 <script>
+if(location.protocol==='file:')document.querySelector('.invite a').href='https://mjphd66-alt.github.io/three-dinner-planner/feedback.html'
 document.getElementById('copyDemo').addEventListener('click',async()=>{
  const link='https://mjphd66-alt.github.io/three-dinner-planner/planner.html?menu=seven'
  const status=document.getElementById('copyResult')

@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Grocery run feedback · Supper Swap</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:630px;padding:24px 18px 60px;color:#173c31;background:#fcfbf5;font:17px/1.42 system-ui}
+header{border-bottom:1px solid #bacabf;padding-bottom:16px;font:bold 22px Georgia}a{color:#81341c}header a{color:#173c31;text-decoration:none}
+h1,h2{font-family:Georgia;letter-spacing:-.03em;line-height:1.05}h1{font-size:clamp(37px,7vw,54px);margin:30px 0 12px}p{margin:10px 0 18px}small{display:block;font-size:15px}
+fieldset{min-width:0;padding:0;margin:26px 0;border:none}legend{font-weight:700;font-size:18px;margin-bottom:7px;padding:0}
+label{background:white;cursor:pointer;border:1px solid #bbcabb;border-radius:13px;display:flex;align-items:center;padding:11px 14px;margin-bottom:7px;gap:10px}
+input{margin:0;accent-color:#194634;flex:none;width:19px;height:19px}label:has(input:checked){background:#e6efd9;border-color:#397044}
+button{font:inherit;background:#193e32;color:white;border-radius:24px;padding:11px 20px;border:0;cursor:pointer;margin-top:14px}button:disabled{opacity:.6}
+#msg:not(:empty){background:#ffe5bc;border-radius:12px;padding:16px;margin:14px 0}#thanks{padding:22px;background:#eaf2db;margin-top:24px;border-radius:18px}
+</style>
+<header><a href="index.html">✳ Supper Swap</a></header>
+<main><h1>How did shopping go?</h1><p>Optional feedback for adults. Four questions, no sign-in. This is not an order.</p>
+<noscript>JavaScript is off. <a href="https://supper-swap-three.mattejay128.chatgpt.site/grocery-feedback" rel="noreferrer">Use the separate no-script form</a>.</noscript>
+<form hidden id="trip" method="post">
+<fieldset><legend>Did you take this grocery list shopping?</legend><label><input required type="radio" name="trip" value="used">Yes, I used it as written.</label><label><input required type="radio" name="trip" value="edited">Yes, after I corrected the list.</label><label><input required type="radio" name="trip" value="skipped">I went shopping without it.</label><label><input required type="radio" name="trip" value="waiting">I haven’t been shopping yet.</label></fieldset><fieldset><legend>What would you change first?</legend><label><input required type="radio" name="barrier" value="none">It worked for me.</label><label><input required type="radio" name="barrier" value="taste">More meals my household likes.</label><label><input required type="radio" name="barrier" value="size">More accurate amounts and pack sizes.</label><label><input required type="radio" name="barrier" value="work">Less time entering food or cooking.</label><label><input required type="radio" name="barrier" value="other">Something else.</label></fieldset><fieldset><legend>Have you paid for meal planning in the past three months?</legend><label><input required type="radio" name="past" value="yes">Yes</label><label><input required type="radio" name="past" value="no">No</label><label><input required type="radio" name="past" value="skip">Prefer not to say</label></fieldset><fieldset><legend>Would you pay $5 once for a four-week offline planner with 20 dinners and adjustable lists?</legend><label><input required type="radio" name="price" value="no">No</label><label><input required type="radio" name="price" value="maybe">Maybe</label><label><input required type="radio" name="price" value="yes">Yes</label><label><input required type="radio" name="price" value="skip">Prefer not to say</label></fieldset>
+<small>Only your four choices and a random code to prevent duplicate retries go to Supper Swap on chatgpt.site. We don’t ask for contact details or send your recipes or pantry. Your draft stays in this tab until you close it or send it.</small>
+<button id="send">Send feedback</button>
+<div id="msg" role="status"></div></form>
+<section id="thanks" hidden tabindex="-1"><h2>Thanks for sharing.</h2>Your answers were received. No order was placed.</section>
+<p><a href="index.html">Back to the free three-dinner plan</a></p></main>
+<script>
+const form=document.getElementById('trip'), msg=document.getElementById('msg'), button=document.getElementById('send'), thanks=document.getElementById('thanks')
+const fields=['trip','barrier','past','price'], key='groceryDraft1'
+let ticket, busy=false
+function finish(){form.hidden=true;thanks.hidden=false;thanks.focus()}
+function remember(){
+ try{sessionStorage.setItem(key,JSON.stringify({ticket,answers:Object.fromEntries(new FormData(form))}))}catch{}
+}
+try{
+ const draft=JSON.parse(sessionStorage.getItem(key))
+ if(draft?.sent)finish()
+ else if(draft?.answers){
+  for(const k of fields)if(draft.answers[k])form.elements[k].value=draft.answers[k]
+  ticket=draft.ticket
+ }
+}catch{}
+if(thanks.hidden)form.hidden=false
+form.onchange=()=>{ticket=undefined;msg.textContent='';remember()}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ if(busy||!thanks.hidden)return
+ if(location.protocol!=='https:'){
+  msg.textContent='Sending requires the online form. Your answers have not been sent. '
+  const a=document.createElement('a');a.href='https://mjphd66-alt.github.io/three-dinner-planner/feedback.html';a.target='_blank';a.rel='noreferrer';a.textContent='Open online';msg.append(a);return
+ }
+ busy=true;button.disabled=true;msg.textContent='Sending…'
+ const timer=new AbortController(), timeout=setTimeout(()=>timer.abort(),12000)
+ try{
+  ticket=ticket||crypto.randomUUID()
+  remember()
+  const body=new URLSearchParams(new FormData(form))
+  body.set('ticket',ticket)
+  for(const f of form.querySelectorAll('fieldset'))f.disabled=true
+  const res=await fetch('https://supper-swap-three.mattejay128.chatgpt.site/api/free-trip',{
+   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:timer.signal,body
+  })
+  if(res.status!==204)throw Error()
+  try{sessionStorage.setItem(key,JSON.stringify({sent:true}))}catch{}
+  finish()
+ }catch{
+  msg.textContent='We couldn’t confirm delivery. Keep this tab open and try again later. Your choices are still here. We won’t retry automatically.'
+  button.textContent='Try again'
+ }finally{
+  clearTimeout(timeout);busy=false;button.disabled=false
+  for(const f of form.querySelectorAll('fieldset'))f.disabled=false
+ }
+}
+</script></html>
