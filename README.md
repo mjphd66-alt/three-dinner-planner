@@ -12,6 +12,8 @@ Quantities are estimates. A shorter list can still cost more. The planner does n
 
 ### Offline and privacy
 
+[Get the free offline kit (ZIP)](https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.0.0/Three-Dinners-offline.zip). Unzip the folder, open index.html and keep the PDF for printing. The download contains the original example without your changes. GitHub provides an aggregate count of downloads.
+
 Save [planner.html](https://mjphd66-alt.github.io/three-dinner-planner/planner.html) and open it in a browser. Your menu, pantry and recipe entries stay in local browser storage. The sample and your own plan have separate storage. Use **Reset menu** to clear the currently selected workspace. The planner has no accounts or analytics scripts.
 
 [Optional grocery-run feedback for adults](https://mjphd66-alt.github.io/three-dinner-planner/feedback.html) opens in a new tab. Sending requires an internet connection. When you press **Send feedback**, the form sends four choices and a random retry code to Supper Swap on chatgpt.site. Your recipes and grocery list stay on your device. If delivery cannot be confirmed, keep the tab open and retry later.
