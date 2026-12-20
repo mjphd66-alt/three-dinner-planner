@@ -1,0 +1,17 @@
+# Three dinners, seven ingredients
+
+Plan three weeknight dinners for two, four or six people. Start with chicken tacos, black bean rice bowls and cheesy bean folds. See what you need to buy after you count what’s already in your kitchen.
+
+**[Adjust the example](https://mjphd66-alt.github.io/three-dinner-planner/planner.html?menu=seven)** · [Start your own menu](https://mjphd66-alt.github.io/three-dinner-planner/planner.html) · [Print the one-page grocery list](https://mjphd66-alt.github.io/three-dinner-planner/Three-Dinners-QR.pdf)
+
+### Try it with a real pack
+
+With four servings, the example needs 16 tortillas. If you have 6 at home and the store sells packs of 10, one pack covers the three dinners. Change a dinner and compare how many tortillas will be left before you buy.
+
+Quantities are estimates. A shorter list can still cost more. The planner does not check allergies or medical diets.
+
+### Offline and privacy
+
+Save [planner.html](https://mjphd66-alt.github.io/three-dinner-planner/planner.html) and open it in a browser. Your menu, pantry and recipe entries stay in local browser storage. The sample and your own plan have separate storage. Use **Reset menu** to clear the currently selected workspace. The planner has no accounts or analytics scripts.
+
+[Optional grocery-run feedback for adults](https://supper-swap-three.mattejay128.chatgpt.site/grocery-feedback) opens a separate site. It does not receive your shopping list or recipes. Only the answers you choose to submit are counted.
