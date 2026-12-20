@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Plan family dinners, swap a meal and subtract what’s already in the kitchen. Copy only what you still need to buy."><title>Free Family Dinner Planner · Supper Swap</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcfbf5;color:#16382f;font:16px/1.45 system-ui}header,main,footer{max-width:1120px;margin:auto;padding:20px 4%}header,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #cdd8cd}strong,h1,h2,h3{font-family:Georgia,serif;line-height:1.05}strong{font-size:26px;letter-spacing:-1px}h1{font-size:clamp(44px,6vw,78px);letter-spacing:-.055em;margin:24px 0 16px}em{color:#b53219}h2{font-size:30px;margin:15px 0}h3{font-size:23px;margin:7px 0}p{margin:10px 0 18px}small,footer{font-size:14px}small{font-weight:650;color:#496057}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #acbdb0;background:white;padding:9px 14px;border-radius:24px;min-height:44px}button:hover{background:#ffdfa4}button:disabled{opacity:.45}button.primary{background:#183e31;color:white}button.primary:hover{background:#335844}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:start;margin-top:28px}article{border-top:1px solid #b9cabf;padding:18px 0}aside{background:#eef2dd;padding:18px 24px;border-radius:18px}label{display:block;padding:9px 0;border-bottom:1px dotted #adbb9f;cursor:pointer}input{width:19px;height:19px;accent-color:#285541;vertical-align:middle;margin:0 10px 2px 0}input:checked+span{text-decoration:line-through;opacity:.6}summary{cursor:pointer;font-weight:650;margin-top:10px}svg{width:80px;flex-shrink:0}.fill{flex:1}.row{flex-wrap:wrap}#delta{color:#72381e;font-size:15px;margin:14px 0}form{margin-top:24px;padding:24px;background:#ffe1bd;border-radius:18px}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M2 2L8 9L14 2' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px;max-width:100%}form select{display:block;margin-top:8px;width:100%}form label{border:0}footer{padding-bottom:48px}#copy{margin-top:15px}a{color:inherit} @media(max-width:720px){.grid{grid-template-columns:1fr;gap:12px}svg{width:52px}.top{gap:7px}h3{font-size:20px}#people{font-size:15px}.grid h2{font-size:25px}header strong{font-size:22px}button{padding:8px 11px}main{padding-top:4px}}@media print{form,button,footer,header a,#delta,svg{display:none}h1{font-size:32px}.grid{grid-template-columns:1fr 1fr}article,aside{padding:6px}body{font-size:14px}}
+#edit{margin-bottom:18px}#recipe{margin:10px 0;padding:14px;background:#e5eee1}input:not([type=checkbox]){width:100%;height:44px;font:inherit;border:1px solid #819789;border-radius:10px;padding:6px;margin:4px 0}.line{display:grid;grid-template-columns:75px minmax(0,1fr) 42px;align-items:center;gap:5px;margin:10px 0}.line select{width:100%;margin:0;padding-left:7px}.line button{padding:0}.line input[type=text]{grid-column:1/-1}#pack{padding:22px;border:2px solid #b7c8b8;border-radius:16px;margin:26px 0}#pack form{padding:0;background:none}article select{width:100%;margin-top:12px}#edit summary{color:#973113;text-decoration:underline}h3,aside{overflow-wrap:anywhere} @media print{#edit,#pack,article select{display:none}}
+
+.stock{display:grid;grid-template-columns:minmax(0,1fr) 76px;align-items:center;gap:12px;border-bottom:1px dotted #9cae8a}.stock label{border:none}.stock input[type=number]{text-align:center;padding:3px}.stock small{display:block;margin-left:29px;font-weight:400}.stock input:focus{outline:2px solid #116748}.stockhead{font-weight:700;font-size:14px}.stockhead span:last-child{text-align:center}#undo{margin:10px 0}#list{scroll-margin-top:10px}#delta:empty{display:none}@media print{.stock{display:block}.stock input[type=number],.stockhead,.stock.covered,#guide{display:none}}
+.intro{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:32px;margin:18px 0 30px}.intro>div{min-width:0}.intro p{max-width:440px}.intro h1{font-size:clamp(40px,5.7vw,66px);margin:8px 0 15px}.intro a{font-weight:600}.shortcut{padding:18px 22px;background:#ffe4bd;border-radius:18px;overflow-wrap:anywhere}.shortcut h2{margin:12px 0 6px}.shortcut p{margin:6px 0}.shortcut select{background-color:#fff9ea;border:1px solid #d9ae70;font-size:14px}.shortcut small{letter-spacing:.08em;color:#764220}.shortcut button{margin:12px 6px 0 0}#diff{font-size:15px;line-height:1.5}.nonew{font-weight:600;margin-top:5px}#diff b{color:#813713;margin-right:4px}#result:not(:empty){margin-top:12px;border-top:1px solid #cead78;padding-top:8px}.grid{margin-top:8px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}article select{font-size:15px;color:#274c40;background-color:transparent;border-color:#c9d5cc}article{padding:14px 0}.stock small:empty{display:none}.stock label{padding:13px 0}.stock input[type=number]{font-variant-numeric:tabular-nums}#count{background:#d9e6b5;padding:4px 10px;border-radius:14px}#guide{font-size:15px;margin:16px 0}#meals{scroll-margin-top:12px}#notice{overflow-wrap:anywhere}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #bb3e14;outline-offset:2px}
+@media(max-width:780px){.grid,.intro{grid-template-columns:minmax(0,1fr);gap:18px}.intro{margin:16px 0}.intro h1{font-size:clamp(38px,9vw,52px)}.shortcut{padding:16px}.shortcut h2{font-size:26px}.shortcut small{font-size:13px}.shortcut select{font-size:16px;padding-left:10px}.intro a{font-size:15px}aside{padding:16px}}@media print{.intro{display:block;margin:0}.intro h1{font-size:26px}.intro p,.intro a,.shortcut,#notice,#result{display:none}.grid{grid-template-columns:1fr 1fr;gap:20px}article{break-inside:avoid}article details summary{display:none}.stock label{padding:5px 0}}#sizes{border-top:1px solid #dab68d;margin-top:12px}#sizes summary{color:#78320f}.sizefields{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px}.sizefields label{font-weight:600;border:none}.sizefields select,.sizefields input[type=number]{border-radius:10px;margin:5px 0 0;width:100%;border:1px solid #c5895c;background-color:white;font-size:16px;min-height:44px;font-weight:400}#amounts{font-size:15px}#amounts p{padding:7px 0;border-top:1px dashed #ceaa7b}</style>
+<header><strong>✳ Supper Swap</strong><a href="#list">Shopping list</a></header><main>
+<section class="intro"><div><h1>Three dinners.<br><em>One shopping list.</em></h1>
+<p>Keep the dinners everyone likes. Swap one meal to shorten your shopping list.</p><a href="#meals">See dinners</a>　<a href="#list">Use what’s at home</a><p><a href="index.html">Print the sample menu</a></p></div>
+<div class="shortcut"><div class="row"><small>SHORTEN MY LIST</small><select aria-label="Which night can change?" id="flex"><option value="all">Any night</option><option value="0">Night 1 only</option><option value="1">Night 2 only</option><option value="2">Night 3 only</option></select></div>
+<h2 id="hint"></h2><p id="idea"></p><div id="diff"></div><details id="sizes"><summary>How much will be left?</summary><p>Pick one ingredient. Use your pack size and the same units as the list. We subtract what you have at home.</p><div class="sizefields"><label>Ingredient<select id="food"></select></label><label>Per pack<input id="size" type="number" inputmode="decimal" min="0.01" max="99999" step="0.01" placeholder="Size"></label></div><div id="amounts" role="status"></div></details><button id="accept" class="primary">Use this swap</button><button id="back" hidden>Undo</button><div id="result" role="status"></div></div></section>
+<div class="grid"><section><div class="row"><h2>Your dinners</h2><select id="people" aria-label="Servings per night"><option value="2">2 servings</option><option value="4" selected>4 servings</option><option value="6">6 servings</option></select></div>
+<details id="edit"><summary>Add your own dinner</summary>
+<form id="recipe"><h3>What’s already a hit?</h3>
+<label>Dinner name<input type="text" id="dish" required maxlength="52" placeholder="Friday burritos"></label>
+<label>Replace<select id="night"></select></label>
+<p>Enter ingredients for <b id="serves"></b> servings. Pick a matching item to combine quantities, or add a new one with its unit.</p>
+<div id="rows"></div><button type="button" id="another">+ Ingredient</button>
+<button class="primary">Use this dinner</button><p role="status" id="problem"></p></form></details><button id="undo" hidden>Undo dinner change</button><div id="meals"></div><small>Quantities are estimates. Water, oil and seasoning are pantry staples. Adjust portions and textures for your household.</small></section>
+<aside id="list"><div class="row"><h2>Shopping list</h2><button onclick="window.print()">Print</button></div><small id="count"></small><div id="delta" role="status"></div><p id="guide">Enter what you have in the same units as the recipe. Check a row once you have enough.</p><div class="stock stockhead"><span>Still to buy</span><span>At home</span></div><div id="items"></div><button class="primary" id="copy">Copy remaining list</button><div role="status" id="notice"></div></aside></div>
+<p><a href="index.html">See the seven-ingredient menu</a> · <a href="planner.html" download>Save a copy for offline use</a></p></main><footer>For household planning only. No allergy screening or medical meal plans. This page works without a server. Your choices stay in this browser. <button id="reset">Reset menu</button></footer>
+<script>
+const $=id=>document.getElementById(id)
+const units=['tortillas','oz cooked chicken','cups shredded cheese','cups corn','cups cooked rice','cups drained black beans','cups salsa','oz dry pasta','cups tomato sauce','cups peas','eggs','cups diced peppers']
+const dishes=[
+['Chicken tacos','10 min',{0:4,1:6,2:.5,3:.5},'Warm the tortillas, cooked chicken and corn. Put the cheese in a separate bowl. Let everyone build their own tacos.','#efb942'],
+['Black bean rice bowls','12 min',{4:2,5:1,3:.5,6:.5},'Warm the beans, rice and corn. Keep a scoop of plain rice aside. Spoon salsa over individual bowls at the table.','#a54829'],
+['Tomato pasta & peas','20 min',{7:6,8:1,9:1,2:.5},'Boil pasta according to the package. Cook peas separately. Warm sauce, reserve some plain noodles, then toss the rest and top with cheese.','#dd4f2a'],
+['Cheesy bean folds','15 min',{0:4,2:1,5:1,6:.5},'Mash beans lightly. Fill tortillas with cheese and beans, fold and toast in a skillet until hot and melted. Serve salsa separately.','#e4a337'],
+['Chicken rice skillets','15 min',{4:2,1:6,9:.5,11:.5},'Soften peppers and peas in a little oil. Heat cooked chicken and rice separately, then combine at the table.','#649256'],
+['Pepper egg wraps','15 min',{10:4,11:.5,2:.5,0:2},'Soften the peppers. Scramble eggs until fully set. Warm tortillas, then fill with eggs, cheese and optional peppers.','#f8c942'],
+['Corn & pea pasta','18 min',{7:6,3:.5,9:.5,2:.5},'Boil pasta as directed. Cook peas and corn separately. Toss noodles with a splash of pasta water and cheese. Offer vegetables on the side.','#82a660']]
+//EXTRA
+const demo=new URLSearchParams(location.search).get('menu')==='seven', storageKey=demo?'threeDinnersSample1':'threeDinnersPlan1';const weeks=[demo?[0,1,3]:[0,1,2]],base=dishes.length,unitBase=units.length
+let previous=null,pantry={},bins={}
+let week=0,plan=[...weeks[0]],done={},n=4,sent=false
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function row(){
+let line=document.createElement('div');line.className='line'
+line.innerHTML='<input aria-label="Quantity" type="number" required min="0.01" max="999" step="0.01" placeholder="Qty"><select aria-label="Ingredient"><option value="">New item</option>'+units.map((u,i)=>'<option value="'+i+'">'+esc(u)+'</option>').join('')+'</select><button aria-label="Remove ingredient" type="button">×</button><input type="text" aria-label="New ingredient including unit" maxlength="48" required placeholder="e.g. cups diced onion">'
+let other=line.lastChild,sel=line.children[1];sel.onchange=()=>{other.hidden=other.disabled=sel.value!==''};line.children[2].onclick=()=>line.remove();$('rows').append(line)
+}
+$('another').onclick=row
+$('recipe').onsubmit=e=>{
+e.preventDefault();let old=totals(),name=$('dish').value.trim(),ing={},u=[...units];$('problem').textContent='Enter a name and at least one complete ingredient.'
+if(!name||!$('rows').children.length)return
+for(let line of $('rows').children){let [amount,sel,btn,other]=line.children,key=sel.value
+if(key===''){let item=other.value.trim();if(!item)return;key=u.findIndex(v=>v.toLowerCase()===item.toLowerCase());if(key<0)key=u.push(item)-1}
+ing[key]=(ing[key]||0)+Number(amount.value)*2/n}
+units.splice(0,units.length,...u);dishes.push([name,'Family favorite',ing,'Use your own cooking method. Quantities scale with the servings you choose.','#f29b58'])
+previous=[...plan];plan[+$('night').value]=dishes.length-1;$('edit').open=false;$('dish').value='';$('problem').textContent='';render(old);$('rows').replaceChildren();row()
+}
+function change(j,i){previous=[...plan];let old=totals();plan[j]=+i;render(old)}
+function chooseWeek(i){$('flex').value='all';previous=null;weeks[week]=[...plan];bins[week]=pantry;week=+i;plan=[...weeks[week]];pantry=bins[week]||{};done={};render()}
+
+try{let v=JSON.parse(localStorage[storageKey]);if(v&&v.custom&&v.extra){units.push(...v.extra);dishes.push(...v.custom);week=v.week;v.weeks.forEach((w,i)=>weeks[i]=w)}
+if(v&&v.plan.length===weeks[0].length&&v.plan.every(i=>Number.isInteger(i)&&dishes[i])&&[2,4,6].includes(v.n)){plan=v.plan;n=v.n;bins=v.bins||{};pantry=v.pantry||{};if(!v.pantry)for(const [k,q] of Object.entries(totals()))if(v.done?.[k])pantry[k]=q;n=v.n;sent=v.sent}}catch{}
+function save(){try{localStorage[storageKey]=JSON.stringify({plan,pantry,bins,n,sent,week,weeks,custom:dishes.slice(base),extra:units.slice(unitBase)})}catch{$('notice').textContent='Storage unavailable. Copy your shopping list before leaving.'}}
+function totals(menu=plan){let t={};for(const i of menu)for(const [k,v] of Object.entries(dishes[i][2])) t[k]=(t[k]||0)+v*n/2;return t}
+function fmt(k,q){return (q>0&&q<.005?'<0.01':Number(q.toFixed(2)))+' '+(q===1?units[k].replace(/^cups/,'cup').replace(/^eggs/,'egg').replace(/^tortillas/,'tortilla'):units[k])}
+function plate(c){return '<svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="43" fill="#d6e5ea"/><circle cx="45" cy="45" r="35" fill="white" stroke="#728f97"/><path fill="'+c+'" d="M18 42Q33 2 67 27Q84 62 47 74Q17 68 18 42"/><path fill="#ffecad" d="M27 33l22 23 15-25z"/><path stroke="white" fill="none" stroke-width="4" d="M29 50q9 18 26 10M29 29l25 14"/><path fill="#235b39" d="M43 38Q44 17 62 22Q59 36 43 38M43 38Q18 37 29 20Q41 23 43 38"/></svg>'}
+function missing(k,q){return Math.max(0,Number((q-(pantry[k]||0)).toFixed(2)))}
+let suggestion=null,appliedShortcut=false
+function compareOptions(){
+ const before=totals(), keys=Object.keys(before)
+ const count=t=>Object.keys(t).filter(k=>missing(k,t[k])).length
+ const current=count(before), options=[]
+ for(let night=0;night<plan.length;night++){
+  if($('flex').value!=='all'&&night!==Number($('flex').value))continue
+  for(let i=0;i<dishes.length;i++){
+   if(plan.includes(i))continue
+   const proposed=plan.slice();proposed[night]=i
+   const after=totals(proposed), next=count(after)
+   if(next>=current)continue
+   let drop=[],more=[],extra=[],less=[],newKinds=0
+   for(let k of new Set([...keys,...Object.keys(after)])){
+    const a=missing(k,before[k]||0),b=missing(k,after[k]||0)
+    if(a&&!b)drop.push(fmt(k,a))
+    else if(a>b)less.push(fmt(k,a-b))
+    else if(b>a){if(!a){extra.push(fmt(k,b));newKinds++}else more.push(fmt(k,b-a))}
+   }
+   options.push({night,i,drop,more,extra,less,newKinds,current,next})
+  }
+ }
+ return options.sort((a,b)=>a.next-b.next||a.newKinds-b.newKinds||b.night-a.night||a.more.length-b.more.length)
+}
+function packsFor(need,have,size){
+ const unitsNeeded=Math.round(100*need), onHand=Math.round(100*have), per=Math.round(size*100)
+ if(!(per>0))return null
+ const packs=Math.ceil(Math.max(0,unitsNeeded-onHand)/per)
+ return {packs,left:(onHand+packs*per-unitsNeeded)/100}
+}
+const sizes={}
+function showPacks(){
+ const key=$('food').value
+ const input=$('size')
+ const per=Number(input.value)
+ if(!input.validity.valid||!per){$('amounts').textContent='Enter a positive pack size in '+units[key]+'.';return}
+ const have=pantry[key]||0
+ const summary=(label,t)=>{
+ const need=t[key]||0
+ const {packs,left}=packsFor(need,have,per)
+ return '<p><b>'+label+'</b> · '+esc(fmt(key,need))+' needed<br>Buy '+packs+(packs===1?' pack':' packs')+' · '+(left?esc(fmt(key,left))+' left':'none left')+'</p>'
+ }
+ let result=summary('Current plan',totals())
+ if(suggestion){
+ const copy=plan.slice();copy[suggestion.night]=suggestion.i
+ result+=summary('After swap',totals(copy))
+ }
+ $('amounts').innerHTML=result
+}
+function packChoices(){
+ const before=totals(), menu=plan.slice()
+ if(suggestion)menu[suggestion.night]=suggestion.i
+ const ids=Object.keys({...before,...totals(menu)})
+ const last=$('food').value
+ $('food').innerHTML=ids.map(k=>'<option value="'+k+'">'+esc(units[k])+'</option>').join('')
+ if(ids.includes(last))$('food').value=last
+ if(last!==$('food').value)$('size').value=sizes[$('food').value]??''
+ showPacks()
+}
+$('food').onchange=()=>{$('size').value=sizes[$('food').value]??'';showPacks()}
+$('size').oninput=()=>{sizes[$('food').value]=$('size').value;showPacks()}
+function advise(){
+ const s=suggestion=compareOptions()[0]
+ $('accept').hidden=!s
+ $('hint').textContent=s?(s.current-s.next)+' fewer '+(s.current-s.next===1?'item':'items')+' to buy':'Your list is already short'
+ $('idea').textContent=s?'Night '+(s.night+1)+' · Replace '+dishes[plan[s.night]][0]+' with '+dishes[s.i][0]+'.':'No single swap in this menu would reduce the number of different items to buy.'
+ const line=(label,arr)=>arr.length?'<div><b>'+label+'</b> '+arr.map(esc).join(', ')+'</div>':''
+ $('diff').innerHTML=s?line('Skip',s.drop)+line('Buy less',s.less)+line('New to your list',s.extra)+line('Buy more of',s.more)+(!s.extra.length?'<div class="nonew">No new ingredients to buy.</div>':''):''
+ packChoices()
+ if(s)$('accept').textContent='Use this swap · '+s.current+' to '+s.next
+}
+$('flex').onchange=advise
+$('accept').onclick=()=>{
+ if(!suggestion)return
+ const {night,i,current,next}=suggestion
+ appliedShortcut=true
+ change(night,i)
+ $('result').textContent='Night '+(night+1)+' updated. Your list went from '+current+' to '+next+' items.'
+ $('back').hidden=false
+}
+$('back').onclick=()=>$('undo').click()
+
+function render(old){
+$('result').textContent='';$('back').hidden=true;
+$('undo').hidden=!previous
+$('people').value=n;$('serves').textContent=n
+if($('week'))$('week').value=week
+$('night').innerHTML=plan.map((i,j)=>'<option value="'+j+'">Night '+(j+1)+' · '+esc(dishes[i][0])+'</option>').join('')
+$('meals').innerHTML=plan.map((i,j)=>{let [name,time,ing,how,c]=dishes[i];return '<article><div class="top">'+plate(c)+'<div class="fill"><small>Night '+(j+1)+' · '+time+'</small><h3>'+esc(name)+'</h3></div><button aria-label="Swap night '+(j+1)+'" onclick="swap('+j+')">Swap</button></div><select aria-label="Choose dinner for night '+(j+1)+'" onchange="change('+j+',this.value)">'+dishes.map((d,k)=>'<option value="'+k+'" '+(k===i?'selected':'')+'>'+esc(k===i?'Choose another dinner…':d[0])+'</option>').join('')+'</select><details><summary>Ingredients & steps</summary><p>'+Object.keys(ing).map(k=>esc(fmt(k,ing[k]*n/2))).join(' · ')+'</p>'+how+'</details></article>'}).join('')
+let t=totals(),changes=[]
+if(old)for(let k of Object.keys({...old,...t})){
+let d=missing(k,t[k]||0)-missing(k,old[k]||0)
+if(Math.abs(d)>.001)changes.push((d>0?'+':'−')+fmt(k,Math.abs(d)))}
+$('delta').textContent=old?(changes.length?'Change to shopping list · '+changes.join(' · '):'No change to what you need to buy.'):''
+$('items').innerHTML=Object.keys(t).map(k=>'<div class="stock" id="stock'+k+'"><label><input type="checkbox" onchange="mark('+k+',this.checked)"><span></span><small></small></label><input aria-label="At home · '+esc(units[k])+'" type="number" placeholder="0" min="0" max="99999" step="0.01" value="'+(pantry[k]||'')+'" oninput="stock('+k+',this)" onblur="this.value=pantry['+k+']||0;update()"></div>').join('')
+update()}
+function stock(k,el){$('result').textContent='';if(!el.validity.valid){$('notice').textContent='Enter a non-negative number with up to two decimal places.';return;}pantry[k]=Number(el.value);$('delta').textContent='';update()}
+function mark(k,enough){$('result').textContent='';pantry[k]=enough?Math.ceil(totals()[k]*100)/100:0;$('stock'+k).lastChild.value=pantry[k];$('delta').textContent='';update()}
+function remaining(){let t=totals();return Object.keys(t).filter(k=>missing(k,t[k])).map(k=>fmt(k,missing(k,t[k])))}
+function update(){
+advise()
+for(let [k,q] of Object.entries(totals())){
+let row=$('stock'+k),m=missing(k,q)
+row.classList.toggle('covered',!m);row.querySelector('input').checked=!m
+row.querySelector('span').textContent=fmt(k,m||q)
+row.querySelector('small').textContent=m?(pantry[k]?'Plan needs '+fmt(k,q):''):'Covered'
+}
+let left=remaining().length;$('count').textContent=left===1?'1 item left':left+' items left';$('notice').textContent='';save()}
+$('undo').onclick=()=>{let old=totals();plan=previous;previous=null;render(old)}
+function swap(j){previous=[...plan];let old=totals(),i=plan[j];do{i=(i+1)%dishes.length}while(plan.includes(i));plan[j]=i;render(old);document.querySelectorAll('article button')[j].focus({preventScroll:true})}
+$('people').onchange=e=>{let old=totals();n=+e.target.value;render(old)}
+$('reset').onclick=()=>{if(!confirm('Clear this menu and your saved recipes on this device?'))return;try{localStorage.removeItem(storageKey)}catch{}location.reload()}
+$('copy').onclick=async()=>{let s=remaining().join('\n');if(!s)return $('notice').textContent='All done!';try{await navigator.clipboard.writeText(s);$('notice').textContent='Copied!'}catch{prompt('Copy your list',s)}}
+if(demo){
+ const label=document.createElement('p')
+ label.textContent='Sample workspace · Changes here leave your other menu untouched.'
+ document.querySelector('main').prepend(label)
+}
+render();row()
+</script></html>
