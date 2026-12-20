@@ -1,0 +1,39 @@
+name: Planner problem
+description: Report a technical issue with the free menu or shopping list.
+title: "[Planner] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your report and GitHub username will be public. For adults only. Choose a general title such as “List does not update”. Do not include names, contact details, health information, screenshots or your actual shopping list.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did this happen?
+      options:
+        - Printable menu or PDF
+        - Serving size or grocery quantities
+        - Switching dinners
+        - Pantry or pack calculation
+        - Saving or copying the list
+        - Opening the optional feedback page
+        - Other technical problem
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Phone
+        - Tablet
+        - Computer
+        - Prefer not to say
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Public report
+      options:
+        - label: I understand this is public and have left out personal details.
+          required: true
