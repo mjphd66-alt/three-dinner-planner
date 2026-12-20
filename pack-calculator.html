@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grocery Pack Size Calculator · Supper Swap</title>
+<meta name="description" content="Compare two grocery pack sizes by checkout cost, unit price and leftovers. Subtract what you have and find the cheapest mix to buy.">
+<link rel="canonical" href="https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html">
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:990px;background:#f8f6ec;color:#183e31;font:17px/1.45 system-ui;padding:0 5% 42px}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,footer{padding:19px 0;border-bottom:1px solid #a2ad99;font-size:15px}nav a:first-child{font:bold 23px Georgia;text-decoration:none}
+a{color:inherit;text-underline-offset:4px}h1,h2{font-family:Georgia,serif;letter-spacing:-.04em;line-height:1.03;margin:0}
+h1{font-size:clamp(38px,5.7vw,61px);max-width:750px;margin:36px 0 12px}
+main{display:grid;grid-template-columns:1.15fr 1fr;gap:5%;margin:28px 0 36px}
+form{display:grid;gap:14px;align-content:start}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:600;font-size:15px;min-width:0}input{font:600 21px/1.2 system-ui;color:#183e31;background:white;border:1px solid #879889;border-radius:9px;width:100%;margin-top:6px;padding:10px}
+input:focus,button:focus-visible{outline:3px solid #d88037}input:invalid{border-color:#b54527}
+button{background:#183e31;color:white;font:600 15px system-ui;cursor:pointer;border:0;padding:13px 18px;border-radius:28px}
+button[type=reset]{background:none;color:inherit;text-decoration:underline;padding:12px 0}
+aside{align-self:start;background:#174533;color:white;padding:26px;position:relative;border-radius:15px 15px 0 0}
+aside:after{content:"";height:10px;background:linear-gradient(135deg,#174533 50%,transparent 51%) 0 0/20px 10px,linear-gradient(225deg,#174533 50%,transparent 51%) 0 0/20px 10px;position:absolute;inset:100% 0 auto}
+h2{font-size:32px}aside strong{display:block;font: bold 45px Georgia;color:#ffdc91;margin:6px 0;overflow-wrap:anywhere}
+small{font-size:14px;display:block}aside small{text-transform:uppercase;letter-spacing:.13em}
+#details{font-size:15px}#details div{border-top:1px dashed #8bac98;padding:9px 0}#details span{display:block;color:#daead9}
+footer{border-top:1px solid #a2ad99;border-bottom:none;margin-top:26px}p{max-width:720px}summary{cursor:pointer;font-weight:600}
+@media(max-width:720px){body{padding:0 16px 24px}main{display:flex;flex-direction:column;gap:18px;margin:20px 0 30px}aside{width:100%;padding:19px}h1{margin-top:20px}nav{padding:14px 0}.pair{gap:10px}label{font-size:14px}form{gap:10px}}
+</style></head><body>
+<nav><a href="index.html">✳ Supper Swap</a><a href="planner.html?menu=seven">Plan three dinners</a></nav>
+<h1>Which packs cost less at checkout?</h1>
+<p>Compare two sizes of the same grocery item. Use the same unit throughout, such as tortillas, grams or ounces. Enter whole quantities and prices in USD.</p>
+<main>
+<form id="packs" autocomplete="off">
+<div class="pair"><label>Total needed<input id="need" type="number" inputmode="numeric" min="1" max="100000" required value="16"></label>
+<label>Already at home<input id="stock" type="number" inputmode="numeric" min="0" max="100000" required value="6"></label></div>
+<div class="pair"><label>A · Units per pack<input id="a" type="number" inputmode="numeric" min="1" max="100000" required value="6"></label>
+<label>A · Pack price ($)<input id="pa" type="number" inputmode="decimal" min="0.01" max="9999.99" step="0.01" required value="1.80"></label></div>
+<div class="pair"><label>B · Units per pack<input id="b" type="number" inputmode="numeric" min="1" max="100000" required value="12"></label>
+<label>B · Pack price ($)<input id="pb" type="number" inputmode="decimal" min="0.01" max="9999.99" step="0.01" required value="3.00"></label></div>
+<div class="row"><button type="submit">Compare packs</button><button type="reset">Reset example</button></div>
+<small>Example prices only. Your entries stay on this page.</small>
+</form>
+<aside id="result" aria-live="polite" tabindex="-1"><noscript>Enable JavaScript to compare your prices.</noscript></aside>
+</main>
+<details><summary>Why can a smaller pack be cheaper?</summary>
+<p>Say you need 16 tortillas and have 6. You need 10 more. One 12-pack at $3 costs less than two 6-packs at $1.80 each. If you have 10 at home, a single 6-pack covers dinner and saves $1.20, even though each tortilla costs more.</p>
+<p>We check combinations of whole packs at the prices entered. Ties favor fewer leftovers, then fewer packs. Leftovers include anything already at home. The estimate excludes tax, travel and multi-buy discounts.</p></details>
+<footer><a href="index.html">See the seven-ingredient menu</a><a href="feedback.html#suggest">Suggest an improvement</a></footer>
+<script>
+function compare(need,stock,a,pa,b,pb){
+ const gap=Math.max(0,need-stock)
+ const option=(x,y)=>({x,y,cost:x*pa+y*pb,left:stock+x*a+y*b-need})
+ const onlyA=option(Math.ceil(gap/a),0),onlyB=option(0,Math.ceil(gap/b))
+ let best=onlyA
+ for(let x=0;x<=onlyA.x;x++){
+  const c=option(x,Math.max(0,Math.ceil((gap-x*a)/b)))
+  if(c.cost<best.cost||c.cost===best.cost&&(c.left<best.left||c.left===best.left&&x+c.y<best.x+best.y))best=c
+ }
+ return {best,onlyA,onlyB,gap}
+}
+const form=document.getElementById('packs'),out=document.getElementById('result')
+const money=c=>'$'+(c/100).toFixed(2)
+function show(){
+ if(!form.checkValidity()){out.textContent='Enter whole quantities and positive prices with up to two decimal places.';return}
+ const [need,stock,a,p,b,q]=Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber)
+ const pa=Math.round(p*100),pb=Math.round(q*100)
+ const {best,onlyA,onlyB,gap}=compare(need,stock,a,pa,b,pb)
+ const line=(name,r,c,n)=>'<div>'+name+' only · '+(r.x+r.y)+' × '+n+' for '+money(r.cost)+'<span>'+r.left+' left · '+(c/n).toFixed(3)+'¢ per unit</span></div>'
+ const buy=[best.x&&best.x+' × A',best.y&&best.y+' × B'].filter(Boolean).join(' + ')
+ out.innerHTML='<small>Lowest total</small><strong>'+money(best.cost)+'</strong><h2>'+(gap?'Buy '+buy:'No need to buy')+'</h2><p>'+gap+' more needed · '+best.left+' left after use</p>'+(gap?'<div id="details">'+line('A',onlyA,pa,a)+line('B',onlyB,pb,b)+'</div>':'')
+}
+form.oninput=show
+form.onreset=()=>setTimeout(show,0)
+form.onsubmit=e=>{e.preventDefault();show();out.focus()}
+show()
+</script></body></html>

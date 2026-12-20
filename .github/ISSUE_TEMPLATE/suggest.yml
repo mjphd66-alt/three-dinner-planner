@@ -1,0 +1,26 @@
+name: Suggest a planner improvement
+description: Public feature request for adults
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: Your username and suggestion are public. Leave out personal details, shopping lists and survey answers.
+  - type: dropdown
+    id: improvement
+    attributes:
+      label: What would be most useful?
+      options:
+        - Compare more pack sizes
+        - Use a different currency or units
+        - Add more meal choices
+        - Simplify entering ingredients
+        - Make printing or sharing easier
+        - Another improvement
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Public suggestion
+      options:
+        - label: I understand this is public and have left out personal details.
+          required: true

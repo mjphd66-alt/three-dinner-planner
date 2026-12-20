@@ -6,11 +6,15 @@ Plan three weeknight dinners for two, four or six people. Start with chicken tac
 
 ### Try it with a real pack
 
+[Compare two pack prices](https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html) to find the least expensive combination that covers your needs. Enter both sizes in the same unit and use USD prices. The calculator works in the browser. It is separate from the original free ZIP.
+
 With four servings, the example needs 16 tortillas. If you have 6 at home and the store sells packs of 10, one pack covers the three dinners. Change a dinner and compare how many tortillas will be left before you buy.
 
 Quantities are estimates. A shorter list can still cost more. The planner does not check allergies or medical diets.
 
 ### Offline and privacy
+
+Adults can [suggest a feature on GitHub](https://github.com/mjphd66-alt/three-dinner-planner/issues/new?template=suggest.yml). Your suggestion and username are public. Leave out personal information. No survey responses are transferred.
 
 [Get the free offline kit (ZIP)](https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.0.0/Three-Dinners-offline.zip). Unzip the folder, open index.html and keep the PDF for printing. The download contains the original example without your changes. GitHub provides an aggregate count of downloads.
 
