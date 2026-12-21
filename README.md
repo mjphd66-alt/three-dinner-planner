@@ -6,6 +6,8 @@ Plan three weeknight dinners for two, four or six people. Start with chicken tac
 
 ### Try it with a real pack
 
+**[Compare different units in the free web calculator](https://supper-swap-three.mattejay128.chatgpt.site/grocery-pack-calculator)** · Try a 1.5 lb bag against a 16 oz bag. It checks whether mixing sizes beats buying only one size. You can also copy the result for a shopping partner. No account needed.
+
 [Compare two pack prices](https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html) to find the least expensive combination that covers your needs. Enter both sizes in the same unit and use USD prices. The calculator works in the browser. It is separate from the original free ZIP.
 
 With four servings, the example needs 16 tortillas. If you have 6 at home and the store sells packs of 10, one pack covers the three dinners. Change a dinner and compare how many tortillas will be left before you buy.
