@@ -29,9 +29,50 @@
 <p>Enter ingredients for <b id="serves"></b> servings. Pick a matching item to combine quantities, or add a new one with its unit.</p>
 <div id="rows"></div><button type="button" id="another">+ Ingredient</button>
 <button class="primary">Use this dinner</button><p role="status" id="problem"></p></form></details><button id="undo" hidden>Undo dinner change</button><div id="meals"></div><small>Quantities are estimates. Water, oil and seasoning are pantry staples. Adjust portions and textures for your household.</small></section>
-<aside id="list"><div class="row"><h2>Shopping list</h2><button onclick="window.print()">Print</button></div><small id="count"></small><div id="delta" role="status"></div><p id="guide">Enter what you have in the same units as the recipe. Check a row once you have enough.</p><div class="stock stockhead"><span>Still to buy</span><span>At home</span></div><div id="items"></div><button class="primary" id="copy">Copy remaining list</button><div role="status" id="notice"></div><p class="packLink"><a href="pack-calculator.html">Compare two pack prices</a></p></aside></div>
+<aside id="list"><div class="row"><h2>Shopping list</h2><button onclick="window.print()">Print</button></div><small id="count"></small><div id="delta" role="status"></div><p id="guide">Enter what you have in the same units as the recipe. Check a row once you have enough.</p><div class="stock stockhead"><span>Still to buy</span><span>At home</span></div><style>
+#shopList{margin:12px 0 2px;width:100%;border-color:#16382f;background:#16382f;color:white;font-weight:600}
+#shopList:hover{background:#285541}
+#shopHint{display:block;font-weight:400;margin:6px 0 14px}
+#tripDialog{padding:0;border:0;border-radius:20px;width:min(460px,94vw);max-height:90vh;max-height:90dvh;color:#16382f;background:#fcfbf5;overscroll-behavior:contain}
+#tripDialog::backdrop{background:#0b251fc4}
+#tripDialog[open]{display:flex;flex-direction:column}
+#tripDialog .tripTop{padding:16px 18px 12px;background:#eaf1d8;border-bottom:1px solid #ccd9b7}
+#tripDialog h2{margin:0;font-size:26px}
+#tripDialog p{margin:7px 0;font-size:15px}
+#tripDialog progress{width:100%;height:10px;accent-color:#24533d}
+#tripItems{overflow:auto;min-height:56px;padding:0 18px}
+#tripItems label{min-height:52px;display:flex;align-items:center;overflow-wrap:anywhere}
+#tripItems input{flex:none;width:22px;height:22px}
+#tripItems input:checked+span{opacity:.7}
+#tripDialog .tripBottom{padding:12px 18px 16px;border-top:1px solid #ccd9b7}
+#tripDialog .tripBottom a{font-weight:650}
+#tripWarning,#tripStorage{color:#973113}
+#tripDialog [hidden]{display:none}
+@media(max-height:540px){#tripDialog[open]{display:block;overflow:auto}}
+@media print{#shopList,#shopHint,#tripDialog[open],#tripDialog::backdrop{display:none}}
+</style>
+<button id="shopList" type="button" aria-haspopup="dialog">Shop this list</button>
+<small id="shopHint" role="status">Check off groceries at the store without changing your pantry.</small>
+<dialog id="tripDialog" aria-labelledby="tripTitle">
+ <div class="tripTop">
+  <div class="row"><h2 id="tripTitle">Store checklist</h2><button id="tripClose" autofocus>Close</button></div>
+  <p id="tripCount" role="status"></p>
+  <progress id="tripBar" aria-label="Groceries collected"></progress>
+  <p id="tripStorage" hidden>Storage unavailable. Keep this tab open to keep your checks.</p>
+  <p id="tripWarning" hidden></p>
+ </div>
+ <div id="tripItems"></div>
+ <div class="tripBottom">
+  <div class="row"><button class="primary" id="tripFinish">Finish shopping</button><button id="tripRestart">Start over</button></div>
+  <div id="tripReview" hidden>
+   <p><a id="tripFeedback" target="_blank" rel="noopener noreferrer">How did shopping go?</a> Four optional questions for adults. Opens a new tab. No list is sent.</p>
+   <div class="row"><button id="tripBack">Back to list</button><button class="primary" id="tripClear">Clear trip</button></div>
+  </div>
+ </div>
+</dialog>
+<div id="items"></div><button class="primary" id="copy">Copy remaining list</button><div role="status" id="notice"></div><p class="packLink"><a href="pack-calculator.html">Compare two pack prices</a></p></aside></div>
 <div class="offlineKit"><a id="kit" href="https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.2.0/Supper-Swap-Free.zip" rel="noreferrer">Download the free offline kit (ZIP, 99 KB)</a>
-<small>Three or five nights, the pack calculator and a printable three-night PDF. Unzip and open index.html. Your edits stay here. GitHub counts downloads.</small></div><div class="invite"><b>Already shopped?</b> <a href="feedback.html" target="_blank" rel="noopener noreferrer">Give feedback on the grocery list</a><br><small>Optional for adults. Opens a new tab. No list or recipes are sent.</small></div><div class="sharing">
+<small>Includes menus, calculator and three-night PDF. Unzip and open index.html. For the store checklist, use the web planner or save planner.html separately. GitHub counts downloads.</small></div><div class="invite"><b>Already shopped?</b> <a href="feedback.html" target="_blank" rel="noopener noreferrer">Give feedback on the grocery list</a><br><small>Optional for adults. Opens a new tab. No list or recipes are sent.</small></div><div class="sharing">
 <p><a id="comparePacks" href="pack-calculator.html">Compare grocery pack prices and leftovers</a></p>
 <p><a href="pack-calculator.html" download>Save the calculator for offline use</a></p>
 <small>Save it next to planner.html to compare prices offline.</small>
@@ -207,7 +248,7 @@ let left=remaining().length;$('count').textContent=left===1?'1 item left':left+'
 $('undo').onclick=()=>{let old=totals();plan=previous;previous=null;render(old)}
 function swap(j){previous=[...plan];let old=totals(),i=plan[j];do{i=(i+1)%dishes.length}while(plan.includes(i));plan[j]=i;render(old);document.querySelectorAll('article button')[j].focus({preventScroll:true})}
 $('people').onchange=e=>{let old=totals();n=+e.target.value;render(old)}
-$('reset').onclick=()=>{if(!confirm('Clear this menu and your saved recipes on this device?'))return;try{localStorage.removeItem(storageKey)}catch{}location.reload()}
+$('reset').onclick=()=>{if(!confirm('Clear this menu, shopping trip and saved recipes on this device?'))return;try{localStorage.removeItem(storageKey);localStorage.removeItem(storageKey+'.trip1')}catch{}location.reload()}
 $('copy').onclick=async()=>{let s=remaining().join('\n');if(!s)return $('notice').textContent='All done!';try{await navigator.clipboard.writeText(s);$('notice').textContent='Copied!'}catch{prompt('Copy your list',s)}}
 if(!demo)$(fullWeek?'longMenu':'shortMenu').setAttribute('aria-current','page')
 $('menuNote').textContent=demo?'Sample workspace · Changes here leave your other menus untouched.':'Each menu saves separately in this browser.'
@@ -217,4 +258,72 @@ if(fullWeek){
  for(let i=3;i<plan.length;i++)$('flex').add(new Option('Night '+(i+1)+' only',i))
 }
 render();row()
+// The planner owns the pantry. A trip holds only the text of the remaining rows and checkmarks.
+;(()=>{
+ const key=storageKey+'.trip1',dialog=$('tripDialog'),start=$('shopList'),hint=$('shopHint')
+ const originalHint=hint.textContent
+ let rows=[]
+ try{
+  const saved=JSON.parse(localStorage.getItem(key))
+  if(Array.isArray(saved)&&saved.every(r=>typeof r?.text==='string'&&typeof r.checked==='boolean'))rows=saved
+ }catch{}
+ function saveTrip(){
+  try{
+   if(rows.length)localStorage.setItem(key,JSON.stringify(rows))
+   else localStorage.removeItem(key)
+   $('tripStorage').hidden=true
+  }catch{$('tripStorage').hidden=false}
+ }
+ function progress(){
+  const n=rows.filter(r=>r.checked).length,left=rows.length-n
+  const status=n+' of '+rows.length+' collected · '+(left?left+' left':'All checked')
+  $('tripCount').textContent=status
+  $('tripBar').max=rows.length||1
+  $('tripBar').value=n
+  start.textContent=rows.length?'Resume shopping':'Shop this list'
+  hint.textContent=rows.length?status:originalHint
+ }
+ function review(on){
+  $('tripFinish').hidden=$('tripRestart').hidden=on
+  $('tripReview').hidden=!on
+ }
+ function showTrip(){
+  review(false)
+  const live=remaining()
+  $('tripWarning').textContent=live.length?'Your plan changed. Start over to use the new list and clear checks.':'The current menu needs no groceries. Finish shopping to clear this trip.'
+  $('tripRestart').disabled=!live.length
+  $('tripWarning').hidden=live.length===rows.length&&rows.every((r,i)=>r.text===live[i])
+  $('tripItems').replaceChildren(...rows.map(row=>{
+   const label=document.createElement('label'),box=document.createElement('input'),span=document.createElement('span')
+   box.type='checkbox';box.checked=row.checked;span.textContent=row.text
+   box.onchange=()=>{row.checked=box.checked;saveTrip();progress()}
+   label.append(box,span)
+   return label
+  }))
+  $('tripItems').scrollTop=0
+  progress()
+  if(!dialog.open)dialog.showModal()
+ }
+ function begin(){
+  const items=remaining()
+  if(!items.length){hint.textContent='Your pantry covers this menu. There is nothing to buy.';return}
+  rows=items.map(text=>({text,checked:false}))
+  saveTrip();showTrip()
+ }
+ start.onclick=()=>rows.length?showTrip():begin()
+ new MutationObserver(()=>{if(!rows.length)hint.textContent=originalHint}).observe($('count'),{childList:true})
+ $('tripClose').onclick=()=>dialog.close()
+ $('tripRestart').onclick=()=>{
+  if(confirm('Replace this trip with the current shopping list and clear all checks?'))begin()
+ }
+ $('tripFinish').onclick=()=>{review(true);$('tripFeedback').focus()}
+ $('tripBack').onclick=()=>{review(false);$('tripFinish').focus()}
+ $('tripClear').onclick=()=>{
+  rows=[];saveTrip();progress();dialog.close()
+  if(!$('tripStorage').hidden)hint.textContent='Could not clear stored checks. Previous checks may return after reloading.'
+ }
+ $('tripFeedback').href=document.querySelector('.invite a').href
+ progress()
+})()
+
 </script></html>

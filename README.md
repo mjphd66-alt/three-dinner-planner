@@ -6,6 +6,10 @@ Plan three weeknight dinners for two, four or six people. Start with chicken tac
 
 **[Plan five nights](https://mjphd66-alt.github.io/three-dinner-planner/planner.html?menu=week)** with tacos, rice bowls, tomato pasta, pepper egg wraps and cheesy bean folds. Change any dinner, subtract what you have and print or copy the remaining groceries. The five-night plan saves separately from both three-night menus.
 
+### Take the list shopping
+
+In the web planner, choose **Shop this list** to keep a copy of the groceries you still need. Checking groceries in the cart leaves your pantry unchanged. Select **Resume shopping** in the same menu and browser to pick up where you left off. If you change dinner plans, **Start over** replaces the trip with your updated list. **Finish shopping** offers an optional feedback link for adults. **Clear trip** removes the checklist. The v1.2.0 ZIP predates this shopping mode.
+
 ### Try it with a real pack
 
 [Compare two pack prices](https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html) in USD. Select a recipe unit, then give each pack its own label. Compare weights (oz, lb, g, kg), volumes (mL, L, US fl oz) or whole pieces. Try the lb vs oz example and copy the shopping decision. No prices or amounts are uploaded.
