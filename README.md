@@ -20,9 +20,9 @@ Quantities are estimates. A shorter list can still cost more. The planner does n
 
 Adults can [suggest a feature on GitHub](https://github.com/mjphd66-alt/three-dinner-planner/issues/new?template=suggest.yml). Your suggestion and username are public. Leave out personal information. No survey responses are transferred.
 
-[Get the free offline kit (ZIP)](https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.0.0/Three-Dinners-offline.zip). Unzip the folder, open index.html and keep the PDF for printing. The download contains the original example without your changes. GitHub provides an aggregate count of downloads.
+**[Download the free offline kit (ZIP, 99 KB)](https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.2.0/Supper-Swap-Free.zip)**. Extract the folder and open index.html. The kit includes both menu lengths, the mixed-unit calculator and the printable three-night PDF. Your edits stay in the browser. GitHub counts downloads.
 
-For the latest offline tools, save [planner.html](https://mjphd66-alt.github.io/three-dinner-planner/planner.html) and [pack-calculator.html](https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html) together in one folder. The original ZIP predates the five-night option and price comparison. Browser storage keeps your menus, pantry and recipes on this device when available. Use **Reset menu** to clear only the current menu. The planner has no accounts or analytics scripts.
+To download just the two tools, save [planner.html](https://mjphd66-alt.github.io/three-dinner-planner/planner.html) and [pack-calculator.html](https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html) together in one folder. Browser storage keeps your menus, pantry and recipes on this device when available. Use **Reset menu** to clear only the current menu. The planner has no accounts or analytics scripts.
 
 [Optional grocery-run feedback for adults](https://mjphd66-alt.github.io/three-dinner-planner/feedback.html) opens in a new tab. Sending requires an internet connection. When you press **Send feedback**, the form sends four choices and a random retry code to Supper Swap on chatgpt.site. Your recipes and grocery list stay on your device. If delivery cannot be confirmed, keep the tab open and retry later.
 
