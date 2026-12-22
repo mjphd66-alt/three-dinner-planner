@@ -5,8 +5,18 @@
 
 .stock{display:grid;grid-template-columns:minmax(0,1fr) 76px;align-items:center;gap:12px;border-bottom:1px dotted #9cae8a}.stock label{border:none}.stock input[type=number]{text-align:center;padding:3px}.stock small{display:block;margin-left:29px;font-weight:400}.stock input:focus{outline:2px solid #116748}.stockhead{font-weight:700;font-size:14px}.stockhead span:last-child{text-align:center}#undo{margin:10px 0}#list{scroll-margin-top:10px}#delta:empty{display:none}@media print{.stock{display:block}.stock input[type=number],.stockhead,.stock.covered,#guide{display:none}}
 .intro{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:32px;margin:18px 0 30px}.intro>div{min-width:0}.intro p{max-width:440px}.intro h1{font-size:clamp(40px,5.7vw,66px);margin:8px 0 15px}.intro a{font-weight:600}.shortcut{padding:18px 22px;background:#ffe4bd;border-radius:18px;overflow-wrap:anywhere}.shortcut h2{margin:12px 0 6px}.shortcut p{margin:6px 0}.shortcut select{background-color:#fff9ea;border:1px solid #d9ae70;font-size:14px}.shortcut small{letter-spacing:.08em;color:#764220}.shortcut button{margin:12px 6px 0 0}#diff{font-size:15px;line-height:1.5}.nonew{font-weight:600;margin-top:5px}#diff b{color:#813713;margin-right:4px}#result:not(:empty){margin-top:12px;border-top:1px solid #cead78;padding-top:8px}.grid{margin-top:8px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}article select{font-size:15px;color:#274c40;background-color:transparent;border-color:#c9d5cc}article{padding:14px 0}.stock small:empty{display:none}.stock label{padding:13px 0}.stock input[type=number]{font-variant-numeric:tabular-nums}#count{background:#d9e6b5;padding:4px 10px;border-radius:14px}#guide{font-size:15px;margin:16px 0}#meals{scroll-margin-top:12px}#notice{overflow-wrap:anywhere}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #bb3e14;outline-offset:2px}
-@media(max-width:780px){.grid,.intro{grid-template-columns:minmax(0,1fr);gap:18px}.intro{margin:16px 0}.intro h1{font-size:clamp(38px,9vw,52px)}.shortcut{padding:16px}.shortcut h2{font-size:26px}.shortcut small{font-size:13px}.shortcut select{font-size:16px;padding-left:10px}.intro a{font-size:15px}aside{padding:16px}}@media print{.intro{display:block;margin:0}.intro h1{font-size:26px}.intro p,.intro a,.shortcut,#notice,#result{display:none}.grid{grid-template-columns:1fr 1fr;gap:20px}article{break-inside:avoid}article details summary{display:none}.stock label{padding:5px 0}}#sizes{border-top:1px solid #dab68d;margin-top:12px}#sizes summary{color:#78320f}.sizefields{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px}.sizefields label{font-weight:600;border:none}.sizefields select,.sizefields input[type=number]{border-radius:10px;margin:5px 0 0;width:100%;border:1px solid #c5895c;background-color:white;font-size:16px;min-height:44px;font-weight:400}#amounts{font-size:15px}#amounts p{padding:7px 0;border-top:1px dashed #ceaa7b}.invite{margin:24px 0 14px;padding:15px 18px;border-radius:14px;background:#eef2dd;overflow-wrap:anywhere}.invite small,.sharing small{font-size:14px;font-weight:400}.sharing{padding:6px 0 14px;overflow-wrap:anywhere}.sharing small{display:block;margin:6px 0 14px}.sharing summary{cursor:pointer;text-decoration:underline}.sharing input{width:100%;min-height:44px}.sharing button{margin:0 8px 0 0;color:white;background:#183e31}#copyResult{font-size:15px}@media print{.invite,.sharing{display:none}}</style>
-<header><strong>✳ Supper Swap</strong><a href="#list">Shopping list</a></header><main>
+@media(max-width:780px){.grid,.intro{grid-template-columns:minmax(0,1fr);gap:18px}.intro{margin:16px 0}.intro h1{font-size:clamp(38px,9vw,52px)}.shortcut{padding:16px}.shortcut h2{font-size:26px}.shortcut small{font-size:13px}.shortcut select{font-size:16px;padding-left:10px}.intro a{font-size:15px}aside{padding:16px}}@media print{.intro{display:block;margin:0}.intro h1{font-size:26px}.intro p,.intro a,.shortcut,#notice,#result{display:none}.grid{grid-template-columns:1fr 1fr;gap:20px}article{break-inside:avoid}article details summary{display:none}.stock label{padding:5px 0}}#sizes{border-top:1px solid #dab68d;margin-top:12px}#sizes summary{color:#78320f}.sizefields{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px}.sizefields label{font-weight:600;border:none}.sizefields select,.sizefields input[type=number]{border-radius:10px;margin:5px 0 0;width:100%;border:1px solid #c5895c;background-color:white;font-size:16px;min-height:44px;font-weight:400}#amounts{font-size:15px}#amounts p{padding:7px 0;border-top:1px dashed #ceaa7b}.invite{margin:24px 0 14px;padding:15px 18px;border-radius:14px;background:#eef2dd;overflow-wrap:anywhere}.invite small,.sharing small{font-size:14px;font-weight:400}.sharing{padding:6px 0 14px;overflow-wrap:anywhere}.sharing small{display:block;margin:6px 0 14px}.sharing summary{cursor:pointer;text-decoration:underline}.sharing input{width:100%;min-height:44px}.sharing button{margin:0 8px 0 0;color:white;background:#183e31}#copyResult{font-size:15px}@media print{.invite,.sharing{display:none}}</style><style>
+.menus{display:inline-flex;gap:4px;padding:4px;background:#e5eddd;border-radius:28px}
+.menus a{display:inline-block;padding:10px 20px;font-weight:650;text-decoration:none;border-radius:24px}
+.menus [aria-current]{background:#173c31;color:white}
+.menus a:hover{text-decoration:underline}
+#menuNote{margin:8px 0 0;color:#486352;font-size:14px}
+@media print{.menus,#menuNote,.packLink{display:none}}
+</style>
+<header><strong>✳ Supper Swap</strong><a href="#list">Shopping list</a></header><main><nav class="menus" aria-label="Dinner plans">
+<a id="shortMenu" href="planner.html">3 nights</a>
+<a id="longMenu" href="planner.html?menu=week">5 nights</a>
+</nav><p id="menuNote"></p>
 <section class="intro"><div><h1>Three dinners.<br><em>One shopping list.</em></h1>
 <p>Keep the dinners everyone likes. Swap one meal to shorten your shopping list.</p><a href="#meals">See dinners</a>　<a href="#list">Use what’s at home</a><p><a href="index.html">Print the sample menu</a></p></div>
 <div class="shortcut"><div class="row"><small>SHORTEN MY LIST</small><select aria-label="Which night can change?" id="flex"><option value="all">Any night</option><option value="0">Night 1 only</option><option value="1">Night 2 only</option><option value="2">Night 3 only</option></select></div>
@@ -19,21 +29,23 @@
 <p>Enter ingredients for <b id="serves"></b> servings. Pick a matching item to combine quantities, or add a new one with its unit.</p>
 <div id="rows"></div><button type="button" id="another">+ Ingredient</button>
 <button class="primary">Use this dinner</button><p role="status" id="problem"></p></form></details><button id="undo" hidden>Undo dinner change</button><div id="meals"></div><small>Quantities are estimates. Water, oil and seasoning are pantry staples. Adjust portions and textures for your household.</small></section>
-<aside id="list"><div class="row"><h2>Shopping list</h2><button onclick="window.print()">Print</button></div><small id="count"></small><div id="delta" role="status"></div><p id="guide">Enter what you have in the same units as the recipe. Check a row once you have enough.</p><div class="stock stockhead"><span>Still to buy</span><span>At home</span></div><div id="items"></div><button class="primary" id="copy">Copy remaining list</button><div role="status" id="notice"></div></aside></div>
+<aside id="list"><div class="row"><h2>Shopping list</h2><button onclick="window.print()">Print</button></div><small id="count"></small><div id="delta" role="status"></div><p id="guide">Enter what you have in the same units as the recipe. Check a row once you have enough.</p><div class="stock stockhead"><span>Still to buy</span><span>At home</span></div><div id="items"></div><button class="primary" id="copy">Copy remaining list</button><div role="status" id="notice"></div><p class="packLink"><a href="pack-calculator.html">Compare two pack prices</a></p></aside></div>
 <div class="invite"><b>Already shopped?</b> <a href="feedback.html" target="_blank" rel="noopener noreferrer">Give feedback on the grocery list</a><br><small>Optional for adults. Opens a new tab. No list or recipes are sent.</small></div><div class="sharing">
 <p><a id="comparePacks" href="pack-calculator.html">Compare grocery pack prices and leftovers</a></p>
-<p><a id="kit" href="https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.0.0/Three-Dinners-offline.zip" rel="noreferrer">Download the free planner and printable list (ZIP, 89 KB)</a></p>
-<small>Unzip the folder and open index.html. You’ll get the original example and PDF. Your edits stay here. GitHub records a download count.</small>
+<p><a href="pack-calculator.html" download>Save the calculator for offline use</a></p>
+<small>Save it next to planner.html to compare prices offline.</small>
+<p><a id="kit" href="https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.0.0/Three-Dinners-offline.zip" rel="noreferrer">Original three-night kit and PDF (ZIP, 89 KB)</a></p>
+<small>This earlier kit covers three nights only. Open index.html after unzipping. GitHub records a download count.</small>
 <button type="button" id="copyDemo">Copy sample link</button>
 <span id="copyResult" role="status"></span>
 <small>Share the original three dinners. Your changes and pantry stay private.</small>
 <details><summary>Something not working?</summary>
 <p>For adults with a GitHub account. Your username and report will be public. Only report a technical problem. Leave out names, recipes and personal details.</p>
 <a href="https://github.com/mjphd66-alt/three-dinner-planner/issues/new?template=planner.yml" target="_blank" rel="noopener noreferrer">Report a technical issue on GitHub (public)</a></details>
+<p><a href="https://supper-swap-three.mattejay128.chatgpt.site/four-weeks?src=pages-three#weekStart" rel="noreferrer">Explore the four-week planner online</a></p>
 </div>
 <script>
 if(location.protocol==='file:')document.querySelector('.invite a').href='https://mjphd66-alt.github.io/three-dinner-planner/feedback.html'
-if(location.protocol==='file:')document.getElementById('comparePacks').href='https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html'
 document.getElementById('copyDemo').addEventListener('click',async()=>{
  const link='https://mjphd66-alt.github.io/three-dinner-planner/planner.html?menu=seven'
  const status=document.getElementById('copyResult')
@@ -53,7 +65,10 @@ const dishes=[
 ['Pepper egg wraps','15 min',{10:4,11:.5,2:.5,0:2},'Soften the peppers. Scramble eggs until fully set. Warm tortillas, then fill with eggs, cheese and optional peppers.','#f8c942'],
 ['Corn & pea pasta','18 min',{7:6,3:.5,9:.5,2:.5},'Boil pasta as directed. Cook peas and corn separately. Toss noodles with a splash of pasta water and cheese. Offer vegetables on the side.','#82a660']]
 //EXTRA
-const demo=new URLSearchParams(location.search).get('menu')==='seven', storageKey=demo?'threeDinnersSample1':'threeDinnersPlan1';const weeks=[demo?[0,1,3]:[0,1,2]],base=dishes.length,unitBase=units.length
+const mode=new URLSearchParams(location.search).get('menu')
+const demo=mode==='seven', fullWeek=mode==='week'
+const storageKey=fullWeek?'fiveDinnersPlan1':demo?'threeDinnersSample1':'threeDinnersPlan1'
+const weeks=[fullWeek?[0,1,2,5,3]:demo?[0,1,3]:[0,1,2]],base=dishes.length,unitBase=units.length
 let previous=null,pantry={},bins={}
 let week=0,plan=[...weeks[0]],done={},n=4,sent=false
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -195,10 +210,12 @@ function swap(j){previous=[...plan];let old=totals(),i=plan[j];do{i=(i+1)%dishes
 $('people').onchange=e=>{let old=totals();n=+e.target.value;render(old)}
 $('reset').onclick=()=>{if(!confirm('Clear this menu and your saved recipes on this device?'))return;try{localStorage.removeItem(storageKey)}catch{}location.reload()}
 $('copy').onclick=async()=>{let s=remaining().join('\n');if(!s)return $('notice').textContent='All done!';try{await navigator.clipboard.writeText(s);$('notice').textContent='Copied!'}catch{prompt('Copy your list',s)}}
-if(demo){
- const label=document.createElement('p')
- label.textContent='Sample workspace · Changes here leave your other menu untouched.'
- document.querySelector('main').prepend(label)
+if(!demo)$(fullWeek?'longMenu':'shortMenu').setAttribute('aria-current','page')
+$('menuNote').textContent=demo?'Sample workspace · Changes here leave your other menus untouched.':'Each menu saves separately in this browser.'
+if(fullWeek){
+ document.title='Five-night dinner planner · Supper Swap'
+ document.querySelector('h1').firstChild.textContent='Five dinners.'
+ for(let i=3;i<plan.length;i++)$('flex').add(new Option('Night '+(i+1)+' only',i))
 }
 render();row()
 </script></html>
