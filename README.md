@@ -26,6 +26,8 @@ Open the [three-night planner](https://mjphd66-alt.github.io/three-dinner-planne
 | Two 10-packs at $2.50 | $5.00 | 6 |
 | One of each | **$4.30** | **2** |
 
+Use **Copy example link** on the website to share this exact comparison. Your prices, pantry and answers stay out of the link. **Copy shopping decision** copies your own result instead.
+
 Change **Already at home** to 4. Now a single 10-pack covers dinner for $2.50. Try your own prices and quantities to see when the answer changes.
 
 The [grocery unit price calculator](https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html) compares the total for each size and the cheapest mix in USD before tax. Compare whole pieces, weights (oz, lb, g, kg) or volumes (mL, L, US fl oz). Select **Try lb vs oz** to see two different labels compared in the same unit.

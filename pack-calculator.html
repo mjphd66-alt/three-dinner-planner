@@ -2,10 +2,11 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grocery Unit Price &amp; Pack Size Calculator | Supper Swap</title>
+<meta property="og:image" content="https://mjphd66-alt.github.io/three-dinner-planner/share-packs.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="One 6-pack at $1.80 plus one 10-pack at $2.50 costs $4.30. Two 10-packs cost $5.00."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mjphd66-alt.github.io/three-dinner-planner/share-packs.png"><meta name="twitter:image:alt" content="One 6-pack at $1.80 plus one 10-pack at $2.50 costs $4.30. Two 10-packs cost $5.00.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Supper Swap">
 <meta property="og:title" content="Grocery Unit Price &amp; Pack Size Calculator | Supper Swap">
-<meta property="og:description" content="Compare two pack sizes and prices, including pounds vs ounces. Find the cheapest mix for the amount you need and see how much will be left.">
+<meta property="og:description" content="Need 14 tortillas? See how mixing two pack sizes saves 70¢ in this example. Compare your own prices, total cost and leftovers for free.">
 <meta property="og:url" content="https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html">
 <meta name="description" content="Compare pack prices in ounces, pounds, grams, kilograms, milliliters, liters or pieces. Subtract pantry stock and find the cheapest mix at checkout.">
 <link rel="canonical" href="https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html">
@@ -60,6 +61,12 @@ select:focus-visible,a:focus-visible{outline:3px solid #d88037;outline-offset:2p
 #pollMessage:empty{display:none}
 #retryChoice,#completeChoice{margin-top:12px}
 @media print{#packPoll{display:none}}
+.shareSample{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 28px;margin:28px 0;padding:21px 24px;background:#e6edd6;border-radius:16px}
+.shareSample h2{font-size:27px}.shareSample p{margin:7px 0 10px;font-size:16px}
+#exampleStatus:not(:empty){grid-column:1/-1;margin-top:14px;font-size:15px;font-weight:600}
+#exampleStatus input{display:block;font-size:16px}
+@media(max-width:720px){.shareSample{grid-template-columns:minmax(0,1fr);padding:18px;gap:14px}.shareSample button{justify-self:start}#exampleStatus:empty{display:none}#exampleStatus:not(:empty){margin:0}}
+@media print{.shareSample{display:none}}
 </style></head><body>
 <nav><a href="index.html">✳ Supper Swap</a><a href="planner.html?menu=week">Plan five nights</a></nav>
 <h1>Which packs cost less at checkout?</h1>
@@ -107,6 +114,13 @@ select:focus-visible,a:focus-visible{outline:3px solid #d88037;outline-offset:2p
 </section>
 </aside>
 </main>
+<section class="shareSample" aria-labelledby="sampleHeading">
+<div><h2 id="sampleHeading">Need 14 tortillas?</h2>
+<p>One 6-pack at $1.80 plus one 10-pack at $2.50 costs <b>$4.30</b>. Two 10-packs cost $5.00 and leave four more tortillas.</p>
+<small>Share the <a href="pack-calculator.html?example=tortillas">original example</a>. Your entries and feedback stay out of the link.</small></div>
+<button type="button" id="copyExample">Copy example link</button>
+<div id="exampleStatus" role="status"></div>
+</section>
 <details><summary>Why can a smaller pack be cheaper?</summary>
 <p>Say you need 16 tortillas and have 6. You need 10 more. One 12-pack at $3 costs less than two 6-packs at $1.80 each. If you have 10 at home, a single 6-pack covers dinner and saves $1.20, even though each tortilla costs more.</p>
 <p>We check combinations of whole packs at the prices entered. Ties favor fewer leftovers, then fewer packs. Leftovers include anything already at home. The estimate excludes tax, travel and multi-buy discounts.</p></details>
@@ -235,6 +249,22 @@ function initial(){
 form.onreset=()=>setTimeout(initial,0)
 form.onsubmit=e=>{e.preventDefault();show();focusResult()}
 initial()
+
+// Only this fixed public example may go on the clipboard through this button.
+field('copyExample').onclick=async()=>{
+ const link='https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html?example=tortillas'
+ const status=field('exampleStatus')
+ try{
+  await navigator.clipboard.writeText(link)
+  status.textContent='Example link copied.'
+ }catch{
+  const input=document.createElement('input')
+  input.type='text';input.readOnly=true;input.value=link
+  input.setAttribute('aria-label','Public example link to copy')
+  status.replaceChildren('Select and copy the example link.',input)
+  input.focus();input.select()
+ }
+}
 
 // A result can be calculated and copied without contacting the feedback service.
 ;(()=>{
