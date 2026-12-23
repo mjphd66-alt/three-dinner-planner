@@ -15,7 +15,7 @@
 nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 nav,footer{padding:19px 0;border-bottom:1px solid #a2ad99;font-size:15px}nav a:first-child{font:bold 23px Georgia;text-decoration:none}
 a{color:inherit;text-underline-offset:4px}h1,h2{font-family:Georgia,serif;letter-spacing:-.04em;line-height:1.03;margin:0}
-h1{font-size:clamp(38px,5.7vw,61px);max-width:750px;margin:36px 0 12px}
+h1{ text-wrap:balance;font-size:clamp(38px,5.7vw,61px);max-width:750px;margin:36px 0 12px}
 main{display:grid;grid-template-columns:1.15fr 1fr;gap:5%;margin:28px 0 36px}
 form{display:grid;gap:14px;align-content:start}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 label{font-weight:600;font-size:15px;min-width:0}input{font:600 21px/1.2 system-ui;color:#183e31;background:white;border:1px solid #879889;border-radius:9px;width:100%;margin-top:6px;padding:10px}
@@ -36,24 +36,32 @@ select:focus-visible,a:focus-visible{outline:3px solid #d88037;outline-offset:2p
 .pack label[for]{display:block}
 .pair input::-webkit-inner-spin-button{appearance:none}
 .quantity{display:flex;gap:5px;align-items:stretch}.quantity input{min-width:0}.quantity select{margin-top:6px}
-#weightExample{padding:8px 0;background:none;color:#863d22;text-decoration:underline;text-underline-offset:4px}
+.examples{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin:0 0 16px}
+.examples button{padding:9px 0;background:none;color:#863d22;text-decoration:underline;text-underline-offset:4px}
+#intro{margin-bottom:4px}
+#comparison{color:#ffdc91;font-weight:600;line-height:1.35;margin:0 0 18px}
+#adjust{font-size:15px;margin-top:12px;display:none}
+@media(max-width:720px){.example #result{order:-1}.example #adjust{display:block}#result,#packs{scroll-margin-top:12px}}
 #copyDecision{background:#ffdc91;color:#173d30;margin:14px 0 4px}
 #manual{width:100%;min-height:112px;font:16px/1.4 system-ui}
 #message{font-size:15px;margin-top:6px}
 #details,.quantity{font-variant-numeric:tabular-nums}
 #details div{overflow-wrap:anywhere}
 @media(max-width:390px){.quantity{gap:4px}.quantity select{padding:10px 23px 10px 6px;background-position:right 5px center}.pair input{padding:10px 6px;font-size:18px}.units{display:grid;grid-template-columns:1fr auto}.units select{width:108px}nav a:first-child{font-size:20px}nav a{font-size:14px}}
-@media print{button,footer,nav,details,#message,#manual{display:none}aside,aside strong,#details span{color:#173d30;background:white}aside:after{display:none}}
+@media print{button,footer,nav,details,#message,#manual,#adjust,.examples{display:none!important}aside,aside strong,#details span,#comparison{color:#173d30;background:white}aside:after{display:none}}
 </style></head><body>
 <nav><a href="index.html">✳ Supper Swap</a><a href="planner.html?menu=week">Plan five nights</a></nav>
 <h1>Which packs cost less at checkout?</h1>
-<p>Enter two prices for the same food. A mix of packs can cost less than buying just one size.</p>
+<p id="intro">Enter two prices for the same food. A mix of packs can cost less than buying just one size.</p>
+<div class="examples" aria-label="Examples" role="group">
+<button type="button" id="tortillaExample">Try 14 tortillas</button>
+<button type="button" id="weightExample">Try lb vs oz</button>
+</div>
 <main>
 <form id="packs" autocomplete="off">
 <div class="row">
 <label class="units">Recipe and pantry unit
 <select id="unit"><option>pieces</option><optgroup label="Weight"><option>oz</option><option>lb</option><option>g</option><option>kg</option></optgroup><optgroup label="Volume"><option>mL</option><option>L</option><option>US fl oz</option></optgroup></select></label>
-<button type="button" id="weightExample">Try lb vs oz</button>
 </div>
 <div class="pair"><label>Total needed<input id="need" type="number" inputmode="numeric" min="1" max="100000" required value="16"></label>
 <label>Already at home<input id="stock" type="number" inputmode="numeric" min="0" max="100000" required value="6"></label></div>
@@ -67,6 +75,7 @@ select:focus-visible,a:focus-visible{outline:3px solid #d88037;outline-offset:2p
 <aside id="result" tabindex="-1">
 <div id="receipt" role="status" aria-atomic="true"><noscript>Enable JavaScript to compare your prices.</noscript></div>
 <button id="copyDecision" type="button" hidden>Copy shopping decision</button>
+<a id="adjust" href="#need">Adjust quantities and prices</a>
 <div id="message" role="status"></div>
 <textarea id="manual" aria-label="Shopping decision to copy" readonly hidden></textarea>
 </aside>
@@ -74,12 +83,13 @@ select:focus-visible,a:focus-visible{outline:3px solid #d88037;outline-offset:2p
 <details><summary>Why can a smaller pack be cheaper?</summary>
 <p>Say you need 16 tortillas and have 6. You need 10 more. One 12-pack at $3 costs less than two 6-packs at $1.80 each. If you have 10 at home, a single 6-pack covers dinner and saves $1.20, even though each tortilla costs more.</p>
 <p>We check combinations of whole packs at the prices entered. Ties favor fewer leftovers, then fewer packs. Leftovers include anything already at home. The estimate excludes tax, travel and multi-buy discounts.</p></details>
-<footer><a href="https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.3.0/Supper-Swap-Store.zip" rel="noreferrer">Free offline kit (ZIP)</a><a href="planner.html?menu=seven">Plan three dinners</a><a href="https://supper-swap-three.mattejay128.chatgpt.site/grocery-pack-calculator?src=pages-pack" rel="noreferrer">Online calculator and optional poll</a><a href="feedback.html#suggest">Suggest an improvement</a></footer>
+<footer><a href="https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.4.0/Supper-Swap-Store.zip" rel="noreferrer">Free offline kit (ZIP)</a><a href="planner.html?menu=seven">Plan three dinners</a><a href="https://supper-swap-three.mattejay128.chatgpt.site/grocery-pack-calculator?src=pages-pack" rel="noreferrer">Online calculator and optional poll</a><a href="feedback.html#suggest">Suggest an improvement</a></footer>
 <script>
 // Integer scale factors within each family. One lb is exactly 16 oz.
 const families=[{pieces:1n},{oz:45359237n,lb:725747792n,g:1600000n,kg:1600000000n},{mL:16000000n,L:16000000000n,'US fl oz':473176473n}]
 const field=id=>document.getElementById(id)
 const form=field('packs'),out=field('receipt'),copy=field('copyDecision'),manual=field('manual')
+const intro=field('intro'),standardIntro=intro.textContent
 const money=c=>'$'+(c/100).toFixed(2)
 let summary=''
 function syncUnits(){
@@ -144,7 +154,14 @@ function show(){
  const details=[best.x&&best.x+' × '+pack('a')+' at '+money(pa),best.y&&best.y+' × '+pack('b')+' at '+money(pb)].filter(Boolean).join(' + ')
  const balance=fmt(gap)+' more needed · '+fmt(best.left)+' left after use'
  summary=(gap?'Buy '+details:'No need to buy')+'\nTotal '+money(best.cost)+' before tax\n'+balance
- out.innerHTML='<small>Lowest total</small><strong>'+money(best.cost)+'</strong><h2>'+(gap?'Buy '+buy:'No need to buy')+'</h2><p>'+balance+'</p>'+(gap?'<div id="details">'+line('A',onlyA,pa,a)+line('B',onlyB,pb,b)+'</div>':'')
+ const single=onlyA.cost<=onlyB.cost?onlyA:onlyB
+ const saving=single.cost-best.cost
+ const title=u==='pieces'&&best.x===1&&best.y===1?'Buy one of each':gap?'Buy '+buy:'No need to buy'
+ const count=single.x+single.y,size=single===onlyA?'a':'b'
+ const alternative=u==='pieces'?count+' packs of '+field(size).valueAsNumber:(single===onlyA?'A':'B')+' only'
+ const comparison=saving>0?'<p id="comparison">Save '+money(saving)+' vs. '+alternative+' ('+money(single.cost)+').</p>':''
+ const cart=fmt(BigInt(best.x)*a+BigInt(best.y)*b)+' to buy · '+fmt(best.left)+' left'
+ out.innerHTML='<small>Lowest total before tax</small><strong>'+money(best.cost)+'</strong><h2>'+title+'</h2><p>'+cart+'</p>'+comparison+(gap?'<div id="details">'+line('A',onlyA,pa,a)+line('B',onlyB,pb,b)+'</div>':'')
  copy.hidden=false
 }
 copy.onclick=async()=>{
@@ -158,13 +175,26 @@ copy.onclick=async()=>{
   field('message').textContent='Select and copy this text.'
  }
 }
-field('weightExample').onclick=()=>{
- field('unit').value='lb';syncUnits();field('bUnit').value='oz'
- for(const [id,value] of Object.entries({need:'2.5',stock:'0',a:'1.5',pa:'4.20',b:'16',pb:'3.10'}))field(id).value=value
+function loadExample(tortillas){
+ const values=tortillas?{need:'14',stock:'0',a:'6',pa:'1.80',b:'10',pb:'2.50'}:
+  {need:'2.5',stock:'0',a:'1.5',pa:'4.20',b:'16',pb:'3.10'}
+ intro.textContent=tortillas?'Need 14 tortillas? Compare a 6-pack at $1.80 with a 10-pack at $2.50.':
+  'You need 2.5 lb. Compare a 1.5 lb pack at $4.20 with a 16 oz pack at $3.10.'
+ field('unit').value=tortillas?'pieces':'lb'
+ syncUnits()
+ if(!tortillas)field('bUnit').value='oz'
+ for(const [id,value] of Object.entries(values))field(id).value=value
  show()
 }
-form.oninput=e=>{if(e.target.id==='unit')syncUnits();show()}
-form.onreset=()=>setTimeout(()=>{syncUnits();show()},0)
+field('weightExample').onclick=()=>{loadExample(false);field('result').focus()}
+field('tortillaExample').onclick=()=>{loadExample(true);field('result').focus()}
+form.oninput=e=>{intro.textContent=standardIntro;if(e.target.id==='unit')syncUnits();show()}
+const linkedExample=new URLSearchParams(location.search).get('example')==='tortillas'
+function initial(){
+ if(linkedExample){document.body.classList.add('example');loadExample(true)}
+ else{intro.textContent=standardIntro;syncUnits();show()}
+}
+form.onreset=()=>setTimeout(initial,0)
 form.onsubmit=e=>{e.preventDefault();show();field('result').focus()}
-syncUnits();show()
+initial()
 </script></body></html>

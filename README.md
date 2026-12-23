@@ -2,7 +2,7 @@
 
 Plan three or five dinners for two, four or six people. Swap a meal, subtract what you have at home and take the remaining list shopping. No account or app installation needed.
 
-**[Plan five dinners](https://mjphd66-alt.github.io/three-dinner-planner/planner.html?menu=week)** · [Start with three](https://mjphd66-alt.github.io/three-dinner-planner/planner.html) · [Compare pack prices](https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html) · [Download the offline kit](https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.3.0/Supper-Swap-Store.zip)
+**[Plan five dinners](https://mjphd66-alt.github.io/three-dinner-planner/planner.html?menu=week)** · [Start with three](https://mjphd66-alt.github.io/three-dinner-planner/planner.html) · [Compare pack prices](https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html) · [Download the offline kit](https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.4.0/Supper-Swap-Store.zip)
 
 ## Try a dinner swap
 
@@ -18,7 +18,15 @@ Open the [three-night planner](https://mjphd66-alt.github.io/three-dinner-planne
 
 ## Which pack costs less?
 
-If you need 14 tortillas, two 10-packs at $2.50 cost $5.00 and leave six. One 6-pack at $1.80 and one 10-pack cost $4.30 and leave two.
+[Try the 14-tortilla example](https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html?example=tortillas). The 10-pack has the lower unit price, but buying one of each saves $0.70 at checkout compared with two 10-packs.
+
+| To get at least 14 tortillas | Checkout total | Left over |
+| --- | ---: | ---: |
+| Three 6-packs at $1.80 | $5.40 | 4 |
+| Two 10-packs at $2.50 | $5.00 | 6 |
+| One of each | **$4.30** | **2** |
+
+Change **Already at home** to 4. Now a single 10-pack covers dinner for $2.50. Try your own prices and quantities to see when the answer changes.
 
 The [grocery unit price calculator](https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html) compares the total for each size and the cheapest mix in USD before tax. Compare whole pieces, weights (oz, lb, g, kg) or volumes (mL, L, US fl oz). Select **Try lb vs oz** to see two different labels compared in the same unit.
 
@@ -32,7 +40,7 @@ The [grocery unit price calculator](https://mjphd66-alt.github.io/three-dinner-p
 
 ## Offline use and privacy
 
-Extract the ZIP and open **index.html**. Keep the files together. The v1.3.0 kit includes the store checklist, both menu lengths, the calculator and the three-night PDF. GitHub counts downloads.
+Extract the ZIP and open **index.html**. Keep the files together. The v1.4.0 kit includes the store checklist, both menu lengths, the calculator and the three-night PDF. GitHub counts downloads.
 
 Menus, recipes, pantry amounts and trip progress stay in browser storage when available. Copies on different devices or in different browsers do not sync. Planning and price comparison work offline. Quantities are estimates. The planner does not check allergies or medical diets.
 
