@@ -30,6 +30,8 @@ Change **Already at home** to 4. Now a single 10-pack covers dinner for $2.50. T
 
 The [grocery unit price calculator](https://mjphd66-alt.github.io/three-dinner-planner/pack-calculator.html) compares the total for each size and the cheapest mix in USD before tax. Compare whole pieces, weights (oz, lb, g, kg) or volumes (mL, L, US fl oz). Select **Try lb vs oz** to see two different labels compared in the same unit.
 
+After editing a valid comparison that requires a purchase on the web, adults can optionally report what they bought. Selecting a response sends that choice and a random code to Supper Swap on chatgpt.site. We record the UTC date. If you haven’t bought yet, return to the same tab and select **Update after shopping** to replace the pending answer. The code keeps the update and retries together. We do not send quantities or prices. If a reply is lost, you can retry in the same tab. The v1.4.0 ZIP works offline without this poll.
+
 ## Take the list shopping
 
 1. On the phone you’ll take to the store, select **Shop this list**. Checking off an item leaves your pantry unchanged.

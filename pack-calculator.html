@@ -49,6 +49,17 @@ select:focus-visible,a:focus-visible{outline:3px solid #d88037;outline-offset:2p
 #details div{overflow-wrap:anywhere}
 @media(max-width:390px){.quantity{gap:4px}.quantity select{padding:10px 23px 10px 6px;background-position:right 5px center}.pair input{padding:10px 6px;font-size:18px}.units{display:grid;grid-template-columns:1fr auto}.units select{width:108px}nav a:first-child{font-size:20px}nav a{font-size:14px}}
 @media print{button,footer,nav,details,#message,#manual,#adjust,.examples{display:none!important}aside,aside strong,#details span,#comparison{color:#173d30;background:white}aside:after{display:none}}
+
+#packPoll{border-top:1px dashed #8bac98;margin-top:20px;padding-top:16px}
+#packPoll h3{font:700 19px/1.28 system-ui;margin:0 0 10px}
+#packPoll small{letter-spacing:normal;text-transform:none;color:#e2f1e5;line-height:1.45}
+#pollOptions{display:grid;gap:8px;margin-top:16px}
+#packPoll button{background:#f9f7eb;color:#143f31;line-height:1.25;text-align:left;padding:12px 15px;min-height:44px;border-radius:12px}
+#packPoll button:hover{background:#ffdc91}
+#pollMessage{color:#ffdc91;margin-bottom:0;font-size:16px}
+#pollMessage:empty{display:none}
+#retryChoice,#completeChoice{margin-top:12px}
+@media print{#packPoll{display:none}}
 </style></head><body>
 <nav><a href="index.html">✳ Supper Swap</a><a href="planner.html?menu=week">Plan five nights</a></nav>
 <h1>Which packs cost less at checkout?</h1>
@@ -78,12 +89,28 @@ select:focus-visible,a:focus-visible{outline:3px solid #d88037;outline-offset:2p
 <a id="adjust" href="#need">Adjust quantities and prices</a>
 <div id="message" role="status"></div>
 <textarea id="manual" aria-label="Shopping decision to copy" readonly hidden></textarea>
+<section id="packPoll" hidden aria-labelledby="pollTitle">
+<h3 id="pollTitle">Did this comparison change what you bought?</h3>
+<div id="pollChoices">
+<small>Optional for adults. Tap to send one answer and a random code to Supper Swap on chatgpt.site. The code keeps retries and updates together. We save the date, without prices or quantities.</small>
+<div id="pollOptions">
+<button type="button" data-vote="changed">I switched packs</button>
+<button type="button" data-vote="kept">I bought what I planned</button>
+<button type="button" data-vote="undecided">I bought packs without a prior plan</button>
+<button type="button" data-vote="neither">I left without buying either</button>
+<button type="button" data-vote="waiting">I haven’t bought yet</button>
+</div>
+</div>
+<p id="pollMessage" role="status" tabindex="-1"></p>
+<button type="button" id="completeChoice" hidden>Update after shopping</button>
+<button type="button" id="retryChoice" hidden>Retry the same answer</button>
+</section>
 </aside>
 </main>
 <details><summary>Why can a smaller pack be cheaper?</summary>
 <p>Say you need 16 tortillas and have 6. You need 10 more. One 12-pack at $3 costs less than two 6-packs at $1.80 each. If you have 10 at home, a single 6-pack covers dinner and saves $1.20, even though each tortilla costs more.</p>
 <p>We check combinations of whole packs at the prices entered. Ties favor fewer leftovers, then fewer packs. Leftovers include anything already at home. The estimate excludes tax, travel and multi-buy discounts.</p></details>
-<footer><a href="https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.4.0/Supper-Swap-Store.zip" rel="noreferrer">Free offline kit (ZIP)</a><a href="planner.html?menu=seven">Plan three dinners</a><a href="https://supper-swap-three.mattejay128.chatgpt.site/grocery-pack-calculator?src=pages-pack" rel="noreferrer">Online calculator and optional poll</a><a href="feedback.html#suggest">Suggest an improvement</a></footer>
+<footer><a href="https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.4.0/Supper-Swap-Store.zip" rel="noreferrer">Free offline kit (ZIP)</a><a href="planner.html?menu=seven">Plan three dinners</a><a href="https://supper-swap-three.mattejay128.chatgpt.site/grocery-pack-calculator?src=pages-pack" rel="noreferrer">Main site calculator</a><a href="feedback.html#suggest">Suggest an improvement</a></footer>
 <script>
 // Integer scale factors within each family. One lb is exactly 16 oz.
 const families=[{pieces:1n},{oz:45359237n,lb:725747792n,g:1600000n,kg:1600000000n},{mL:16000000n,L:16000000000n,'US fl oz':473176473n}]
@@ -175,6 +202,16 @@ copy.onclick=async()=>{
   field('message').textContent='Select and copy this text.'
  }
 }
+function focusResult(){
+ const result=field('result')
+ result.focus({preventScroll:true})
+ const rect=result.getBoundingClientRect()
+ if(rect.top<0||rect.bottom>innerHeight)result.scrollIntoView({block:'start'})
+}
+const examples=new Set()
+function comparisonKey(){
+ return [...form.querySelectorAll('input,select')].map(node=>node.type==='number'?node.valueAsNumber:node.value).join('|')
+}
 function loadExample(tortillas){
  const values=tortillas?{need:'14',stock:'0',a:'6',pa:'1.80',b:'10',pb:'2.50'}:
   {need:'2.5',stock:'0',a:'1.5',pa:'4.20',b:'16',pb:'3.10'}
@@ -184,17 +221,89 @@ function loadExample(tortillas){
  syncUnits()
  if(!tortillas)field('bUnit').value='oz'
  for(const [id,value] of Object.entries(values))field(id).value=value
+ examples.add(comparisonKey())
  show()
 }
-field('weightExample').onclick=()=>{loadExample(false);field('result').focus()}
-field('tortillaExample').onclick=()=>{loadExample(true);field('result').focus()}
+field('weightExample').onclick=()=>{loadExample(false);focusResult()}
+field('tortillaExample').onclick=()=>{loadExample(true);focusResult()}
 form.oninput=e=>{intro.textContent=standardIntro;if(e.target.id==='unit')syncUnits();show()}
 const linkedExample=new URLSearchParams(location.search).get('example')==='tortillas'
 function initial(){
  if(linkedExample){document.body.classList.add('example');loadExample(true)}
- else{intro.textContent=standardIntro;syncUnits();show()}
+ else{intro.textContent=standardIntro;syncUnits();examples.add(comparisonKey());show()}
 }
 form.onreset=()=>setTimeout(initial,0)
-form.onsubmit=e=>{e.preventDefault();show();field('result').focus()}
+form.onsubmit=e=>{e.preventDefault();show();focusResult()}
 initial()
+
+// A result can be calculated and copied without contacting the feedback service.
+;(()=>{
+ const panel=field('packPoll'),choices=field('pollChoices'),status=field('pollMessage'),retry=field('retryChoice')
+ const key='supperPackVote1'
+ if(location.origin!=='https://mjphd66-alt.github.io'||!crypto.randomUUID)return
+ const complete=field('completeChoice'),waitOption=field('pollOptions').querySelector('[data-vote="waiting"]')
+ let pending,waitingTicket,sent=false,sending=false,updating=false
+ try{
+  const draft=JSON.parse(sessionStorage.getItem(key))
+  if(draft?.sent)sent=true
+  else if(typeof draft?.ticket==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(draft.ticket)&&
+          ['changed','kept','undecided','neither','waiting'].includes(draft.answer)){
+   if(draft.deferred===true&&draft.answer==='waiting')waitingTicket=draft.ticket
+   else pending={ticket:draft.ticket,answer:draft.answer}
+  }
+ }catch{}
+ function remember(value){try{sessionStorage.setItem(key,JSON.stringify(value))}catch{}}
+ function display(){
+  const deferred=Boolean(waitingTicket)&&!updating&&!pending&&!sent
+  choices.hidden=Boolean(pending)||sent||deferred
+  waitOption.hidden=Boolean(waitingTicket)
+  complete.hidden=!deferred
+  retry.hidden=!pending||sending||sent
+  status.textContent=''
+  if(sent)status.textContent='Thank you. Your answer was received.'
+  else if(deferred)status.textContent='Thanks. Come back to this tab after shopping to update your answer.'
+  else if(updating&&!pending)status.textContent='Your next answer will replace “I haven’t bought yet.”'
+  else if(sending)status.textContent='Sending your answer…'
+  else if(pending)status.textContent='Delivery unconfirmed. You can retry the same answer. We won’t send it automatically.'
+ }
+ if(pending||waitingTicket){panel.hidden=false;display()}
+ complete.onclick=()=>{
+  if(!waitingTicket||pending||sent)return
+  updating=true;display();choices.querySelector('button').focus()
+ }
+ function update(edited){
+  if(!pending&&!waitingTicket)panel.hidden=sent||!(edited&&summary&&!examples.has(comparisonKey())&&out.querySelector('#details'))
+  display()
+ }
+ form.addEventListener('input',()=>update(true))
+ for(const id of ['weightExample','tortillaExample'])field(id).addEventListener('click',()=>update(false))
+ form.addEventListener('reset',()=>update(false))
+ async function send(){
+  if(sending||sent||!pending)return
+  sending=true
+  display()
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000)
+  try{
+   const result=await fetch('https://supper-swap-three.mattejay128.chatgpt.site/api/pack-choice',{
+    method:'POST',body:new URLSearchParams(pending),credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal
+   })
+   if(result.status!==204)throw Error()
+   if(pending.answer==='waiting'){
+    waitingTicket=pending.ticket;remember({...pending,deferred:true})
+   }else{
+    sent=true;waitingTicket=undefined;remember({sent:true})
+   }
+   pending=null;updating=false
+  }catch{}finally{
+   clearTimeout(timer);sending=false;display()
+   if(panel.contains(document.activeElement)||document.activeElement===document.body)status.focus({preventScroll:true})
+  }
+ }
+ field('pollOptions').onclick=e=>{
+  const answer=e.target.dataset.vote
+  if(!answer||panel.hidden||choices.hidden||sent||pending||(waitingTicket&&answer==='waiting'))return
+  pending={ticket:waitingTicket||crypto.randomUUID(),answer};remember(pending);send()
+ }
+ retry.onclick=send
+})()
 </script></body></html>
