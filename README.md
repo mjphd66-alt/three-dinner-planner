@@ -1,12 +1,8 @@
 # Five dinners
 
-## [↓ Free HTML download](https://raw.githubusercontent.com/mjphd66-alt/three-dinner-planner/refs/heads/feature/family-basket-preview-4fd968/five-nights.html)
+## [↓ Download free ZIP](https://raw.githubusercontent.com/mjphd66-alt/three-dinner-planner/refs/heads/feature/family-basket-preview-4fd968/five-nights.zip)
 
-**Alt-click** to save in Windows Edge. A plain click shows code.
-
-**Other devices** — [Open the file](five-nights.html). Choose **↓** or **… → Download** above the code.
-
-Double-click **five-nights.html** to use offline. No account or feedback needed.
+The ZIP contains just **five-nights.html**. Extract it, then double-click the file to use it offline. No account or feedback needed.
 
 <img src="five-nights.png" width="340" alt="Five dinners for four. With six tortillas at home and ten per pack, cheesy bean folds need 20 in total. Buy two packs and have six left. With chicken rice skillets, buy one pack and have four left.">
 
@@ -15,6 +11,8 @@ Double-click **five-nights.html** to use offline. No account or feedback needed.
 In the file, choose **Chicken rice skillets**. Your five dinners now need 12 tortillas instead of 20. With 6 at home, the gap drops from 14 to 6. Select **See list** to check off groceries, or **Reset example** to start over.
 
 The file counts whole tortilla packs and leftovers. It shows the other ingredients in recipe quantities. It does not calculate prices or savings. Print before closing to keep your list.
+
+Prefer a single HTML file? [Open the file page](five-nights.html) and choose **↓ Download raw file** or **… → Download** above the code. In Windows Edge, you can also Alt-click [the raw HTML](https://raw.githubusercontent.com/mjphd66-alt/three-dinner-planner/refs/heads/feature/family-basket-preview-4fd968/five-nights.html) to save it. A plain click on the raw HTML shows code.
 
 ## Other free tools
 
@@ -85,6 +83,10 @@ Open the [free price worksheet](printable.html#basket) or print the [two-page re
 Enter usable quantities in the unit shown. For the sample's canned chickpeas only, the recipe uses whole 15 oz cans, so compare the labeled weight before draining. Adjust any quantities or USD prices and print, copy or save the resulting list as text. The two-page PDF keeps its original example prices.
 
 The original v1.4.0 release predates this estimate and printable. For the full branch planner, download the HTML and PDF files together and open index.html. The five-night example at the top works on its own. A copy of planner.html alone can plan and estimate packs.
+
+## Check the download
+
+Run `python tests/check_download.py` to verify the ZIP contains only the matching HTML. After editing five-nights.html, rebuild it with `python tests/check_download.py --build`. Both commands use only Python’s standard library.
 
 ## Run the browser checks
 
