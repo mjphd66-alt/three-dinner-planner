@@ -53,34 +53,62 @@ li span{white-space:nowrap}
 li:last-child b{font-weight:750}
 #math{padding:11px;border-radius:10px;background:#f8edcf;font-weight:650}
 #list{margin-top:23px;scroll-margin-top:15px}
-#items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}
-#items label{cursor:pointer;display:flex;align-items:center;gap:11px;min-height:46px;padding:8px 0;border-top:1px solid #cbd9cc;break-inside:avoid}
-#items label:first-child{grid-column:1/-1;font-weight:700}
-input[type=checkbox]{flex:none;width:21px;height:21px;margin:0}
-input:checked+span{text-decoration:line-through;color:#52685e}
+#direction{font-size:18px;margin:10px 0 0}
+#direction strong{color:#15493f}
+#changes{font-weight:650;margin-top:6px}
+#items label{cursor:pointer;display:grid;grid-template-columns:22px minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;min-height:46px;padding:10px 0;border-top:1px solid #cbd9cc;break-inside:avoid}
+#items label:first-child{border-top:2px solid #768e81}
+input[type=checkbox]{width:21px;height:21px;margin:0}
+input:checked+span strong{text-decoration:line-through;color:#52685e}
+.other,.change,.buy{font-size:16px}
+.other{color:#465d55}
+.change{font-weight:700}
+.more{color:#943816}
+.less{color:#155547}
+.same{font-weight:500;color:#465d55}
+.buy{display:block;font-weight:650}
+.pack-change{display:block}
+#list a{color:inherit;font-weight:650;display:inline-block;margin-top:14px;padding:6px 0}
+#summary{border-top:1px solid #cbd9cc;padding-top:14px;margin-top:18px}
+#summary a{color:#15493f;font-weight:700;display:inline-block;padding:6px 0}
+#summary p{margin-top:3px}
 footer{flex-wrap:wrap;margin-top:17px}
 #print{font-weight:700;padding:11px 18px;background:#15493f;border-radius:30px;color:white}
 #print:disabled{opacity:.55;cursor:default}
-@media(max-width:770px){
+@media screen and (max-width:770px){
  main{max-width:540px;padding:14px 10px 26px}
  header{margin:0 4px 14px;padding-bottom:11px}
- .layout,#items{display:block}
+ .layout{display:block}
+ #items label{grid-template-columns:22px minmax(0,1fr) auto;gap:4px 10px}
+ #items label>span:first-of-type{grid-column:2/-1}
+ #items .other{grid-column:2}
+ #items .change{text-align:right}
+ #items label:first-child .change{grid-column:2/-1;text-align:left}
+ .pack-change{display:inline}
+ .pack-change:not(:empty)::before{content:" · "}
+ #items .other,#items .change,#items .buy{font-size:15px}
  #compare,.pad{padding:17px}
  .choice{padding:12px}
  h1{font-size:31px}
  svg{width:70px}
  .pad,#list{margin-top:16px}
 }
-@media(max-width:345px){#compare,.pad{padding:12px}.choice strong{font-size:16px}.inputs{gap:8px}svg{width:55px}}
+@media screen and (max-width:345px){#compare,.pad{padding:12px}.choice strong{font-size:16px}.inputs{gap:8px}svg{width:55px}}
 @media print{
- @page{margin:0.55in}
- body,main,.pad,#compare{background:white;padding:0;max-width:none;border:0;font-size:11pt}
- header,.actions,.choice,svg,.prompt,.inputs,#print,aside small,footer,.help{display:none}
- h1,h2{font-size:18pt;max-width:none}
+ @page{size:letter;margin:.5in}
+ body,main,.pad,#compare{background:white;color:black;padding:0;max-width:none;border:0;font-size:11pt}
+ header,.actions,.choice,svg,.prompt,.inputs,#print,aside small,footer,#summary,#list a,#items .other{display:none}
+ h1,h2{font-size:17pt;max-width:none}
  .layout{display:block}
- .top,.pad,#list{margin:8pt 0}
- #items{display:grid;grid-template-columns:1fr 1fr}
- li,#items label{min-height:0;padding:6pt 0}
+ .top,.pad,#list{margin:6pt 0}
+ .help,#direction{margin:4pt 0;font-size:10.5pt}
+ .tag,#direction strong,#items .change,input:checked+span strong{color:black}
+ input:checked+span strong{text-decoration:none}
+ li{padding:2pt 0}
+ #math{padding:5pt 0;background:none}
+ #items label{grid-template-columns:15pt 1fr 132pt;gap:6pt;min-height:0;padding:6pt 0}
+ #items .change,#items .buy{font-size:10.5pt;text-align:left}
+ #items input{width:12pt;height:12pt}
 }
 </style>
 </head>
@@ -90,7 +118,7 @@ footer{flex-wrap:wrap;margin-top:17px}
 <noscript>Open this file in a browser with JavaScript enabled to compare the menus.</noscript>
 <div class="layout">
 <aside>
- <section id="compare" aria-labelledby="title">
+ <section id="compare" tabindex="-1" aria-labelledby="title">
   <div class="tag">5 DINNERS &nbsp; / &nbsp; SERVES 4</div>
   <div class="top">
    <h1 id="title">How many tortillas?</h1>
@@ -105,16 +133,16 @@ footer{flex-wrap:wrap;margin-top:17px}
    </svg>
   </div>
   <div class="inputs">
-   <label>At home<input type="number" id="home" value="6" min="0" max="999" required inputmode="numeric"></label>
-   <label>Per pack<input type="number" id="size" value="10" min="1" max="999" required inputmode="numeric"></label>
+   <label>At home<input type="number" id="home" aria-describedby="warning" value="6" min="0" max="999" required inputmode="numeric"></label>
+   <label>Per pack<input type="number" id="size" aria-describedby="warning" value="10" min="1" max="999" required inputmode="numeric"></label>
   </div>
   <p role="alert" id="warning"></p>
-  <p class="prompt">Pick dinner 5 to update your list</p>
+  <p class="prompt">Pick dinner 5 to compare totals</p>
   <button class="choice" id="folds" aria-pressed="true"><strong>Cheesy bean folds</strong><span></span><b></b></button>
   <button class="choice" id="rice" aria-pressed="false"><strong>Chicken rice skillets</strong><span></span><b></b></button>
  </section>
- <div class="actions"><button id="reset">Reset example</button><a href="#list">See list ↓</a></div>
- <small>Only tortillas are counted in packs. Leftovers include any extras at home. No prices or savings are calculated.</small>
+ <div class="actions"><button id="reset">Reset example</button><a href="#list">See all 12 ↓</a></div>
+ <small>Only tortillas use your stock and pack size. Using fewer may still take the same number of packs. Fewer packs don’t guarantee a cheaper basket.</small>
 </aside>
 <section class="pad">
  <h2>Five nights for four</h2>
@@ -127,12 +155,22 @@ footer{flex-wrap:wrap;margin-top:17px}
   <li><b id="last"></b><span id="portion"></span></li>
  </ol>
  <p id="math" role="status"></p>
+ <div id="summary">
+  <div class="tag">ACROSS ALL FIVE DINNERS</div>
+  <p id="quick"></p>
+  <a href="#list">Compare all 12 ingredients ↓</a>
+ </div>
 </section>
 </div>
-<section id="list" class="pad">
- <h2>Shopping list</h2>
- <p class="help">Other ingredients show the full amounts for five dinners. Check what you already have or pick up. Changed quantities clear their checks.</p>
+<section id="list" class="pad" tabindex="-1" aria-labelledby="list-title">
+ <h2 id="list-title">Shopping list</h2>
+ <div role="status" aria-atomic="true">
+  <p id="direction">From <b id="from"></b> to <strong id="to"></strong> (selected)</p>
+  <p id="changes"></p>
+ </div>
+ <p class="help">Bold amounts cover five dinners for four. Only tortillas show what to buy. Check your supplies and tick off what you have covered. Changes clear affected checks.</p>
  <div id="items"></div>
+ <a id="back" href="#compare">↑ Change dinner 5</a>
 </section>
 <footer><span>Changes stay in this tab. Print a copy before closing or reloading.</span><button id="print">Print menu &amp; list</button></footer>
 </main>
@@ -143,28 +181,45 @@ const home = byId('home'), size = byId('size')
 const options = [byId('folds'), byId('rice')]
 let dinner = 0
 
-// Totals for four from the two fixed menus, in the same order as the buttons.
-const amounts = [
- ['12 oz cooked chicken', '24 oz cooked chicken'],
- ['5 cups shredded cheese', '3 cups shredded cheese'],
- ['2 cups corn', '2 cups corn'],
- ['4 cups cooked rice', '8 cups cooked rice'],
- ['4 cups drained black beans', '2 cups drained black beans'],
- ['2 cups salsa', '1 cup salsa'],
- ['12 oz dry pasta', '12 oz dry pasta'],
- ['2 cups tomato sauce', '2 cups tomato sauce'],
- ['2 cups peas', '3 cups peas'],
- ['8 eggs', '8 eggs'],
- ['1 cup diced peppers', '2 cups diced peppers']
+// Five-night totals for four. The same pair feeds both the list and comparison.
+const ingredients = [
+ ['tortillas', '', 20, 12],
+ ['cooked chicken', 'oz', 12, 24],
+ ['shredded cheese', 'cups', 5, 3],
+ ['corn', 'cups', 2, 2],
+ ['cooked rice', 'cups', 4, 8],
+ ['drained black beans', 'cups', 4, 2],
+ ['salsa', 'cups', 2, 1],
+ ['dry pasta', 'oz', 12, 12],
+ ['tomato sauce', 'cups', 2, 2],
+ ['peas', 'cups', 2, 3],
+ ['eggs', '', 8, 8],
+ ['diced peppers', 'cups', 1, 2]
 ]
-const rows = Array.from({length: amounts.length + 1}, () => {
+const firstFour = [...document.querySelectorAll('ol li:not(:last-child) span')]
+ .reduce((total, node) => total + Number(node.textContent), 0)
+const names = options.map(button => button.querySelector('strong').textContent)
+
+function amount(n, unit) {
+ if (!unit) return String(n)
+ return n + ' ' + (n === 1 && unit === 'cups' ? 'cup' : unit)
+}
+
+function difference(delta, unit) {
+ if (!delta) return 'Same amount'
+ if (!unit) return Math.abs(delta) + (delta > 0 ? ' more' : ' fewer')
+ return amount(Math.abs(delta), unit) + (delta > 0 ? ' more' : ' less')
+}
+
+const rows = ingredients.map(([food, unit, ...totals], i) => {
  const label = document.createElement('label')
- const box = document.createElement('input')
- const text = document.createElement('span')
- box.type = 'checkbox'
- label.append(box, text)
+ label.innerHTML = '<input type="checkbox"><span><strong></strong><span class="buy"></span></span>' +
+   '<span class="other"></span><span class="change"></span>'
+ const [box, selected, other, change] = label.children
+ const [title, buy] = selected.children
+ if (i) buy.remove()
  byId('items').append(label)
- return {box, text}
+ return {box, title, buy, other, change, food, unit, totals}
 })
 
 function update() {
@@ -173,30 +228,69 @@ function update() {
  for (const input of [home, size]) input.setAttribute('aria-invalid', !input.validity.valid)
  byId('warning').textContent = valid ? '' : 'Use whole tortillas. Enter 0–999 at home and 1–999 per pack.'
  byId('print').disabled = !valid
- byId('last').textContent = options[dinner].querySelector('strong').textContent
- byId('portion').textContent = dinner ? 0 : 8
- let item = 'Tortillas · Check both numbers above.'
+ const alt = 1 - dinner
+ byId('last').textContent = byId('to').textContent = names[dinner]
+ byId('from').textContent = names[alt]
+ const needs = rows[0].totals
+ byId('portion').textContent = needs[dinner] - firstFour
+ const packs = valid ? needs.map(need => Math.ceil(Math.max(0, need - have) / pack)) : []
+ let order = 'Check both tortilla numbers above.'
  options.forEach((button, i) => {
-  const need = i ? 12 : 20
-  const gap = Math.max(0, need - have)
-  const packs = Math.ceil(gap / pack)
-  const left = have + packs * pack - need
-  const buy = packs ? 'Buy ' + packs + (packs === 1 ? ' pack' : ' packs') : 'No packs needed'
+  const need = needs[i]
   button.setAttribute('aria-pressed', i === dinner)
-  button.querySelector('span').textContent = valid ? 'Need ' + need + ' · Short ' + gap : 'Need ' + need
-  button.querySelector('b').textContent = valid ? buy + ' · ' + left + ' left' : 'Check quantities'
+  const use = button.querySelector('span')
+  const result = button.querySelector('b')
+  if (!valid) {
+   use.textContent = 'Need ' + need
+   result.textContent = 'Check quantities'
+   byId('math').textContent = 'Check your tortilla quantities.'
+   return
+  }
+  const gap = Math.max(0, need - have)
+  const left = have + packs[i] * pack - need
+  const buy = packs[i] ? 'Buy ' + packs[i] + (packs[i] === 1 ? ' pack' : ' packs') : 'No packs needed'
+  use.textContent = 'Need ' + need + ' · Short ' + gap
+  result.textContent = buy + ' · ' + left + ' left'
   if (i !== dinner) return
-  byId('math').textContent = valid
-    ? need + ' needed − ' + have + ' at home = ' + gap + ' to buy before rounding.' : 'Check your tortilla quantities.'
-  if (valid && have > need) byId('math').textContent = need + ' needed · ' + have + ' at home. You have enough.'
-  if (valid) item = 'Tortillas · ' + buy + (packs ? ' of ' + pack : '') + ' · ' + left + ' left'
+  byId('math').textContent = need + ' needed · ' + have + ' at home · ' + pack + ' per pack. ' +
+    (gap ? 'Short ' + gap + ' before rounding.' : 'You have enough.')
+  order = buy + (packs[i] ? ' of ' + pack : '') + ' · ' + left + ' left'
  })
- rows.forEach(({box, text}, i) => {
-  const value = i ? amounts[i - 1][dinner] : item
-  if (value !== text.textContent) box.checked = false
-  text.textContent = value
-  box.disabled = i === 0 && !valid
+ const packDelta = valid ? packs[dinner] - packs[alt] : 0
+ const packNote = packDelta === 0 ? 'Same pack count'
+   : difference(packDelta, '') + (Math.abs(packDelta) === 1 ? ' pack' : ' packs')
+ let more = 0, less = 0
+ rows.forEach(({box, title, buy, other, change, food, unit, totals}, i) => {
+  const delta = totals[dinner] - totals[alt]
+  if (delta > 0) more++
+  if (delta < 0) less++
+  const value = amount(totals[dinner], unit) + ' ' + food
+  if (title.textContent !== value || (!i && buy.textContent !== order)) box.checked = false
+  title.textContent = value
+  other.textContent = 'vs ' + amount(totals[alt], unit || food)
+  const usage = difference(delta, unit) + (i ? '' : ' tortillas')
+  change.textContent = usage
+  change.className = 'change ' + (delta > 0 ? 'more' : delta < 0 ? 'less' : 'same')
+  if (!i) {
+   buy.textContent = order
+   box.disabled = !valid
+   if (valid) {
+    const note = document.createElement('span')
+    note.className = 'pack-change'
+    note.textContent = packNote
+    change.append(note)
+   }
+  }
+  const selected = value + ' for the week with ' + names[dinner] + (i ? '' : '. ' + order)
+  box.setAttribute('aria-label', selected +
+    '. Compared with ' + amount(totals[alt], unit || food) + ' for ' + names[alt] +
+    '. ' + usage + (!i && valid ? '. ' + packNote : ''))
  })
+ byId('changes').textContent = 'Use more of ' + more + ' ingredients, less of ' + less +
+   ' and the same amount of ' + (rows.length - more - less) + '.'
+ byId('quick').textContent = 'With ' + names[dinner] + ' instead of ' + names[alt] +
+   ', use ' + difference(needs[dinner] - needs[alt], '') + ' tortillas and ' +
+   difference(rows[1].totals[dinner] - rows[1].totals[alt], 'oz') + ' cooked chicken.'
 }
 options.forEach((button, i) => button.onclick = () => { dinner = i; update() })
 home.oninput = size.oninput = update

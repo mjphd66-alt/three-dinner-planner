@@ -6,11 +6,11 @@ The ZIP contains just **five-nights.html**. Extract it, then double-click the fi
 
 <img src="five-nights.png" width="340" alt="Five dinners for four. With six tortillas at home and ten per pack, cheesy bean folds need 20 in total. Buy two packs and have six left. With chicken rice skillets, buy one pack and have four left.">
 
-### Change just the last dinner
+### What changes on night five?
 
-In the file, choose **Chicken rice skillets**. Your five dinners now need 12 tortillas instead of 20. With 6 at home, the gap drops from 14 to 6. Select **See list** to check off groceries, or **Reset example** to start over.
+Switch from **Cheesy bean folds** to **Chicken rice skillets**. For four people over five nights, tortillas drop from 20 to 12. With 6 at home and 10 per pack, buy **1 pack instead of 2**. Cooked chicken goes up from 12 to 24 oz and cooked rice from 4 to 8 cups. Fewer tortilla packs alone don’t tell you whether the whole basket costs less.
 
-The file counts whole tortilla packs and leftovers. It shows the other ingredients in recipe quantities. It does not calculate prices or savings. Print before closing to keep your list.
+Choose **See all 12** to compare the five-night totals and check off the amounts you’ve covered. Only tortillas use your stock and pack size. Print the selected menu and list before closing, or choose **Reset example** to start over.
 
 Prefer a single HTML file? [Open the file page](five-nights.html) and choose **↓ Download raw file** or **… → Download** above the code. In Windows Edge, you can also Alt-click [the raw HTML](https://raw.githubusercontent.com/mjphd66-alt/three-dinner-planner/refs/heads/feature/family-basket-preview-4fd968/five-nights.html) to save it. A plain click on the raw HTML shows code.
 

@@ -80,20 +80,43 @@ def exercise(browser, root, mobile, offline=False):
     assert find('#rice span').inner_text() == 'Need 12 · Short 6'
     assert find('#rice b').inner_text() == 'Buy 1 pack · 4 left'
     boxes = find('#items input')
+    folds = ['20 tortillas', '12 oz cooked chicken', '5 cups shredded cheese', '2 cups corn',
+             '4 cups cooked rice', '4 cups drained black beans', '2 cups salsa', '12 oz dry pasta',
+             '2 cups tomato sauce', '2 cups peas', '8 eggs', '1 cup diced peppers']
+    rice = ['12 tortillas', '24 oz cooked chicken', '3 cups shredded cheese', '2 cups corn',
+            '8 cups cooked rice', '2 cups drained black beans', '1 cup salsa', '12 oz dry pasta',
+            '2 cups tomato sauce', '3 cups peas', '8 eggs', '2 cups diced peppers']
+    assert find('#items strong').all_text_contents() == folds
+    for choice, selected, other in [('rice', rice, folds), ('folds', folds, rice)]:
+        for box in boxes.all():
+            box.check()
+        find('#' + choice).press('Space')
+        assert find('#to').inner_text() == find('#last').inner_text() == find('#' + choice + ' strong').inner_text()
+        assert find('#from').inner_text() == find('.choice[aria-pressed=false] strong').inner_text()
+        assert find('#' + choice).get_attribute('aria-pressed') == 'true'
+        assert find('#items strong').all_text_contents() == selected
+        for i, (now, before) in enumerate(zip(selected, other)):
+            assert boxes.nth(i).is_checked() == (now == before)
+            assert find('.other').nth(i).inner_text() == 'vs ' + ' '.join(before.split()[:2])
+        assert find('.same').count() == find('.less').count() == find('.more').count() == 4
+        assert find('.change').nth(1).inner_text() == ('12 oz more' if choice == 'rice' else '12 oz less')
+        assert find('.buy').inner_text() == ('Buy 1 pack of 10 · 4 left' if choice == 'rice'
+                                            else 'Buy 2 packs of 10 · 6 left')
+        check_width()
     boxes.first.check()
-    boxes.nth(3).check()
-    find('#rice').click()
-    assert find('#last').inner_text() == 'Chicken rice skillets'
-    assert find('#rice').get_attribute('aria-pressed') == 'true'
+    find('#home').fill('0')
     assert not boxes.first.is_checked() and boxes.nth(3).is_checked()
-    assert 'Buy 1 pack of 10 · 4 left' in find('#items').inner_text()
-    assert '24 oz cooked chicken' in find('#items').inner_text()
-    find('#folds').click()
-    assert 'Buy 2 packs of 10 · 6 left' in find('#items').inner_text()
+    assert find('.pack-change').inner_text() == 'Same pack count'
+    assert find('#rice b').inner_text() == 'Buy 2 packs · 8 left'
+    boxes.first.check()
+    find('#size').fill('8')
+    assert not boxes.first.is_checked() and boxes.nth(3).is_checked()
+    find('#reset').click()
     for field, value in [('#size', '0'), ('#home', ''), ('#size', '1.5'), ('#home', '-1')]:
         find(field).fill(value)
         assert find('#print').is_disabled() and boxes.first.is_disabled()
         assert find('#warning').inner_text() and 'Buy' not in find('#items').inner_text()
+        assert not find('.pack-change').count() and 'left' not in find('.buy').inner_text()
         find('#reset').click()
     for have, size, result in [(0, 10, 'Buy 2 packs · 0 left'), (6, 7, 'Buy 2 packs · 0 left'),
                                (19, 1, 'Buy 1 pack · 0 left'), (20, 8, 'No packs needed · 0 left'),
