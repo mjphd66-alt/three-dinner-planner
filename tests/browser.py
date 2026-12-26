@@ -129,6 +129,43 @@ def exercise(browser, root, mobile, offline=False):
     assert not find('#items input:checked').count()
     assert find('#folds b').inner_text() == 'Buy 2 packs · 6 left'
     assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
+    # The trip is counted once, independently of future pack sizes or check marks.
+    find('#toggle').press('Enter')
+    assert find('#then').input_value() == '10'
+    find('#bought').fill('2')
+    find('#toggle').press('Space')
+    find('#rice').click()
+    assert find('#record').is_visible() and '26 for five nights' in find('#record').inner_text()
+    assert find('#rice b').inner_text() == '0 more packs · 14 left'
+    boxes.first.check()
+    boxes.first.uncheck()
+    assert find('#bought').input_value() == '2'
+    boxes.nth(3).check()
+    find('#toggle').click()
+    find('#bought').fill('1')
+    find('#folds').click()
+    assert find('#folds b').inner_text() == '1 more pack · 6 left'
+    boxes.first.check()
+    find('#size').fill('8')
+    assert find('#then').input_value() == '10'
+    assert find('.buy').inner_text() == 'Short 4 · 1 more pack of 8 · 4 left'
+    assert not boxes.first.is_checked() and boxes.nth(3).is_checked()
+    find('#then').fill('0')
+    find('#toggle').click()
+    assert find('#warning').inner_text() and find('#print').is_disabled()
+    assert boxes.first.is_disabled() and 'left' not in find('#items').inner_text()
+    find('#clear').click()
+    assert find('#folds b').inner_text() == 'Buy 2 packs · 2 left'
+    assert boxes.nth(3).is_checked()
+    find('#toggle').click()
+    assert find('#then').input_value() == '8'
+    find('#bought').fill('2')
+    find('#rice').click()
+    assert find('#rice b').inner_text() == '0 more packs · 10 left'
+    find('#reset').click()
+    assert find('#past').is_hidden() and not find('#record').inner_text()
+    assert find('#folds b').inner_text() == 'Buy 2 packs · 6 left'
+    assert not find('#items input:checked').count()
     capture('five-nights')
     print(width, 'five dinners, swap, stock, rounding and list checks OK')
 

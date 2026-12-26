@@ -21,7 +21,18 @@ h2{font-size:28px}
 #compare,.pad{background:white;border-radius:22px;border:1px solid #d6dcca;padding:22px}
 .top{align-items:center;margin:7px 0 20px}
 svg{width:86px;flex:none}
-.inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.inputs label{font-size:15px;display:flex;flex-direction:column;justify-content:end}
+.purchase{margin-top:12px;font-size:15px;border-block:1px solid #d6dcca}
+.purchase button{font-weight:700;min-height:44px}
+#toggle{display:flex;align-items:center;gap:8px;width:100%;text-align:left}
+#toggle::before{content:"+";font-size:21px;color:#993c21}
+#toggle[aria-expanded=true]::before{content:"−"}
+#past{padding-bottom:12px}
+#past p{margin-top:8px}
+#record:not(:empty){white-space:pre-line;border-left:3px solid #c88323;padding:7px 10px;background:#f8edcf;font-weight:650}
+#clear{color:#913b22;text-decoration:underline;text-underline-offset:3px}
+#counted:not(:empty){display:block;font-size:15px;font-weight:500;margin:2px 0}
 .inputs label,.prompt{font-weight:700}
 input,button{font:inherit;color:inherit;accent-color:#175347}
 input[type=number]{display:block;min-width:0;width:100%;border:1px solid #768e81;border-radius:10px;background:#fffefa;padding:8px 12px;margin-top:5px;font:bold 23px/1.3 system-ui}
@@ -51,7 +62,7 @@ li::before{content:counter(night);color:#934523;font-weight:700}
 li b{flex:1;font-weight:550}
 li span{white-space:nowrap}
 li:last-child b{font-weight:750}
-#math{padding:11px;border-radius:10px;background:#f8edcf;font-weight:650}
+#math{white-space:pre-line;padding:11px;border-radius:10px;background:#f8edcf;font-weight:650}
 #list{margin-top:23px;scroll-margin-top:15px}
 #direction{font-size:18px;margin:10px 0 0}
 #direction strong{color:#15493f}
@@ -93,11 +104,11 @@ footer{flex-wrap:wrap;margin-top:17px}
  svg{width:70px}
  .pad,#list{margin-top:16px}
 }
-@media screen and (max-width:345px){#compare,.pad{padding:12px}.choice strong{font-size:16px}.inputs{gap:8px}svg{width:55px}}
+@media screen and (max-width:345px){#compare,.pad{padding:12px}.choice strong{font-size:16px}.choice b{font-size:20px}#record{font-size:14px}.inputs{gap:8px}svg{width:55px}}
 @media print{
  @page{size:letter;margin:.5in}
  body,main,.pad,#compare{background:white;color:black;padding:0;max-width:none;border:0;font-size:11pt}
- header,.actions,.choice,svg,.prompt,.inputs,#print,aside small,footer,#summary,#list a,#items .other{display:none}
+ header,.actions,.choice,svg,.prompt,.inputs,.purchase,#counted:not(:empty),#print,aside small,footer,#summary,#list a,#items .other{display:none}
  h1,h2{font-size:17pt;max-width:none}
  .layout{display:block}
  .top,.pad,#list{margin:6pt 0}
@@ -106,7 +117,7 @@ footer{flex-wrap:wrap;margin-top:17px}
  input:checked+span strong{text-decoration:none}
  li{padding:2pt 0}
  #math{padding:5pt 0;background:none}
- #items label{grid-template-columns:15pt 1fr 132pt;gap:6pt;min-height:0;padding:6pt 0}
+ #items label{grid-template-columns:15pt 1fr 162pt;gap:6pt;min-height:0;padding:5pt 0}
  #items .change,#items .buy{font-size:10.5pt;text-align:left}
  #items input{width:12pt;height:12pt}
 }
@@ -133,8 +144,20 @@ footer{flex-wrap:wrap;margin-top:17px}
    </svg>
   </div>
   <div class="inputs">
-   <label>At home<input type="number" id="home" aria-describedby="warning" value="6" min="0" max="999" required inputmode="numeric"></label>
-   <label>Per pack<input type="number" id="size" aria-describedby="warning" value="10" min="1" max="999" required inputmode="numeric"></label>
+   <label>Before shopping<input type="number" id="home" aria-describedby="warning" value="6" min="0" max="999" required inputmode="numeric"></label>
+   <label>Next pack size<input type="number" id="size" aria-describedby="warning" value="10" min="1" max="999" required inputmode="numeric"></label>
+  </div>
+  <div class="purchase">
+   <button id="toggle" aria-expanded="false" aria-controls="past">Already bought packs?</button>
+   <div id="past" hidden>
+    <div class="inputs">
+     <label>Packs bought<input type="number" id="bought" value="0" min="0" max="999" required inputmode="numeric" aria-describedby="basis warning" disabled></label>
+     <label>Per pack then<input type="number" id="then" min="1" max="999" required inputmode="numeric" aria-describedby="basis warning" disabled></label>
+    </div>
+    <p id="basis">Use your starting count before this trip. Don’t add these packs to it or subtract tortillas already eaten. The next pack size won’t change this record.</p>
+   </div>
+   <p id="record" role="status"></p>
+   <button id="clear" hidden>Clear purchase</button>
   </div>
   <p role="alert" id="warning"></p>
   <p class="prompt">Pick dinner 5 to compare totals</p>
@@ -142,7 +165,7 @@ footer{flex-wrap:wrap;margin-top:17px}
   <button class="choice" id="rice" aria-pressed="false"><strong>Chicken rice skillets</strong><span></span><b></b></button>
  </section>
  <div class="actions"><button id="reset">Reset example</button><a href="#list">See all 12 ↓</a></div>
- <small>Only tortillas use your stock and pack size. Using fewer may still take the same number of packs. Fewer packs don’t guarantee a cheaper basket.</small>
+ <small>Only tortillas use your stock and pack sizes. Count all five dinners, including any you’ve eaten. Fewer tortillas can still take the same number of packs.</small>
 </aside>
 <section class="pad">
  <h2>Five nights for four</h2>
@@ -168,7 +191,7 @@ footer{flex-wrap:wrap;margin-top:17px}
   <p id="direction">From <b id="from"></b> to <strong id="to"></strong> (selected)</p>
   <p id="changes"></p>
  </div>
- <p class="help">Bold amounts cover five dinners for four. Only tortillas show what to buy. Check your supplies and tick off what you have covered. Changes clear affected checks.</p>
+ <p class="help">Bold amounts cover five dinners for four. Only tortillas show what to buy. Check off what you have covered. Checks don’t record purchases. Changes clear affected checks.</p>
  <div id="items"></div>
  <a id="back" href="#compare">↑ Change dinner 5</a>
 </section>
@@ -179,6 +202,7 @@ footer{flex-wrap:wrap;margin-top:17px}
 const byId = id => document.getElementById(id)
 const home = byId('home'), size = byId('size')
 const options = [byId('folds'), byId('rice')]
+const bought = byId('bought'), then = byId('then'), toggle = byId('toggle')
 let dinner = 0
 
 // Five-night totals for four. The same pair feeds both the list and comparison.
@@ -218,47 +242,76 @@ const rows = ingredients.map(([food, unit, ...totals], i) => {
  const [box, selected, other, change] = label.children
  const [title, buy] = selected.children
  if (i) buy.remove()
+ else {
+  const counted = document.createElement('span')
+  counted.id = 'counted'
+  selected.insertBefore(counted, buy)
+ }
  byId('items').append(label)
  return {box, title, buy, other, change, food, unit, totals}
 })
 
+// The starting stock is from before the trip. Compare it with all five dinners.
+function supply() {
+ const active = !bought.disabled
+ const fields = active ? [home, size, bought, then] : [home, size]
+ for (const field of fields) field.setAttribute('aria-invalid', !field.validity.valid)
+ const bad = fields.find(field => !field.validity.valid)
+ byId('warning').textContent = bad
+   ? bad.labels[0].textContent + ' needs a whole number from ' + bad.min + ' to ' + bad.max + '.' : ''
+ const recorded = active && bought.validity.valid && then.validity.valid
+ const count = recorded ? bought.valueAsNumber : 0
+ const pieces = count ? count * then.valueAsNumber : 0
+ const start = home.valueAsNumber
+ const total = start + pieces
+ const receipt = count ? count + (count === 1 ? ' pack' : ' packs') + ' × ' + then.valueAsNumber + ' = ' + pieces + (pieces === 1 ? ' tortilla' : ' tortillas') : ''
+ const tally = count && home.validity.valid ? start + ' + ' + pieces + ' = ' + total + ' for five nights.' : ''
+ byId('record').textContent = active && !recorded ? 'Check the packs bought and their original size.'
+   : count ? 'Bought ' + receipt + '.\n' + tally : ''
+ toggle.textContent = !byId('past').hidden ? 'Hide purchase details'
+   : active && (!recorded || count) ? 'Edit packs bought' : 'Already bought packs?'
+ byId('clear').hidden = !active || (byId('past').hidden && recorded && !count)
+ byId('print').disabled = !!bad
+ byId('counted').textContent = !bad && count ? start + ' to start + ' + pieces + ' bought = ' + total + '.' : ''
+ return bad ? null : {total, pack: size.valueAsNumber, receipt, tally}
+}
+
+function plan(need, stock) {
+ const gap = Math.max(0, need - stock.total)
+ const packs = Math.ceil(gap / stock.pack)
+ const left = stock.total + packs * stock.pack - need
+ const label = packs === 1 ? ' pack' : ' packs'
+ const action = stock.receipt ? packs + ' more' + label
+   : packs ? 'Buy ' + packs + label : 'No packs needed'
+ const result = action + ' · ' + left + ' left'
+ const order = (stock.receipt ? 'Short ' + gap + ' · ' : '') + action +
+   (packs ? ' of ' + stock.pack : '') + ' · ' + left + ' left'
+ return {gap, packs, result, order}
+}
+
 function update() {
- const have = home.valueAsNumber, pack = size.valueAsNumber
- const valid = home.validity.valid && size.validity.valid
- for (const input of [home, size]) input.setAttribute('aria-invalid', !input.validity.valid)
- byId('warning').textContent = valid ? '' : 'Use whole tortillas. Enter 0–999 at home and 1–999 per pack.'
- byId('print').disabled = !valid
+ const stock = supply()
  const alt = 1 - dinner
  byId('last').textContent = byId('to').textContent = names[dinner]
  byId('from').textContent = names[alt]
  const needs = rows[0].totals
  byId('portion').textContent = needs[dinner] - firstFour
- const packs = valid ? needs.map(need => Math.ceil(Math.max(0, need - have) / pack)) : []
- let order = 'Check both tortilla numbers above.'
+ const plans = stock ? needs.map(need => plan(need, stock)) : []
  options.forEach((button, i) => {
-  const need = needs[i]
   button.setAttribute('aria-pressed', i === dinner)
-  const use = button.querySelector('span')
-  const result = button.querySelector('b')
-  if (!valid) {
-   use.textContent = 'Need ' + need
-   result.textContent = 'Check quantities'
-   byId('math').textContent = 'Check your tortilla quantities.'
-   return
-  }
-  const gap = Math.max(0, need - have)
-  const left = have + packs[i] * pack - need
-  const buy = packs[i] ? 'Buy ' + packs[i] + (packs[i] === 1 ? ' pack' : ' packs') : 'No packs needed'
-  use.textContent = 'Need ' + need + ' · Short ' + gap
-  result.textContent = buy + ' · ' + left + ' left'
-  if (i !== dinner) return
-  byId('math').textContent = need + ' needed · ' + have + ' at home · ' + pack + ' per pack. ' +
-    (gap ? 'Short ' + gap + ' before rounding.' : 'You have enough.')
-  order = buy + (packs[i] ? ' of ' + pack : '') + ' · ' + left + ' left'
+  button.querySelector('span').textContent = 'Need ' + needs[i] + (stock ? ' · Short ' + plans[i].gap : '')
+  button.querySelector('b').textContent = stock ? plans[i].result : 'Check quantities'
  })
- const packDelta = valid ? packs[dinner] - packs[alt] : 0
+ const order = stock ? plans[dinner].order : 'Check your tortilla quantities.'
+ const purchase = stock && stock.receipt ? 'Bought ' + stock.receipt + '. ' + stock.tally + '\n' : ''
+ byId('math').textContent = stock
+   ? (purchase || stock.total + ' before shopping. ') + needs[dinner] + ' needed · ' +
+     plans[dinner].gap + ' short · ' + stock.pack + ' per new pack.'
+   : order
+ const packDelta = stock ? plans[dinner].packs - plans[alt].packs : 0
  const packNote = packDelta === 0 ? 'Same pack count'
-   : difference(packDelta, '') + (Math.abs(packDelta) === 1 ? ' pack' : ' packs')
+   : difference(packDelta, '') + (Math.abs(packDelta) === 1 ? ' pack' : ' packs') +
+     (stock.receipt ? ' vs other menu' : '')
  let more = 0, less = 0
  rows.forEach(({box, title, buy, other, change, food, unit, totals}, i) => {
   const delta = totals[dinner] - totals[alt]
@@ -273,18 +326,18 @@ function update() {
   change.className = 'change ' + (delta > 0 ? 'more' : delta < 0 ? 'less' : 'same')
   if (!i) {
    buy.textContent = order
-   box.disabled = !valid
-   if (valid) {
+   box.disabled = !stock
+   if (stock) {
     const note = document.createElement('span')
     note.className = 'pack-change'
     note.textContent = packNote
     change.append(note)
    }
   }
-  const selected = value + ' for the week with ' + names[dinner] + (i ? '' : '. ' + order)
+  const selected = value + ' for the week with ' + names[dinner] + (i ? '' : '. ' + purchase + order)
   box.setAttribute('aria-label', selected +
     '. Compared with ' + amount(totals[alt], unit || food) + ' for ' + names[alt] +
-    '. ' + usage + (!i && valid ? '. ' + packNote : ''))
+    '. ' + usage + (!i && stock ? '. ' + packNote : ''))
  })
  byId('changes').textContent = 'Use more of ' + more + ' ingredients, less of ' + less +
    ' and the same amount of ' + (rows.length - more - less) + '.'
@@ -293,11 +346,38 @@ function update() {
    difference(rows[1].totals[dinner] - rows[1].totals[alt], 'oz') + ' cooked chicken.'
 }
 options.forEach((button, i) => button.onclick = () => { dinner = i; update() })
-home.oninput = size.oninput = update
+for (const field of [home, size, bought, then]) field.oninput = update
+
+function expand(open) {
+ byId('past').hidden = !open
+ toggle.setAttribute('aria-expanded', open)
+}
+toggle.onclick = () => {
+ // Snapshot the pack size once. Changing a future pack never alters this trip.
+ if (bought.disabled) {
+  then.value = size.validity.valid ? size.value : ''
+  bought.disabled = then.disabled = false
+ }
+ if (!byId('past').hidden && bought.valueAsNumber === 0 && then.validity.valid) clearPurchase()
+ else expand(byId('past').hidden)
+ update()
+}
+function clearPurchase() {
+ bought.value = 0
+ then.value = ''
+ bought.disabled = then.disabled = true
+ expand(false)
+}
+byId('clear').onclick = () => {
+ clearPurchase()
+ update()
+ toggle.focus()
+}
 byId('reset').onclick = () => {
  dinner = 0
  home.value = 6
  size.value = 10
+ clearPurchase()
  rows.forEach(row => row.box.checked = false)
  update()
 }

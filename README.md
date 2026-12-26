@@ -4,13 +4,15 @@
 
 The ZIP contains just **five-nights.html**. Extract it, then double-click the file to use it offline. No account or feedback needed.
 
-<img src="five-nights.png" width="340" alt="Five dinners for four. With six tortillas at home and ten per pack, cheesy bean folds need 20 in total. Buy two packs and have six left. With chicken rice skillets, buy one pack and have four left.">
+<img src="five-nights.png" width="340" alt="Five dinners for four. Before buying, with six tortillas at home and ten per pack, cheesy bean folds need 20 in total. Buy two packs and have six left. With chicken rice skillets, buy one pack and have four left. Select Already bought packs? to enter an earlier purchase.">
 
 ### What changes on night five?
 
 Switch from **Cheesy bean folds** to **Chicken rice skillets**. For four people over five nights, tortillas drop from 20 to 12. With 6 at home and 10 per pack, buy **1 pack instead of 2**. Cooked chicken goes up from 12 to 24 oz and cooked rice from 4 to 8 cups. Fewer tortilla packs alone don’t tell you whether the whole basket costs less.
 
-Choose **See all 12** to compare the five-night totals and check off the amounts you’ve covered. Only tortillas use your stock and pack size. Print the selected menu and list before closing, or choose **Reset example** to start over.
+Choose **Already bought packs?** and keep **Before shopping** at 6. Enter 2 packs of 10. That gives you 26 tortillas for all five nights. Switch to chicken rice skillets and you need **0 more packs**, with **14 left**. Don’t subtract dinners already eaten. If you bought just 1 pack of 10 and go back to the folds, you’re 4 short. Set **Next pack size** to 8 and buy 1 more pack, leaving 4. The original pack still counts as 10.
+
+Choose **See all 12** to compare the five-night totals and check off the amounts you’ve covered. Only tortillas use your stock and pack sizes. Checks never record purchases. **Clear purchase** removes just the bought packs. Print the selected menu and list before closing, or choose **Reset example** to start over.
 
 Prefer a single HTML file? [Open the file page](five-nights.html) and choose **↓ Download raw file** or **… → Download** above the code. In Windows Edge, you can also Alt-click [the raw HTML](https://raw.githubusercontent.com/mjphd66-alt/three-dinner-planner/refs/heads/feature/family-basket-preview-4fd968/five-nights.html) to save it. A plain click on the raw HTML shows code.
 
