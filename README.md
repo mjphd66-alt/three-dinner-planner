@@ -6,11 +6,55 @@ The ZIP contains just **five-nights.html**. Extract it, then double-click the fi
 
 <img src="five-nights.png" width="340" alt="Five dinners for four. Before buying, with six tortillas at home and ten per pack, cheesy bean folds need 20 in total. Buy two packs and have six left. With chicken rice skillets, buy one pack and have four left. Select Already bought packs? to enter an earlier purchase.">
 
+### At the store
+
+You started with **6 tortillas** and bought **one 10-pack**. Now only **8-packs** are left. Does the 10-pack still count if you switch to **Chicken rice skillets** or go back to **Cheesy bean folds**?
+
+For each menu, how many tortillas are you short, how many more packs do you need, and how many tortillas will be left?
+
+<details>
+<summary><strong>Check your answer</strong></summary>
+
+Yes. Count **6 + 10 = 16 tortillas** for all five nights. Only **Next pack size** changes to 8.
+
+**Chicken rice skillets** need 12.<br>
+0 short · 0 more packs · **4 left**
+
+**Cheesy bean folds** need 20.<br>
+4 short · 1 more pack of 8 · **4 left**
+
+</details>
+
+<details>
+<summary><strong>Compare all 12 ingredients</strong></summary>
+
+**Cheesy bean folds → Chicken rice skillets** on night five. Read right to left to switch back. These totals cover five dinners for four before subtracting what you have.
+
+**More with skillets**<br>
+Cooked chicken 12 → 24 oz<br>
+Cooked rice 4 → 8 cups<br>
+Peas 2 → 3 cups<br>
+Diced peppers 1 → 2 cups
+
+**Less with skillets**<br>
+Tortillas 20 → 12<br>
+Shredded cheese 5 → 3 cups<br>
+Drained black beans 4 → 2 cups<br>
+Salsa 2 → 1 cup
+
+**Same for both**<br>
+Corn 2 cups<br>
+Dry pasta 12 oz<br>
+Tomato sauce 2 cups<br>
+Eggs 8
+
+</details>
+
 ### What changes on night five?
 
 Switch from **Cheesy bean folds** to **Chicken rice skillets**. For four people over five nights, tortillas drop from 20 to 12. With 6 at home and 10 per pack, buy **1 pack instead of 2**. Cooked chicken goes up from 12 to 24 oz and cooked rice from 4 to 8 cups. Fewer tortilla packs alone don’t tell you whether the whole basket costs less.
 
-Choose **Already bought packs?** and keep **Before shopping** at 6. Enter 2 packs of 10. That gives you 26 tortillas for all five nights. Switch to chicken rice skillets and you need **0 more packs**, with **14 left**. Don’t subtract dinners already eaten. If you bought just 1 pack of 10 and go back to the folds, you’re 4 short. Set **Next pack size** to 8 and buy 1 more pack, leaving 4. The original pack still counts as 10.
+Choose **Already bought packs?** and keep **Before shopping** at 6. Enter 2 packs of 10. That gives you 26 tortillas for all five nights. Switch to chicken rice skillets and you need **0 more packs**, with **14 left**. Don’t subtract dinners already eaten.
 
 Choose **See all 12** to compare the five-night totals and check off the amounts you’ve covered. Only tortillas use your stock and pack sizes. Checks never record purchases. **Clear purchase** removes just the bought packs. Print the selected menu and list before closing, or choose **Reset example** to start over.
 
