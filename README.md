@@ -1,12 +1,12 @@
-# Five dinners for four
+# Five dinners
 
-## [↓ Free HTML download](https://github.com/mjphd66-alt/three-dinner-planner/raw/refs/heads/feature/family-basket-preview-4fd968/five-nights.html)
+## [↓ Free HTML download](https://raw.githubusercontent.com/mjphd66-alt/three-dinner-planner/refs/heads/feature/family-basket-preview-4fd968/five-nights.html)
 
-**Hold Alt and click the link above** in Windows Edge, or right-click it and choose **Save link as**. A regular click can show code.
+**Alt-click** to save in Windows Edge. A plain click shows code.
 
-**On a phone or seeing code?** [Open GitHub’s file controls](five-nights.html). Above the code, choose **… → Download** or the **↓ Download raw file** button.
+**Other devices** — [Open the file](five-nights.html). Choose **↓** or **… → Download** above the code.
 
-Save **five-nights.html**, then double-click it to open in a browser. One file works offline. No account or feedback needed.
+Double-click **five-nights.html** to use offline. No account or feedback needed.
 
 <img src="five-nights.png" width="340" alt="Five dinners for four. With six tortillas at home and ten per pack, cheesy bean folds need 20 in total. Buy two packs and have six left. With chicken rice skillets, buy one pack and have four left.">
 
