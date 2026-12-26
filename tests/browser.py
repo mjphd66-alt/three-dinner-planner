@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class LocalHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         paths = {'/index.html', '/planner.html', '/pack-calculator.html',
-                 '/printable.html', '/eight-ingredients.pdf'}
+                 '/printable.html', '/eight-ingredients.pdf', '/feedback.html',
+                 '/five-nights.html'}
         if self.path.split('?')[0] not in paths:
             self.send_error(404)
             return
@@ -70,11 +71,48 @@ def exercise(browser, root, mobile, offline=False):
         page.goto(root + path)
         check_width()
 
+    open_page('five-nights.html')
+    assert find('form, a:not([href^="#"]), [src]').count() == 0
+    assert find('ol li').count() == 5 and find('#items label').count() == 12
+    assert find('#home').input_value() == '6' and find('#size').input_value() == '10'
+    assert find('#folds span').inner_text() == 'Need 20 · Short 14'
+    assert find('#folds b').inner_text() == 'Buy 2 packs · 6 left'
+    assert find('#rice span').inner_text() == 'Need 12 · Short 6'
+    assert find('#rice b').inner_text() == 'Buy 1 pack · 4 left'
+    boxes = find('#items input')
+    boxes.first.check()
+    boxes.nth(3).check()
+    find('#rice').click()
+    assert find('#last').inner_text() == 'Chicken rice skillets'
+    assert find('#rice').get_attribute('aria-pressed') == 'true'
+    assert not boxes.first.is_checked() and boxes.nth(3).is_checked()
+    assert 'Buy 1 pack of 10 · 4 left' in find('#items').inner_text()
+    assert '24 oz cooked chicken' in find('#items').inner_text()
+    find('#folds').click()
+    assert 'Buy 2 packs of 10 · 6 left' in find('#items').inner_text()
+    for field, value in [('#size', '0'), ('#home', ''), ('#size', '1.5'), ('#home', '-1')]:
+        find(field).fill(value)
+        assert find('#print').is_disabled() and boxes.first.is_disabled()
+        assert find('#warning').inner_text() and 'Buy' not in find('#items').inner_text()
+        find('#reset').click()
+    for have, size, result in [(0, 10, 'Buy 2 packs · 0 left'), (6, 7, 'Buy 2 packs · 0 left'),
+                               (19, 1, 'Buy 1 pack · 0 left'), (20, 8, 'No packs needed · 0 left'),
+                               (24, 10, 'No packs needed · 4 left')]:
+        find('#home').fill(str(have))
+        find('#size').fill(str(size))
+        assert find('#folds b').inner_text() == result
+        check_width()
+    find('#reset').click()
+    assert not find('#items input:checked').count()
+    assert find('#folds b').inner_text() == 'Buy 2 packs · 6 left'
+    assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
+    capture('five-nights')
+    print(width, 'five dinners, swap, stock, rounding and list checks OK')
+
     open_page('index.html')
     capture('home')
-    assert not find('a[href*="/four-weeks"]').count()
     find('a[href="printable.html"]').first.click()
-    assert 'Not for sale yet' in page.inner_text('body')
+    assert find('form, input[type=radio]').count() == 0
     assert find('a[href^=http]').count() == 0
     assert not find('input:checked').count()
     capture('preview')
@@ -90,7 +128,6 @@ def exercise(browser, root, mobile, offline=False):
         download = action.value
         assert download.suggested_filename == 'eight-ingredients.pdf'
         assert download.path().read_bytes() == (ROOT / 'eight-ingredients.pdf').read_bytes()
-    assert find('a[href*="/four-weeks"]').count() == 0
     assert find('#cards .food').count() == 8
     assert '$21.45' in find('#bill').inner_text()
     assert '$20.85' in find('#bill').inner_text() and '$0.60' in find('#bill').inner_text()
@@ -140,36 +177,13 @@ def exercise(browser, root, mobile, offline=False):
     find('#reset').click()
     assert '$21.45' in find('#bill').inner_text()
     assert find('#rows input:checked').count() == 0
-    page.evaluate("localStorage.setItem('supperSwap.printable.v1.USD500','yes')")
-    page.reload()
-    assert find('#summary').input_value() == ''
-    print(width, 'editable free sample, pack changes, coverage, invalid rows, text export, legacy choice isolation OK')
-    for answer in ('yes', 'maybe', 'no'):
-        find('input[value=' + answer + ']').check()
-        find('#reason').select_option('time')
-        find('#interest button').first.click()
-        assert 'Saved here only' in find('#status').inner_text()
-        expected_note = 'SS2 | SS-4W-3N-4P-v1 | USD 5.00 once | ' + answer + ' | time'
-        assert find('#summary').input_value() == expected_note
-        page.evaluate("""Object.defineProperty(navigator,'clipboard',{value:{
-            writeText: async t => {window.testCopy=t}
-        }, configurable: true})""")
-        find('#copyChoice').click()
-        assert page.evaluate('window.testCopy') == expected_note
-        if answer == 'yes':
-            find('#interest').scroll_into_view_if_needed()
-            capture('local-choice')
-        page.reload()
-        assert find('#interest input:checked').input_value() == answer
-    find('#clear').click()
-    page.reload()
-    assert not find('#interest input:checked').count()
-    assert find('#share').is_hidden() and find('#summary').input_value() == ''
-    assert page.evaluate("localStorage.getItem('supperSwap.printable.v1.USD500')") == 'yes'
-    print(width, 'sample bytes, local choices, fixed summary, copy, edit, reload, clear OK')
+    print(width, 'free worksheet, pack changes, coverage, invalid rows and text export OK')
 
+    open_page('feedback.html')
+    assert find('form, script').count() == 0
+    find('a[href="planner.html?menu=week"]').click()
+    assert find('article').count() == 5
     open_page('planner.html')
-    assert not find('a[href*="/four-weeks"]').count()
     find('.printWeek').click()
     assert '$21.45' in find('#bill').inner_text()
     open_page('planner.html')
@@ -284,9 +298,8 @@ def exercise(browser, root, mobile, offline=False):
           get(){throw new Error('storage disabled')}
         })""")
         open_page('printable.html')
-        find('input[value=yes]').check()
-        find('#interest button').first.click()
-        assert 'Could not save' in find('#status').inner_text()
+        assert 'Storage unavailable' in find('#store').inner_text()
+        assert '$21.45' in find('#bill').inner_text()
         open_page('planner.html')
         find('#shopList').click()
         assert find('#tripStorage').is_visible()

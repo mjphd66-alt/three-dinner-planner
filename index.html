@@ -24,7 +24,7 @@
 <label><input type="checkbox"><span>2 cups salsa</span></label>
 <button onclick="window.print()">Print meal plan</button><p><a href="Three-Dinners-QR.pdf" download>Get the one-page PDF</a></p></aside></section>
 <h3>What changed?</h3><p>Skip the pasta, tomato sauce and peas. Compared with the original three dinners, buy 8 more tortillas, 1 more cup of cheese, 2 more cups of beans and 1 more cup of salsa. This shortens the list from 10 ingredients to 7. The price depends on your store.</p>
-<footer><a href="planner.html">Start your own menu</a><p>Choose 2, 4 or 6 servings, subtract ingredients you already have and compare pack sizes. The five-night plan adds pasta and egg wraps. Each menu saves separately. No account required.</p><p><a href="planner.html" download>Save the free planner for offline use</a></p><div class="invite"><b>Already shopped?</b> <a href="feedback.html" target="_blank" rel="noopener noreferrer">Give feedback on the grocery list</a><br><small>Optional for adults. Opens a new tab. No list or recipes are sent.</small></div><div class="sharing">
+<footer><a href="planner.html">Start your own menu</a><p>Choose 2, 4 or 6 servings, subtract ingredients you already have and compare pack sizes. The five-night plan adds pasta and egg wraps. Each menu saves separately. No account required.</p><p><a href="planner.html" download>Save the free planner for offline use</a></p><div class="invite"><b>Already shopped?</b> <a href="feedback.html" target="_blank" rel="noopener noreferrer">Shopping list help</a><br><small>Opens local tips in a new tab.</small></div><div class="sharing">
 <p><a id="comparePacks" href="pack-calculator.html">Compare grocery pack prices and leftovers</a></p>
 <p><a href="pack-calculator.html" download>Save the calculator for offline use</a></p>
 <small>Save it next to planner.html to compare prices offline.</small>
@@ -43,7 +43,6 @@
 </div>
 </div>
 <script>
-if(location.protocol==='file:')document.querySelector('.invite a').href='https://mjphd66-alt.github.io/three-dinner-planner/feedback.html'
 document.getElementById('copyDemo').addEventListener('click',async()=>{
  const link='https://mjphd66-alt.github.io/three-dinner-planner/planner.html?menu=seven'
  const status=document.getElementById('copyResult')

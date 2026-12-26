@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Five dinners for four · How many tortillas?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ed;color:#183d35;font:17px/1.43 system-ui,sans-serif}
+main{margin:auto;max-width:960px;padding:28px 20px}
+header,footer,.actions,.top,li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid #bfc7b4;padding-bottom:16px;margin-bottom:22px}
+header b{font:bold 23px Georgia,serif}
+.tag{font-weight:750;font-size:13px;letter-spacing:.09em;color:#993c21}
+h1,h2,p,ol{margin:0}
+h1,h2{font:700 34px/1.06 Georgia,serif;letter-spacing:-.03em}
+h1{max-width:8em}
+h2{font-size:28px}
+.layout{display:grid;grid-template-columns:4fr 5fr;gap:28px;align-items:start}
+#compare,.pad{background:white;border-radius:22px;border:1px solid #d6dcca;padding:22px}
+.top{align-items:center;margin:7px 0 20px}
+svg{width:86px;flex:none}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inputs label,.prompt{font-weight:700}
+input,button{font:inherit;color:inherit;accent-color:#175347}
+input[type=number]{display:block;min-width:0;width:100%;border:1px solid #768e81;border-radius:10px;background:#fffefa;padding:8px 12px;margin-top:5px;font:bold 23px/1.3 system-ui}
+:focus-visible{outline:3px solid #be4919;outline-offset:3px}
+[aria-invalid=true]{border-color:#af351f!important}
+#warning{color:#9d321a;font-size:16px;margin-top:8px}
+.prompt{margin:18px 0 9px}
+button{border:0;background:none;padding:0;cursor:pointer}
+.choice{position:relative;text-align:left;display:block;width:100%;padding:12px 14px;border:2px solid #c4d2c8;border-radius:14px;background:#fff}
+.choice+.choice{margin-top:10px}
+.choice strong,.choice span,.choice b{display:block}
+.choice strong{font-size:18px;padding-right:22px}
+.choice span{font-variant-numeric:tabular-nums;margin:3px 0}
+.choice b{font:700 23px/1.25 Georgia,serif}
+.choice::after{content:"";position:absolute;right:12px;top:15px;border:2px solid #859a90;width:15px;height:15px;border-radius:50%}
+.choice[aria-pressed=true]{border-color:#15493f;background:#15493f;color:white}
+.choice[aria-pressed=true]::after{border-color:white;background:#f7c669;box-shadow:inset 0 0 0 3px #15493f}
+.choice:hover{border-color:#af501f}
+.actions{margin:15px 0 12px;flex-wrap:wrap}
+.actions button,.actions a{padding:10px 13px;border:1px solid #839b8a;border-radius:22px;color:inherit;font-weight:650;text-decoration:none;font-size:16px}
+.actions a{background:#f8ce79;border-color:#f8ce79}
+small,footer,.help{font-size:15px;line-height:1.45}
+.help{margin:8px 0 14px}
+ol{padding:0;list-style:none;counter-reset:night}
+li{counter-increment:night;border-top:1px solid #d8dfd3;padding:9px 0}
+li::before{content:counter(night);color:#934523;font-weight:700}
+li b{flex:1;font-weight:550}
+li span{white-space:nowrap}
+li:last-child b{font-weight:750}
+#math{padding:11px;border-radius:10px;background:#f8edcf;font-weight:650}
+#list{margin-top:23px;scroll-margin-top:15px}
+#items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}
+#items label{cursor:pointer;display:flex;align-items:center;gap:11px;min-height:46px;padding:8px 0;border-top:1px solid #cbd9cc;break-inside:avoid}
+#items label:first-child{grid-column:1/-1;font-weight:700}
+input[type=checkbox]{flex:none;width:21px;height:21px;margin:0}
+input:checked+span{text-decoration:line-through;color:#52685e}
+footer{flex-wrap:wrap;margin-top:17px}
+#print{font-weight:700;padding:11px 18px;background:#15493f;border-radius:30px;color:white}
+#print:disabled{opacity:.55;cursor:default}
+@media(max-width:770px){
+ main{max-width:540px;padding:14px 10px 26px}
+ header{margin:0 4px 14px;padding-bottom:11px}
+ .layout,#items{display:block}
+ #compare,.pad{padding:17px}
+ .choice{padding:12px}
+ h1{font-size:31px}
+ svg{width:70px}
+ .pad,#list{margin-top:16px}
+}
+@media(max-width:345px){#compare,.pad{padding:12px}.choice strong{font-size:16px}.inputs{gap:8px}svg{width:55px}}
+@media print{
+ @page{margin:0.55in}
+ body,main,.pad,#compare{background:white;padding:0;max-width:none;border:0;font-size:11pt}
+ header,.actions,.choice,svg,.prompt,.inputs,#print,aside small,footer,.help{display:none}
+ h1,h2{font-size:18pt;max-width:none}
+ .layout{display:block}
+ .top,.pad,#list{margin:8pt 0}
+ #items{display:grid;grid-template-columns:1fr 1fr}
+ li,#items label{min-height:0;padding:6pt 0}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>Supper Swap</b><span class="tag">OFFLINE LIST</span></header>
+<noscript>Open this file in a browser with JavaScript enabled to compare the menus.</noscript>
+<div class="layout">
+<aside>
+ <section id="compare" aria-labelledby="title">
+  <div class="tag">5 DINNERS &nbsp; / &nbsp; SERVES 4</div>
+  <div class="top">
+   <h1 id="title">How many tortillas?</h1>
+   <svg viewBox="0 0 100 86" aria-hidden="true">
+    <g stroke="#814020" stroke-width="2.5" fill="#edb45c">
+     <ellipse cx="49" cy="57" rx="44" ry="21"/>
+     <ellipse cx="52" cy="48" rx="44" ry="21"/>
+     <ellipse cx="47" cy="39" rx="44" ry="21"/>
+     <ellipse cx="50" cy="30" rx="44" ry="21" fill="#ffdc90"/>
+    </g>
+    <path fill="none" stroke="#bc6a32" stroke-width="5" stroke-linecap="round" d="M23 29l4 -2m12 10h3m-1 -17l5 1m13 10h2m8 -10h3m1 17l3 -1"/>
+   </svg>
+  </div>
+  <div class="inputs">
+   <label>At home<input type="number" id="home" value="6" min="0" max="999" required inputmode="numeric"></label>
+   <label>Per pack<input type="number" id="size" value="10" min="1" max="999" required inputmode="numeric"></label>
+  </div>
+  <p role="alert" id="warning"></p>
+  <p class="prompt">Pick dinner 5 to update your list</p>
+  <button class="choice" id="folds" aria-pressed="true"><strong>Cheesy bean folds</strong><span></span><b></b></button>
+  <button class="choice" id="rice" aria-pressed="false"><strong>Chicken rice skillets</strong><span></span><b></b></button>
+ </section>
+ <div class="actions"><button id="reset">Reset example</button><a href="#list">See list ↓</a></div>
+ <small>Only tortillas are counted in packs. Leftovers include any extras at home. No prices or savings are calculated.</small>
+</aside>
+<section class="pad">
+ <h2>Five nights for four</h2>
+ <p class="help">Tortillas per dinner for the whole family</p>
+ <ol>
+  <li><b>Chicken tacos</b><span>8</span></li>
+  <li><b>Black bean rice bowls</b><span>0</span></li>
+  <li><b>Tomato pasta &amp; peas</b><span>0</span></li>
+  <li><b>Pepper egg wraps</b><span>4</span></li>
+  <li><b id="last"></b><span id="portion"></span></li>
+ </ol>
+ <p id="math" role="status"></p>
+</section>
+</div>
+<section id="list" class="pad">
+ <h2>Shopping list</h2>
+ <p class="help">Other ingredients show the full amounts for five dinners. Check what you already have or pick up. Changed quantities clear their checks.</p>
+ <div id="items"></div>
+</section>
+<footer><span>Changes stay in this tab. Print a copy before closing or reloading.</span><button id="print">Print menu &amp; list</button></footer>
+</main>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+const home = byId('home'), size = byId('size')
+const options = [byId('folds'), byId('rice')]
+let dinner = 0
+
+// Totals for four from the two fixed menus, in the same order as the buttons.
+const amounts = [
+ ['12 oz cooked chicken', '24 oz cooked chicken'],
+ ['5 cups shredded cheese', '3 cups shredded cheese'],
+ ['2 cups corn', '2 cups corn'],
+ ['4 cups cooked rice', '8 cups cooked rice'],
+ ['4 cups drained black beans', '2 cups drained black beans'],
+ ['2 cups salsa', '1 cup salsa'],
+ ['12 oz dry pasta', '12 oz dry pasta'],
+ ['2 cups tomato sauce', '2 cups tomato sauce'],
+ ['2 cups peas', '3 cups peas'],
+ ['8 eggs', '8 eggs'],
+ ['1 cup diced peppers', '2 cups diced peppers']
+]
+const rows = Array.from({length: amounts.length + 1}, () => {
+ const label = document.createElement('label')
+ const box = document.createElement('input')
+ const text = document.createElement('span')
+ box.type = 'checkbox'
+ label.append(box, text)
+ byId('items').append(label)
+ return {box, text}
+})
+
+function update() {
+ const have = home.valueAsNumber, pack = size.valueAsNumber
+ const valid = home.validity.valid && size.validity.valid
+ for (const input of [home, size]) input.setAttribute('aria-invalid', !input.validity.valid)
+ byId('warning').textContent = valid ? '' : 'Use whole tortillas. Enter 0–999 at home and 1–999 per pack.'
+ byId('print').disabled = !valid
+ byId('last').textContent = options[dinner].querySelector('strong').textContent
+ byId('portion').textContent = dinner ? 0 : 8
+ let item = 'Tortillas · Check both numbers above.'
+ options.forEach((button, i) => {
+  const need = i ? 12 : 20
+  const gap = Math.max(0, need - have)
+  const packs = Math.ceil(gap / pack)
+  const left = have + packs * pack - need
+  const buy = packs ? 'Buy ' + packs + (packs === 1 ? ' pack' : ' packs') : 'No packs needed'
+  button.setAttribute('aria-pressed', i === dinner)
+  button.querySelector('span').textContent = valid ? 'Need ' + need + ' · Short ' + gap : 'Need ' + need
+  button.querySelector('b').textContent = valid ? buy + ' · ' + left + ' left' : 'Check quantities'
+  if (i !== dinner) return
+  byId('math').textContent = valid
+    ? need + ' needed − ' + have + ' at home = ' + gap + ' to buy before rounding.' : 'Check your tortilla quantities.'
+  if (valid && have > need) byId('math').textContent = need + ' needed · ' + have + ' at home. You have enough.'
+  if (valid) item = 'Tortillas · ' + buy + (packs ? ' of ' + pack : '') + ' · ' + left + ' left'
+ })
+ rows.forEach(({box, text}, i) => {
+  const value = i ? amounts[i - 1][dinner] : item
+  if (value !== text.textContent) box.checked = false
+  text.textContent = value
+  box.disabled = i === 0 && !valid
+ })
+}
+options.forEach((button, i) => button.onclick = () => { dinner = i; update() })
+home.oninput = size.oninput = update
+byId('reset').onclick = () => {
+ dinner = 0
+ home.value = 6
+ size.value = 10
+ rows.forEach(row => row.box.checked = false)
+ update()
+}
+byId('print').onclick = () => window.print()
+update()
+</script>
+</body>
+</html>

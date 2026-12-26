@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0 auto;padding:0 5% 48px;max-width:1080px;background:#fcfbf5;color:#16382f;font:17px/1.48 system-ui}
 a{color:inherit;text-underline-offset:4px}
-header,footer,.price,.receipt div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.receipt div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header{padding:22px 0;border-bottom:1px solid #b5c3b5}
 header a:first-child{font:bold 24px Georgia;text-decoration:none}
 section{display:grid;grid-template-columns:1.35fr 1fr;gap:6%;align-items:center;margin:42px 0}
@@ -27,37 +27,29 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #b532
 .receipt div{padding:10px 0;border-bottom:1px dashed #a8b69c}
 .receipt div:last-of-type{border-bottom:none;font-size:20px;font-weight:750}
 .receipt small{margin:8px 0}
-.offer{border-top:1px solid #b5c3b5;padding-top:32px;align-items:start}
-.price{justify-content:start;font-weight:650}
-.price span{background:#ffe1bd;border-radius:16px;padding:4px 12px;font-size:14px}
-form{border:1px solid #94a892;border-radius:16px;background:white;padding:20px}
-fieldset{padding:0;border:0;margin:0 0 12px;min-width:0}
-legend{padding:0;font-weight:700;margin-bottom:8px}
 label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 input{accent-color:#183e31;width:20px;height:20px}
-#clear{background:transparent;color:inherit;text-decoration:underline}
-#status{font-size:15px;margin:8px 0 0}
 footer{border-top:1px solid #b5c3b5;padding-top:20px;font-size:15px}
-@media(max-width:740px){section{display:block;margin:26px 0}.receipt,form{margin-top:22px;padding:16px}header{font-size:15px}header a:first-child{font-size:20px}}
-@media print{form,.cta,header,footer{display:none}}
+@media(max-width:740px){section{display:block;margin:26px 0}.receipt{margin-top:22px;padding:16px}header{font-size:15px}header a:first-child{font-size:20px}}
+@media print{.cta,header,footer{display:none}}
 
 [hidden]{display:none!important}
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
 .actions button:not(.primary){background:transparent;color:#173c31;border:1px solid #91a895}
 .actions button:not(.primary):hover{background:#e4efd9}
 button:disabled{opacity:.55;cursor:default}
-#basket,#offer,#list{border-top:1px solid #acbdad;padding-top:26px;scroll-margin-top:8px}
+#basket,#list{border-top:1px solid #acbdad;padding-top:26px;scroll-margin-top:8px}
 #bill{margin:22px 0 6px;background:#153d35;border-radius:15px;color:white;padding:16px 20px;font-variant-numeric:tabular-nums}
 #bill b{display:block;font:700 28px Georgia,serif}
-#basis,#store,#status,#copied{color:#813416;font-weight:650;margin:8px 0}
+#basis,#store,#copied{color:#813416;font-weight:650;margin:8px 0}
 #cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:16px;margin:20px 0}
 .food{background:#edf2df;border-radius:15px;padding:17px}
 .food h3{font-size:25px}
 .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
 .fields label{display:block;font-size:14px}
-input[type=number],textarea,select{display:block;width:100%;min-width:0;font:16px system-ui;height:auto;min-height:44px;border-radius:8px;border:1px solid #839d88;padding:7px;color:#173c31;background:white;margin:5px 0}
+input[type=number],textarea{display:block;width:100%;min-width:0;font:16px system-ui;height:auto;min-height:44px;border-radius:8px;border:1px solid #839d88;padding:7px;color:#173c31;background:white;margin:5px 0}
 textarea{margin:10px 0}
-input:invalid{border-color:#ac3c17}select{margin-bottom:12px}
+input:invalid{border-color:#ac3c17}
 .food output{font-weight:700}
 #rows label{font-size:16px;padding:10px 0;border-top:1px solid #ccdaca}
 #rows input{flex:none}
@@ -98,7 +90,7 @@ input:invalid{border-color:#ac3c17}select{margin-bottom:12px}
 </section>
 <div id="basket" hidden>
  <div class="tag">FREE SAMPLE &nbsp; / &nbsp; A SEPARATE LIST FOR FOUR</div>
- <h2>What would you pay?</h2>
+ <h2>What will the groceries cost?</h2>
  <p>Start with two pitas at home or clear the pantry. Adjust the pack size, USD price and what you have. This won’t change your other menus.</p>
  <div class="actions">
   <button id="two">Have two pitas</button><button id="empty">Empty pantry</button><button id="reset">Reset example</button>
@@ -108,7 +100,7 @@ input:invalid{border-color:#ac3c17}select{margin-bottom:12px}
  <small id="basis"></small>
  <small>Before tax. Oil, salt, pepper and water assumed at home. “Used” values only what you take from new packs. The rest is food left over, not savings. For cans use the labeled amount before draining. Oz means weight.</small>
  <div id="store" role="status"></div>
- <div class="actions screen"><a href="#list">Jump to my list</a><a href="#offer">Compare the four-week format</a></div>
+ <div class="actions screen"><a href="#list">Jump to my list</a></div>
  <div id="cards"></div>
  <div id="list">
   <div class="tag">FREE WEEK &nbsp; / &nbsp; THREE DINNERS FOR FOUR</div>
@@ -127,34 +119,6 @@ input:invalid{border-color:#ac3c17}select{margin-bottom:12px}
  </div>
 </div>
 <noscript>Enable JavaScript for the price worksheet. The complete free recipes and shopping sheet are in the PDF above.</noscript>
-<section class="offer" id="offer">
- <div>
-  <div class="tag">FOUR WEEKS &nbsp; / &nbsp; PAPER EDITION</div>
-  <h2>12 dinners to print</h2>
-  <p>Four three-night plans for four people. Each week pairs a grocery sheet with measured recipes and ideas for using the extras. A reusable worksheet lets you write in your own prices.</p>
-  <div class="price">Proposed US$5 once <span>Not for sale yet</span></div>
-  <p>SS-4W-3N-4P-v1 · 10-page US Letter PDF. Fixed portions. No interactive planner included. The free sample is a separate menu. Three- and five-night planning stays free.</p>
-  <small>No payment, preorder, subscription or waiting list. Feedback is optional.</small>
- </div>
- <form id="interest" hidden>
-  <fieldset>
-   <legend>Would you buy this 12-dinner PDF for US$5 once?</legend>
-   <label><input type="radio" name="answer" value="yes" required>Yes, at US$5</label>
-   <label><input type="radio" name="answer" value="maybe">I’d need more detail</label>
-   <label><input type="radio" name="answer" value="no">I’d stick with free</label>
-  </fieldset>
-  <label for="reason">Reason (optional)</label>
-  <select id="reason"><option value="none">No reason</option><option value="price">Price</option><option value="time">Time to plan</option><option value="waste">Using up food</option><option value="format">File format</option><option value="portions">Serving sizes</option></select>
-  <p><small>Save one choice in this browser. Nothing is sent. In a voluntary trial you can show the summary or copy it yourself. It contains only the version, offer, choice and reason.</small></p>
-  <div class="actions"><button class="primary">Save choice</button><button type="button" id="clear">Clear</button></div>
-  <div role="status" id="status"></div>
-  <div id="share" hidden>
-   <label for="summary">Your optional summary</label>
-   <textarea readonly id="summary" rows="3"></textarea>
-   <button type="button" id="copyChoice">Copy summary</button>
-  </div>
- </form>
-</section>
 </main>
 <footer><a href="planner.html">Plan three nights free</a><a href="planner.html?menu=week">Plan five nights free</a><a href="pack-calculator.html">Compare pack prices</a></footer>
 <script>
@@ -293,39 +257,4 @@ $('fileList').onclick=()=>{
 $('printList').onclick=()=>window.print()
 $('basket').hidden=false;sync()
 if(location.hash==='#basket')$('basket').scrollIntoView()
-const form=$('interest'),message=$('status')
-const sku='SS-4W-3N-4P-v1'
-const offer='USD 5.00 once'
-const key='ss.choice.2.'+sku+'.USD500'
-const allowed=['yes','maybe','no']
-const reasons=Array.from($('reason').options,o=>o.value)
-form.hidden=false
-function showChoice(value,reason,stored){
- form.elements.answer.value=value;$('reason').value=reason
- $('summary').value=['SS2',sku,offer,value,reason].join(' | ')
- $('share').hidden=false
- message.textContent=stored?'Saved here only. Nothing sent.':'Could not save on this device. Summary available in this tab. Nothing sent.'
-}
-try{
- const choice=JSON.parse(localStorage.getItem(key))
- if(allowed.includes(choice?.answer)&&reasons.includes(choice.reason))showChoice(choice.answer,choice.reason,true)
-}catch{message.textContent='Device storage unavailable. Nothing sent.'}
-form.onchange=()=>{$('share').hidden=true;$('summary').value='';message.textContent='Unsaved change. Save to update the summary. Nothing sent.'}
-form.onsubmit=e=>{
- e.preventDefault()
- const answer=form.elements.answer.value,reason=$('reason').value
- if(!allowed.includes(answer)||!reasons.includes(reason))return
- let stored=false
- try{localStorage.setItem(key,JSON.stringify({answer,reason}));stored=true}catch{}
- showChoice(answer,reason,stored)
-}
-$('clear').onclick=()=>{
- form.reset();$('share').hidden=true;$('summary').value=''
- try{localStorage.removeItem(key);message.textContent='Choice cleared here. Any copies remain separate.'}
- catch{message.textContent='Could not clear storage. A previous choice may return.'}
-}
-$('copyChoice').onclick=async()=>{
- try{await navigator.clipboard.writeText($('summary').value);message.textContent='Copied to your clipboard. Nothing sent.'}
- catch{$('summary').select();message.textContent='Copy the selected summary yourself. Nothing sent.'}
-}
 </script></body></html>
