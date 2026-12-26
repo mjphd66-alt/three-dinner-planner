@@ -58,9 +58,13 @@ For the original five dinners for four, 6 tortillas at home leave 14 to buy. At 
 
 **Shop by pack** starts a checklist with whole packs and line totals. Changes to prices or quantities leave a saved trip intact. Use **Start over** to refresh the current type of trip. Finish and clear a pack trip to go back to the quantity list. Pack edits save separately for each menu when browser storage works.
 
-## Print a week
+## Try the eight-ingredient week
 
-Open [the free week](printable.html) or [its two-page PDF](eight-ingredients.pdf). The separate four-week PDF is unavailable for purchase. The optional price question saves one choice on this browser only. Clearing it removes the choice. There is no payment or remote response collection on the preview page.
+Open the [free price worksheet](printable.html#basket) or print the [two-page recipe PDF](eight-ingredients.pdf). This separate three-dinner sample serves four. Its pantry and checked rows stay separate from the other menus. With two pitas on hand the example comes to $21.45, including $0.60 of unused dry orzo. Start with an empty pantry to see $24.15 instead. These are example US prices before tax. The extra food has value, with no savings implied.
+
+Enter usable quantities in the unit shown. For the sample's canned chickpeas only, the recipe uses whole 15 oz cans, so compare the labeled weight before draining. Adjust any quantities or USD prices and print, copy or save the resulting list as text. The two-page PDF keeps its original example prices.
+
+The optional question concerns just the proposed 12-dinner paper edition (SS-4W-3N-4P-v1). No purchase is available. Saving keeps your choice in this browser. You may show or copy a short versioned summary with a fixed optional reason. Neither your groceries nor your identity appear in it. Nothing is submitted. Clear removes your saved choice here, leaving any copies you already made alone.
 
 The original v1.4.0 release predates this estimate and printable. To use the new version offline from this branch, keep the HTML files and both free PDFs together, then open index.html. A copy of planner.html alone can plan and estimate packs.
 

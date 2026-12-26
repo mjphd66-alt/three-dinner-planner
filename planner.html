@@ -18,7 +18,7 @@
 <a id="longMenu" href="planner.html?menu=week">5 nights</a>
 </nav><p id="menuNote"></p>
 <section class="intro"><div><h1>Three dinners.<br><em>One shopping list.</em></h1>
-<p>Keep the dinners everyone likes. Swap one meal to shorten your shopping list.</p><a href="#meals">See dinners</a>　<a href="#list">Use what’s at home</a><p><a href="index.html">Print the sample menu</a> · <a class="printWeek" href="printable.html">Free printable week</a></p></div>
+<p>Keep the dinners everyone likes. Swap one meal to shorten your shopping list.</p><a href="#meals">See dinners</a>　<a href="#list">Use what’s at home</a><p><a href="index.html">Print the sample menu</a> · <a class="printWeek" href="printable.html">Price the free week</a></p></div>
 <div class="shortcut"><div class="row"><small>SHORTEN MY LIST</small><select aria-label="Which night can change?" id="flex"><option value="all">Any night</option><option value="0">Night 1 only</option><option value="1">Night 2 only</option><option value="2">Night 3 only</option></select></div>
 <h2 id="hint"></h2><p id="idea"></p><div id="diff"></div><details id="sizes"><summary>How much will be left?</summary><p>Pick one ingredient. Use your pack size and the same units as the list. We subtract what you have at home.</p><div class="sizefields"><label>Ingredient<select id="food"></select></label><label>Per pack<input id="size" type="number" inputmode="decimal" min="0.01" max="99999" step="0.01" placeholder="Size"></label></div><div id="amounts" role="status"></div></details><button id="accept" class="primary">Use this swap</button><button id="back" hidden>Undo</button><div id="result" role="status"></div></div></section>
 <div class="grid"><section><div class="row"><h2>Your dinners</h2><select id="people" aria-label="Servings per night"><option value="2">2 servings</option><option value="4" selected>4 servings</option><option value="6">6 servings</option></select></div>
@@ -107,7 +107,7 @@
  <button class="primary" id="packTrip" type="button">Shop by pack</button>
  <button id="basketPrint" type="button" onclick="window.print()">Print menu &amp; packs</button>
  <small id="basketNotice" role="status">A trip keeps its original list and checkmarks until you start over.</small>
- <p id="basketSample"><a href="printable.html">Try a free printable week with a pack-by-pack shopping list</a></p>
+ <p id="basketSample"><a href="printable.html">Price a separate free week and print its recipes</a></p>
 </details>
 <div class="offlineKit"><a id="kit" href="https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.4.0/Supper-Swap-Store.zip" rel="noreferrer">Download the original free kit (v1.4.0 ZIP)</a>
 <small>Includes three or five dinners, a store checklist, a pack calculator and a printable three-night PDF. Excludes the new pack estimate and printable week. Unzip and open index.html. GitHub counts downloads.</small></div><div class="invite"><b>Already shopped?</b> <a href="feedback.html" target="_blank" rel="noopener noreferrer">Give feedback on the grocery list</a><br><small>Optional for adults. Opens a new tab. No list or recipes are sent.</small></div><div class="sharing">
@@ -125,7 +125,7 @@
 <p>The five-night menu starts with chicken tacos, black bean rice bowls, tomato pasta with peas, pepper egg wraps and cheesy bean folds. For four people, the tacos use 8 tortillas, the wraps use 4 and the folds use 8. Have 6 at home? You need 14 more.</p>
 <p><a class="weekHere" href="planner.html?menu=week">Plan five dinners with one list</a></p>
 <p><a href="pack-calculator.html?example=tortillas">See why mixing packs saves 70¢</a></p>
-<small>The <a href="https://supper-swap-three.mattejay128.chatgpt.site/four-weeks?src=pages-three#weekStart" target="_blank" rel="noopener noreferrer">four-week preview on chatgpt.site</a> opens in a new tab. If it’s unavailable, you can still plan five dinners, check off groceries and compare prices here.</small>
+<small><a href="printable.html#basket">Price a separate three-night sample</a> or <a href="eight-ingredients.pdf">open the two-page recipe PDF</a>. No account required.</small>
 </div>
 </div>
 <script>

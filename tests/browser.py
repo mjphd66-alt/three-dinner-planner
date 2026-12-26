@@ -72,14 +72,15 @@ def exercise(browser, root, mobile, offline=False):
 
     open_page('index.html')
     capture('home')
+    assert not find('a[href*="/four-weeks"]').count()
     find('a[href="printable.html"]').first.click()
     assert 'Not for sale yet' in page.inner_text('body')
     assert find('a[href^=http]').count() == 0
     assert not find('input:checked').count()
     capture('preview')
     if offline:
-        assert 'Open the included PDF' in find('.cta').inner_text()
-        find('.cta').click()
+        assert 'Open the included PDF' in find('#sample').inner_text()
+        find('#sample').click()
         page.wait_for_url('**/eight-ingredients.pdf')
         assert (ROOT / 'eight-ingredients.pdf').read_bytes().startswith(b'%PDF')
         open_page('printable.html')
@@ -89,20 +90,88 @@ def exercise(browser, root, mobile, offline=False):
         download = action.value
         assert download.suggested_filename == 'eight-ingredients.pdf'
         assert download.path().read_bytes() == (ROOT / 'eight-ingredients.pdf').read_bytes()
+    assert find('a[href*="/four-weeks"]').count() == 0
+    assert find('#cards .food').count() == 8
+    assert '$21.45' in find('#bill').inner_text()
+    assert '$20.85' in find('#bill').inner_text() and '$0.60' in find('#bill').inner_text()
+    assert '4 oz left' in find('#rows label').nth(5).inner_text()
+    find('#empty').click()
+    assert '$24.15' in find('#bill').inner_text()
+    assert '4 count left' in find('#rows label').first.inner_text()
+    find('#two').click()
+    home, size, price = find('.food').first.locator('input').all()
+    size.fill('4')
+    price.fill('2.10')
+    assert '$22.95' in find('#bill').inner_text()
+    assert '$21.30' in find('#bill').inner_text() and '$1.65' in find('#bill').inner_text()
+    assert 'Edited price' in find('#rows label').first.inner_text()
+    find('#basket').evaluate('el => el.scrollIntoView()')
+    capture('sample-prices')
+    find('#rows input').first.check()
+    page.reload()
+    assert find('#rows input').first.is_checked()
+    assert '$22.95' in find('#total').inner_text()
+    with page.expect_download() as action:
+        find('#fileList').click()
+    note = action.value.path().read_text(encoding='utf8')
+    assert '$22.95' in note and '[x] Pocket pitas' in note
+    assert all(t in note for t in find('#rows span').all_inner_texts())
+    page.evaluate("""Object.defineProperty(navigator,'clipboard',{value:{
+        writeText: async t => {window.testCopy=t}
+    }})""")
+    find('#copyList').click()
+    assert page.evaluate('window.testCopy') == note
+    find('#list').evaluate('el => el.scrollIntoView()')
+    capture('sample-list')
+    for el, invalid in [(price, ''), (price, '-1'), (size, '1.5'), (home, '-1')]:
+        before = el.input_value()
+        el.fill(invalid)
+        assert find('#fileList').is_disabled() and find('#printList').is_disabled()
+        assert 'pending' in find('#bill').inner_text() and find('#rows input').count() == 0
+        el.fill(before)
+    home.fill('10')
+    assert '$18.75' in find('#bill').inner_text()
+    assert 'Covered' in find('#rows label').first.inner_text()
+    assert '2 count left' in find('#rows label').first.inner_text()
+    for row, qty in zip(find('.food').all(), [8, 45, 8, 10, 2, 12, 10, 12]):
+        row.locator('input').first.fill(str(qty))
+    assert 'Whole packs $0.00' in find('#bill').inner_text()
+    page.once('dialog', lambda d: d.accept())
+    find('#reset').click()
+    assert '$21.45' in find('#bill').inner_text()
+    assert find('#rows input:checked').count() == 0
+    page.evaluate("localStorage.setItem('supperSwap.printable.v1.USD500','yes')")
+    page.reload()
+    assert find('#summary').input_value() == ''
+    print(width, 'editable free sample, pack changes, coverage, invalid rows, text export, legacy choice isolation OK')
     for answer in ('yes', 'maybe', 'no'):
         find('input[value=' + answer + ']').check()
+        find('#reason').select_option('time')
         find('#interest button').first.click()
         assert 'Saved here only' in find('#status').inner_text()
+        expected_note = 'SS2 | SS-4W-3N-4P-v1 | USD 5.00 once | ' + answer + ' | time'
+        assert find('#summary').input_value() == expected_note
+        page.evaluate("""Object.defineProperty(navigator,'clipboard',{value:{
+            writeText: async t => {window.testCopy=t}
+        }, configurable: true})""")
+        find('#copyChoice').click()
+        assert page.evaluate('window.testCopy') == expected_note
         if answer == 'yes':
             find('#interest').scroll_into_view_if_needed()
             capture('local-choice')
         page.reload()
-        assert find('input:checked').input_value() == answer
+        assert find('#interest input:checked').input_value() == answer
     find('#clear').click()
     page.reload()
-    assert not find('input:checked').count()
-    print(width, 'sample bytes, unconfigured offer, local yes/maybe/no, edit, reload, clear OK')
+    assert not find('#interest input:checked').count()
+    assert find('#share').is_hidden() and find('#summary').input_value() == ''
+    assert page.evaluate("localStorage.getItem('supperSwap.printable.v1.USD500')") == 'yes'
+    print(width, 'sample bytes, local choices, fixed summary, copy, edit, reload, clear OK')
 
+    open_page('planner.html')
+    assert not find('a[href*="/four-weeks"]').count()
+    find('.printWeek').click()
+    assert '$21.45' in find('#bill').inner_text()
     open_page('planner.html')
     assert find('article').count() == 3
     assert find('#count').inner_text() == '10 items left'

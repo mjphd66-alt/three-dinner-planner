@@ -40,6 +40,38 @@ input{accent-color:#183e31;width:20px;height:20px}
 footer{border-top:1px solid #b5c3b5;padding-top:20px;font-size:15px}
 @media(max-width:740px){section{display:block;margin:26px 0}.receipt,form{margin-top:22px;padding:16px}header{font-size:15px}header a:first-child{font-size:20px}}
 @media print{form,.cta,header,footer{display:none}}
+
+[hidden]{display:none!important}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.actions button:not(.primary){background:transparent;color:#173c31;border:1px solid #91a895}
+.actions button:not(.primary):hover{background:#e4efd9}
+button:disabled{opacity:.55;cursor:default}
+#basket,#offer,#list{border-top:1px solid #acbdad;padding-top:26px;scroll-margin-top:8px}
+#bill{margin:22px 0 6px;background:#153d35;border-radius:15px;color:white;padding:16px 20px;font-variant-numeric:tabular-nums}
+#bill b{display:block;font:700 28px Georgia,serif}
+#basis,#store,#status,#copied{color:#813416;font-weight:650;margin:8px 0}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:16px;margin:20px 0}
+.food{background:#edf2df;border-radius:15px;padding:17px}
+.food h3{font-size:25px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.fields label{display:block;font-size:14px}
+input[type=number],textarea,select{display:block;width:100%;min-width:0;font:16px system-ui;height:auto;min-height:44px;border-radius:8px;border:1px solid #839d88;padding:7px;color:#173c31;background:white;margin:5px 0}
+textarea{margin:10px 0}
+input:invalid{border-color:#ac3c17}select{margin-bottom:12px}
+.food output{font-weight:700}
+#rows label{font-size:16px;padding:10px 0;border-top:1px solid #ccdaca}
+#rows input{flex:none}
+#rows input:checked+span{text-decoration:line-through}
+#total{font-weight:700;font-variant-numeric:tabular-nums}
+@media print{
+ @page{size:letter;margin:0.55in}
+ body{max-width:none;padding:0;font-size:11pt}
+ header,main>section,#basket>:not(#list),#list .actions,#copied,#manual,footer{display:none!important}
+ #list,#basket{padding:0;border:0}
+ #rows label{font-size:10pt;min-height:36px;break-inside:avoid}
+ #rows small,#list small{font-size:10pt}
+ h2{font-size:23pt}
+}
 </style>
 </head>
 <body>
@@ -47,77 +79,253 @@ footer{border-top:1px solid #b5c3b5;padding-top:20px;font-size:15px}
 <main>
 <section>
  <div>
-  <div class="tag">FREE WEEK &nbsp; / &nbsp; SERVES FOUR</div>
+  <div class="tag">FREE WEEK &nbsp; / &nbsp; 3 DINNERS FOR FOUR</div>
   <h1>Three dinners.<br><em>One bag of spinach.</em></h1>
-  <p>Split a 10 oz bag between smashed chickpea pitas, lemon orzo and crisp corn pockets. See what to buy, what to set aside and where the last handful goes.</p>
-  <a class="cta" href="eight-ingredients.pdf" download>Download the free week ↓</a>
-  <small><a href="eight-ingredients.pdf">Open PDF</a> · 2 US Letter pages · No email needed</small>
+  <p>Share 10 oz of spinach between smashed chickpea pitas, lemon orzo and crisp corn pockets. Price eight ingredients at your store.</p>
+  <a class="cta" href="#basket">Try your prices ↓</a>
+  <p><a id="sample" href="eight-ingredients.pdf" download>Download the free recipes</a> · <a id="open" href="eight-ingredients.pdf">Open PDF</a></p>
+  <small>2 US Letter pages · No signup or feedback required</small>
  </div>
- <aside class="receipt" aria-label="Sample calculation">
-  <span class="tag">INSIDE THE FREE WEEK</span>
-  <h3>Eight ingredients</h3>
-  <div><span>Pitas on hand</span><b>2 of 8</b></div>
-  <div><span>Buy one 6-pack</span><b>$2.70</b></div>
-  <div><span>Other seven items</span><b>$18.75</b></div>
-  <div><span>At checkout</span><span>$21.45</span></div>
-  <small>Illustrative USD prices before tax. Assumes oil, salt, pepper and water at home. Includes 4 oz of dry orzo left for soup.</small>
+ <aside class="receipt" aria-label="How the week fits together">
+  <span class="tag">SPINACH &nbsp; / &nbsp; 10 OZ</span>
+  <h3>Keep a handful for Friday</h3>
+  <div><span>1 · Chickpea pitas</span><b>3 oz</b></div>
+  <div><span>2 · Lemon orzo</span><b>5 oz</b></div>
+  <div><span>3 · Corn pockets</span><b>2 oz</b></div>
+  <div><span>Left in the bag</span><span>0 oz</span></div>
+  <small>Using the sample bag size. Change the size below to see what’s left in yours.</small>
  </aside>
 </section>
-<section class="offer">
+<div id="basket" hidden>
+ <div class="tag">FREE SAMPLE &nbsp; / &nbsp; A SEPARATE LIST FOR FOUR</div>
+ <h2>What would you pay?</h2>
+ <p>Start with two pitas at home or clear the pantry. Adjust the pack size, USD price and what you have. This won’t change your other menus.</p>
+ <div class="actions">
+  <button id="two">Have two pitas</button><button id="empty">Empty pantry</button><button id="reset">Reset example</button>
+ </div>
+ <small>Pantry buttons replace stock for all eight items and keep your pack sizes and prices. Changed rows lose their checks. Reset restores the sample and clears checks.</small>
+ <div id="bill" role="status"></div>
+ <small id="basis"></small>
+ <small>Before tax. Oil, salt, pepper and water assumed at home. “Used” values only what you take from new packs. The rest is food left over, not savings. For cans use the labeled amount before draining. Oz means weight.</small>
+ <div id="store" role="status"></div>
+ <div class="actions screen"><a href="#list">Jump to my list</a><a href="#offer">Compare the four-week format</a></div>
+ <div id="cards"></div>
+ <div id="list">
+  <div class="tag">FREE WEEK &nbsp; / &nbsp; THREE DINNERS FOR FOUR</div>
+  <h2>Take this list</h2>
+  <p id="total"></p>
+  <div id="rows"></div>
+  <small>USD before tax. Example labels are marked. Check items as you shop. A check doesn’t change your pantry.</small>
+  <div class="actions">
+   <button class="primary" id="copyList">Copy list</button>
+   <button id="fileList">Save .txt</button>
+   <button id="printList">Print list</button>
+   <a href="eight-ingredients.pdf">Recipe PDF</a>
+  </div>
+  <div id="copied" role="status"></div>
+  <textarea id="manual" aria-label="List to copy" hidden readonly></textarea>
+ </div>
+</div>
+<noscript>Enable JavaScript for the price worksheet. The complete free recipes and shopping sheet are in the PDF above.</noscript>
+<section class="offer" id="offer">
  <div>
-  <div class="tag">FOUR WEEKS &nbsp; / &nbsp; PRINTABLE PDF</div>
-  <h2>What’s for dinner next week?</h2>
-  <p>12 different dinners for four, grouped into four three-night plans. Each week pairs a pack-by-pack shopping sheet with recipes and ideas for the extra food. Includes a reusable worksheet.</p>
+  <div class="tag">FOUR WEEKS &nbsp; / &nbsp; PAPER EDITION</div>
+  <h2>12 dinners to print</h2>
+  <p>Four three-night plans for four people. Each week pairs a grocery sheet with measured recipes and ideas for using the extras. A reusable worksheet lets you write in your own prices.</p>
   <div class="price">Proposed US$5 once <span>Not for sale yet</span></div>
-  <p>The free week stands alone. The 10-page pack contains four other menus. No subscription or preorder. Three- and five-night planning stays free.</p>
+  <p>SS-4W-3N-4P-v1 · 10-page US Letter PDF. Fixed portions. No interactive planner included. The free sample is a separate menu. Three- and five-night planning stays free.</p>
+  <small>No payment, preorder, subscription or waiting list. Feedback is optional.</small>
  </div>
  <form id="interest" hidden>
   <fieldset>
-   <legend>After trying the free week, would you buy the four-week PDF for US$5?</legend>
+   <legend>Would you buy this 12-dinner PDF for US$5 once?</legend>
    <label><input type="radio" name="answer" value="yes" required>Yes, at US$5</label>
    <label><input type="radio" name="answer" value="maybe">I’d need more detail</label>
    <label><input type="radio" name="answer" value="no">I’d stick with free</label>
   </fieldset>
-  <small>Private note on this browser only. Nothing goes to the seller. No order, charge or waiting list.</small>
-  <p><button>Save on device</button> <button type="button" id="clear">Clear</button></p>
+  <label for="reason">Reason (optional)</label>
+  <select id="reason"><option value="none">No reason</option><option value="price">Price</option><option value="time">Time to plan</option><option value="waste">Using up food</option><option value="format">File format</option><option value="portions">Serving sizes</option></select>
+  <p><small>Save one choice in this browser. Nothing is sent. In a voluntary trial you can show the summary or copy it yourself. It contains only the version, offer, choice and reason.</small></p>
+  <div class="actions"><button class="primary">Save choice</button><button type="button" id="clear">Clear</button></div>
   <div role="status" id="status"></div>
+  <div id="share" hidden>
+   <label for="summary">Your optional summary</label>
+   <textarea readonly id="summary" rows="3"></textarea>
+   <button type="button" id="copyChoice">Copy summary</button>
+  </div>
  </form>
 </section>
 </main>
-<footer><a href="planner.html?menu=week">Plan five nights free</a><a href="pack-calculator.html">Compare pack prices</a></footer>
+<footer><a href="planner.html">Plan three nights free</a><a href="planner.html?menu=week">Plan five nights free</a><a href="pack-calculator.html">Compare pack prices</a></footer>
 <script>
+'use strict'
+const $=id=>document.getElementById(id)
 if(location.protocol==='file:'){
- const link=document.querySelector('a[download]')
- link.removeAttribute('download')
- link.textContent='Open the included PDF'
- link.nextElementSibling.textContent='eight-ingredients.pdf · 2 US Letter pages'
+ $('sample').removeAttribute('download')
+ $('sample').textContent='Open the included PDF'
+ $('open').replaceWith('eight-ingredients.pdf')
 }
-const form=document.getElementById('interest')
-const message=document.getElementById('status')
-const key='supperSwap.printable.v1.USD500'
-const values=['yes','maybe','no']
+// Keep the planner's integer pack calculation available when this file is saved by itself.
+function requiredHundredths(q){return Math.ceil(q*100-1e-8)}
+function packsFor(need,have,size){
+ const unitsNeeded=requiredHundredths(need), onHand=Math.round(100*have), per=Math.round(size*100)
+ if(!(per>0))return null
+ const packs=Math.ceil(Math.max(0,unitsNeeded-onHand)/per)
+ return {packs,left:(onHand+packs*per-unitsNeeded)/100}
+}
+
+// Food, unit, nightly quantities, example size and cents, idea for the extra.
+const foods=[
+ ['Pocket pitas','count',[4,0,4],6,270,'Toast wedges for dipping.'],
+ ['Chickpeas','oz',[30,0,15],15,115,'Mash drained beans for a spread.'],
+ ['Crumbled feta','oz',[2,3,3],8,420,'Scatter over a salad.'],
+ ['Baby spinach','oz',[3,5,2],10,270,'Wilt into soup.'],
+ ['Lemons','count',[1,1,0],1,60,'Squeeze over vegetables.'],
+ ['Dry orzo','oz',[0,12,0],16,240,'Simmer in soup until tender.'],
+ ['Grape tomatoes','oz',[0,10,0],10,300,'Halve for a salad.'],
+ ['Frozen corn','oz',[0,4,8],12,180,'Cook per bag and fold into rice.']
+]
+const listKey='ss.eight.free.1'
+const money=n=>'$'+(n/100).toFixed(2)
+const add=(a,b)=>a+b
+function example(){return foods.map((f,i)=>[i===0?'2':'0',String(f[3]),(f[4]/100).toFixed(2),false])}
+let data=example(),note=''
+function unavailable(){$('store').textContent='Storage unavailable. Keep this tab open and save a text copy.'}
+try{
+ const old=JSON.parse(localStorage.getItem(listKey))
+ if(Array.isArray(old)&&old.length===8&&old.every(r=>Array.isArray(r)&&r.length===4&&r.slice(0,3).every(v=>typeof v==='string')&&typeof r[3]==='boolean'))data=old
+}catch{unavailable()}
+function persist(){
+ try{localStorage.setItem(listKey,JSON.stringify(data));$('store').textContent='This sample saves separately in this browser.'}
+ catch{unavailable()}
+}
+const cards=foods.map(([food,unit,night],i)=>{
+ const el=document.createElement('div')
+ el.className='food'
+ const need=night.reduce(add)
+ el.innerHTML='<h3>'+food+'</h3><small>Need '+need+' '+unit+' · Nights 1–3: '+night.join(' / ')+(i===1?' (before draining)':'')+'</small><div class="fields"></div><output></output><small></small>'
+ const inputs=['At home','Per pack','Price ($)'].map((title,j)=>{
+  const label=document.createElement('label')
+  label.textContent=title
+  const input=document.createElement('input')
+  const whole=j!==2&&unit==='count'
+  input.type='number';input.inputMode=whole?'numeric':'decimal';input.required=true
+  input.step=whole?'1':'0.01';input.min=j===0?'0':input.step;input.max='9999.99'
+  input.setAttribute('aria-label',food+' · '+title)
+  input.oninput=()=>{data[i][j]=input.value;data[i][3]=false;calculate()}
+  label.append(input);el.querySelector('.fields').append(label)
+  return input
+ })
+ $('cards').append(el)
+ return {inputs,need,out:el.querySelector('output'),tip:el.lastElementChild}
+})
+function sync(){
+ cards.forEach(({inputs},i)=>inputs.forEach((el,j)=>el.value=data[i][j]))
+ calculate()
+}
+function pantry(have){
+ data.forEach((row,i)=>{
+  const next=i===0?String(have):'0'
+  if(row[0]!==next)row[3]=false
+  row[0]=next
+ })
+ sync()
+}
+$('two').onclick=()=>pantry(2)
+$('empty').onclick=()=>pantry(0)
+$('reset').onclick=()=>{if(confirm('Restore all eight example rows and clear sample checks?')){data=example();sync()}}
+function calculate(){
+ $('manual').hidden=true;$('copied').textContent=''
+ let total=0,used=0,invalid=0,examples=0,buy=0
+ const lines=[]
+ $('rows').replaceChildren()
+ cards.forEach(({inputs,need,out,tip},i)=>{
+  const [food,unit,,sampleSize,sampleCents,idea]=foods[i]
+  tip.textContent=''
+  if(inputs.some(el=>!el.validity.valid)){
+   out.textContent='Check this row. '+(unit==='count'?'Use whole pieces. ':'')+'Enter stock ≥ 0, size and USD price > 0, up to two decimals.'
+   invalid++
+   return
+  }
+  const [have,size,usd]=inputs.map(el=>el.valueAsNumber)
+  const cents=Math.round(usd*100),{packs,left}=packsFor(need,have,size)
+  const lineCost=cents*packs
+  const base=cents===sampleCents
+  if(base)examples++
+  total+=lineCost
+  used+=Math.max(0,Math.round(100*(need-have)))*cents/Math.round(size*100)
+  const label=(base?'Example price':'Edited price')+(size===sampleSize?'':' · Edited size')
+  const decision=packs?packs+' × '+size+' '+unit+' at '+money(cents)+' = '+money(lineCost):'Covered · $0.00'
+  const balance=left?left+' '+unit+' left. '+idea:'No extra.'
+  out.textContent=decision
+  tip.textContent=label+' · '+balance
+  const row=document.createElement('label'),box=document.createElement('input'),copy=document.createElement('span')
+  box.type='checkbox';box.disabled=!packs;box.checked=!!packs&&data[i][3]
+  const text=food+' · '+decision+' · '+label+' · '+balance
+  copy.textContent=text
+  box.onchange=()=>{data[i][3]=box.checked;calculate();$('rows').querySelectorAll('input')[i]?.focus({preventScroll:true})}
+  row.append(box,copy);$('rows').append(row)
+  lines.push((!packs?'[-] ':box.checked?'[x] ':'[ ] ')+text)
+  if(packs)buy++
+ })
+ const rounded=Math.round(used+1e-8)
+ const bill='Whole packs '+money(total),detail='Used '+money(rounded)+' · Extra '+money(total-rounded)
+ const basis=examples+' of 8 prices match the examples. Edited prices are your own entries.'
+ $('bill').innerHTML=invalid?'Total pending · Check '+invalid+' incomplete or invalid row(s).':'<b>'+bill+'</b>'+detail
+ $('basis').textContent=invalid?'Complete all rows to see your list.':basis
+ $('total').textContent=invalid?'List paused until all eight rows are valid.':bill+' · '+detail+' · '+buy+' items to buy'
+ if(invalid)$('rows').replaceChildren()
+ note=invalid?'':['Supper Swap · Free week · 3 dinners for four', $('total').textContent,'USD before tax. '+basis,...lines].join('\n')
+ for(const id of ['copyList','fileList','printList'])$(id).disabled=!!invalid
+ persist()
+}
+$('copyList').onclick=async()=>{
+ const text=note
+ try{await navigator.clipboard.writeText(text);$('copied').textContent='List copied.'}
+ catch{$('manual').hidden=false;$('manual').value=text;$('manual').select();$('copied').textContent='Copy the selected text.'}
+}
+$('fileList').onclick=()=>{
+ const a=document.createElement('a')
+ a.download='free-week-groceries.txt'
+ a.href=URL.createObjectURL(new Blob([note],{type:'text/plain;charset=utf-8'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('printList').onclick=()=>window.print()
+$('basket').hidden=false;sync()
+if(location.hash==='#basket')$('basket').scrollIntoView()
+const form=$('interest'),message=$('status')
+const sku='SS-4W-3N-4P-v1'
+const offer='USD 5.00 once'
+const key='ss.choice.2.'+sku+'.USD500'
+const allowed=['yes','maybe','no']
+const reasons=Array.from($('reason').options,o=>o.value)
 form.hidden=false
-function saved(value){
- form.elements.answer.value=value
- message.textContent='Saved here only · '+form.querySelector('input:checked').parentElement.textContent+'. Nothing sent.'
+function showChoice(value,reason,stored){
+ form.elements.answer.value=value;$('reason').value=reason
+ $('summary').value=['SS2',sku,offer,value,reason].join(' | ')
+ $('share').hidden=false
+ message.textContent=stored?'Saved here only. Nothing sent.':'Could not save on this device. Summary available in this tab. Nothing sent.'
 }
 try{
- const value=localStorage.getItem(key)
- if(values.includes(value))saved(value)
+ const choice=JSON.parse(localStorage.getItem(key))
+ if(allowed.includes(choice?.answer)&&reasons.includes(choice.reason))showChoice(choice.answer,choice.reason,true)
 }catch{message.textContent='Device storage unavailable. Nothing sent.'}
-form.onchange=()=>{message.textContent='Unsaved choice. Nothing sent.'}
-form.onsubmit=event=>{
- event.preventDefault()
- const value=form.elements.answer.value
- if(!values.includes(value))return
- try{localStorage.setItem(key,value);saved(value)}
- catch{message.textContent='Could not save on this device. Nothing sent.'}
+form.onchange=()=>{$('share').hidden=true;$('summary').value='';message.textContent='Unsaved change. Save to update the summary. Nothing sent.'}
+form.onsubmit=e=>{
+ e.preventDefault()
+ const answer=form.elements.answer.value,reason=$('reason').value
+ if(!allowed.includes(answer)||!reasons.includes(reason))return
+ let stored=false
+ try{localStorage.setItem(key,JSON.stringify({answer,reason}));stored=true}catch{}
+ showChoice(answer,reason,stored)
 }
-document.getElementById('clear').onclick=()=>{
- form.reset()
- try{localStorage.removeItem(key);message.textContent='Choice cleared. Nothing sent.'}
+$('clear').onclick=()=>{
+ form.reset();$('share').hidden=true;$('summary').value=''
+ try{localStorage.removeItem(key);message.textContent='Choice cleared here. Any copies remain separate.'}
  catch{message.textContent='Could not clear storage. A previous choice may return.'}
 }
-</script>
-</body>
-</html>
+$('copyChoice').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('summary').value);message.textContent='Copied to your clipboard. Nothing sent.'}
+ catch{$('summary').select();message.textContent='Copy the selected summary yourself. Nothing sent.'}
+}
+</script></body></html>
