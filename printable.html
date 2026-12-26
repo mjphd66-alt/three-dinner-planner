@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>A week in eight ingredients · Supper Swap</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 5% 48px;max-width:1080px;background:#fcfbf5;color:#16382f;font:17px/1.48 system-ui}
+a{color:inherit;text-underline-offset:4px}
+header,footer,.price,.receipt div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid #b5c3b5}
+header a:first-child{font:bold 24px Georgia;text-decoration:none}
+section{display:grid;grid-template-columns:1.35fr 1fr;gap:6%;align-items:center;margin:42px 0}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.04;letter-spacing:-.04em;margin:.32em 0}
+h1{font-size:clamp(42px,5.7vw,72px)} h2{font-size:clamp(32px,4vw,46px)} h3{font-size:28px}
+em,.tag{color:#a73318}
+.tag{font-size:13px;letter-spacing:.12em;font-weight:750}
+small{display:block;font-size:14px;line-height:1.5}
+.cta,button{display:inline-block;padding:12px 20px;border-radius:26px;font:600 16px/1.4 system-ui;color:white;background:#183e31;border:0;cursor:pointer;text-decoration:none}
+.cta{margin:4px 0 10px}
+.cta:hover,button:hover{background:#335844}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #b53219;outline-offset:3px}
+.receipt{background:#edf2df;padding:24px;border-radius:16px;font-variant-numeric:tabular-nums}
+.receipt div{padding:10px 0;border-bottom:1px dashed #a8b69c}
+.receipt div:last-of-type{border-bottom:none;font-size:20px;font-weight:750}
+.receipt small{margin:8px 0}
+.offer{border-top:1px solid #b5c3b5;padding-top:32px;align-items:start}
+.price{justify-content:start;font-weight:650}
+.price span{background:#ffe1bd;border-radius:16px;padding:4px 12px;font-size:14px}
+form{border:1px solid #94a892;border-radius:16px;background:white;padding:20px}
+fieldset{padding:0;border:0;margin:0 0 12px;min-width:0}
+legend{padding:0;font-weight:700;margin-bottom:8px}
+label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+input{accent-color:#183e31;width:20px;height:20px}
+#clear{background:transparent;color:inherit;text-decoration:underline}
+#status{font-size:15px;margin:8px 0 0}
+footer{border-top:1px solid #b5c3b5;padding-top:20px;font-size:15px}
+@media(max-width:740px){section{display:block;margin:26px 0}.receipt,form{margin-top:22px;padding:16px}header{font-size:15px}header a:first-child{font-size:20px}}
+@media print{form,.cta,header,footer{display:none}}
+</style>
+</head>
+<body>
+<header><a href="index.html">✳ Supper Swap</a><a href="planner.html">Free planner</a></header>
+<main>
+<section>
+ <div>
+  <div class="tag">FREE WEEK &nbsp; / &nbsp; SERVES FOUR</div>
+  <h1>Three dinners.<br><em>One bag of spinach.</em></h1>
+  <p>Split a 10 oz bag between smashed chickpea pitas, lemon orzo and crisp corn pockets. See what to buy, what to set aside and where the last handful goes.</p>
+  <a class="cta" href="eight-ingredients.pdf" download>Download the free week ↓</a>
+  <small><a href="eight-ingredients.pdf">Open PDF</a> · 2 US Letter pages · No email needed</small>
+ </div>
+ <aside class="receipt" aria-label="Sample calculation">
+  <span class="tag">INSIDE THE FREE WEEK</span>
+  <h3>Eight ingredients</h3>
+  <div><span>Pitas on hand</span><b>2 of 8</b></div>
+  <div><span>Buy one 6-pack</span><b>$2.70</b></div>
+  <div><span>Other seven items</span><b>$18.75</b></div>
+  <div><span>At checkout</span><span>$21.45</span></div>
+  <small>Illustrative USD prices before tax. Assumes oil, salt, pepper and water at home. Includes 4 oz of dry orzo left for soup.</small>
+ </aside>
+</section>
+<section class="offer">
+ <div>
+  <div class="tag">FOUR WEEKS &nbsp; / &nbsp; PRINTABLE PDF</div>
+  <h2>What’s for dinner next week?</h2>
+  <p>12 different dinners for four, grouped into four three-night plans. Each week pairs a pack-by-pack shopping sheet with recipes and ideas for the extra food. Includes a reusable worksheet.</p>
+  <div class="price">Proposed US$5 once <span>Not for sale yet</span></div>
+  <p>The free week stands alone. The 10-page pack contains four other menus. No subscription or preorder. Three- and five-night planning stays free.</p>
+ </div>
+ <form id="interest" hidden>
+  <fieldset>
+   <legend>After trying the free week, would you buy the four-week PDF for US$5?</legend>
+   <label><input type="radio" name="answer" value="yes" required>Yes, at US$5</label>
+   <label><input type="radio" name="answer" value="maybe">I’d need more detail</label>
+   <label><input type="radio" name="answer" value="no">I’d stick with free</label>
+  </fieldset>
+  <small>Private note on this browser only. Nothing goes to the seller. No order, charge or waiting list.</small>
+  <p><button>Save on device</button> <button type="button" id="clear">Clear</button></p>
+  <div role="status" id="status"></div>
+ </form>
+</section>
+</main>
+<footer><a href="planner.html?menu=week">Plan five nights free</a><a href="pack-calculator.html">Compare pack prices</a></footer>
+<script>
+if(location.protocol==='file:'){
+ const link=document.querySelector('a[download]')
+ link.removeAttribute('download')
+ link.textContent='Open the included PDF'
+ link.nextElementSibling.textContent='eight-ingredients.pdf · 2 US Letter pages'
+}
+const form=document.getElementById('interest')
+const message=document.getElementById('status')
+const key='supperSwap.printable.v1.USD500'
+const values=['yes','maybe','no']
+form.hidden=false
+function saved(value){
+ form.elements.answer.value=value
+ message.textContent='Saved here only · '+form.querySelector('input:checked').parentElement.textContent+'. Nothing sent.'
+}
+try{
+ const value=localStorage.getItem(key)
+ if(values.includes(value))saved(value)
+}catch{message.textContent='Device storage unavailable. Nothing sent.'}
+form.onchange=()=>{message.textContent='Unsaved choice. Nothing sent.'}
+form.onsubmit=event=>{
+ event.preventDefault()
+ const value=form.elements.answer.value
+ if(!values.includes(value))return
+ try{localStorage.setItem(key,value);saved(value)}
+ catch{message.textContent='Could not save on this device. Nothing sent.'}
+}
+document.getElementById('clear').onclick=()=>{
+ form.reset()
+ try{localStorage.removeItem(key);message.textContent='Choice cleared. Nothing sent.'}
+ catch{message.textContent='Could not clear storage. A previous choice may return.'}
+}
+</script>
+</body>
+</html>

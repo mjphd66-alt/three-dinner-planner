@@ -49,3 +49,21 @@ Extract the ZIP and open **index.html**. Keep the files together. The v1.4.0 kit
 Menus, recipes, pantry amounts and trip progress stay in browser storage when available. Copies on different devices or in different browsers do not sync. Planning and price comparison work offline. Quantities are estimates. The planner does not check allergies or medical diets.
 
 Adults can [report a technical issue](https://github.com/mjphd66-alt/three-dinner-planner/issues/new?template=planner.yml) or [suggest a feature](https://github.com/mjphd66-alt/three-dinner-planner/issues/new?template=suggest.yml). Your GitHub username and post will be public. Leave out personal details, screenshots, shopping lists and survey answers.
+
+## Estimate an entire basket
+
+Open **Estimate whole-pack costs** below the shopping list introduction. The estimate uses one size per ingredient, in recipe units. Adjust both the size and the illustrative USD price for your store. For cans, enter the usable yield after draining. For dry and cooked foods, match the form named in the recipe. The separate pack calculator can still compare two sizes.
+
+For the original five dinners for four, 6 tortillas at home leave 14 to buy. At the example prices, two 10-packs cost $5 and leave 6. With no other pantry stock, all 12 items cost $43.50 before tax, of which $37.36 is used from the new packs. This is a worked example, and prices vary. Unknown items need a size and price before a total is available.
+
+**Shop by pack** starts a checklist with whole packs and line totals. Changes to prices or quantities leave a saved trip intact. Use **Start over** to refresh the current type of trip. Finish and clear a pack trip to go back to the quantity list. Pack edits save separately for each menu when browser storage works.
+
+## Print a week
+
+Open [the free week](printable.html) or [its two-page PDF](eight-ingredients.pdf). The separate four-week PDF is unavailable for purchase. The optional price question saves one choice on this browser only. Clearing it removes the choice. There is no payment or remote response collection on the preview page.
+
+The original v1.4.0 release predates this estimate and printable. To use the new version offline from this branch, keep the HTML files and both free PDFs together, then open index.html. A copy of planner.html alone can plan and estimate packs.
+
+## Run the browser checks
+
+With Python, Playwright and Chromium installed, run `python tests/browser.py`. Set the environment variable `BROWSER_CHANNEL` to `msedge` to use installed Edge. Optional `SCREENSHOTS` names an existing output folder. The tests use disposable browser contexts, a temporary loopback server and offline files. They block external requests.

@@ -18,7 +18,7 @@
 <a id="longMenu" href="planner.html?menu=week">5 nights</a>
 </nav><p id="menuNote"></p>
 <section class="intro"><div><h1>Three dinners.<br><em>One shopping list.</em></h1>
-<p>Keep the dinners everyone likes. Swap one meal to shorten your shopping list.</p><a href="#meals">See dinners</a>　<a href="#list">Use what’s at home</a><p><a href="index.html">Print the sample menu</a></p></div>
+<p>Keep the dinners everyone likes. Swap one meal to shorten your shopping list.</p><a href="#meals">See dinners</a>　<a href="#list">Use what’s at home</a><p><a href="index.html">Print the sample menu</a> · <a class="printWeek" href="printable.html">Free printable week</a></p></div>
 <div class="shortcut"><div class="row"><small>SHORTEN MY LIST</small><select aria-label="Which night can change?" id="flex"><option value="all">Any night</option><option value="0">Night 1 only</option><option value="1">Night 2 only</option><option value="2">Night 3 only</option></select></div>
 <h2 id="hint"></h2><p id="idea"></p><div id="diff"></div><details id="sizes"><summary>How much will be left?</summary><p>Pick one ingredient. Use your pack size and the same units as the list. We subtract what you have at home.</p><div class="sizefields"><label>Ingredient<select id="food"></select></label><label>Per pack<input id="size" type="number" inputmode="decimal" min="0.01" max="99999" step="0.01" placeholder="Size"></label></div><div id="amounts" role="status"></div></details><button id="accept" class="primary">Use this swap</button><button id="back" hidden>Undo</button><div id="result" role="status"></div></div></section>
 <div class="grid"><section><div class="row"><h2>Your dinners</h2><select id="people" aria-label="Servings per night"><option value="2">2 servings</option><option value="4" selected>4 servings</option><option value="6">6 servings</option></select></div>
@@ -51,6 +51,7 @@
 @media(max-height:540px){#tripDialog[open]{display:block;overflow:auto}}
 @media print{#shopList,#shopHint,#tripDialog[open],#tripDialog::backdrop{display:none}}
 </style>
+<a href="#basket" id="basketLink">Estimate whole-pack costs</a>
 <button id="shopList" type="button" aria-haspopup="dialog">Shop this list</button>
 <small id="shopHint" role="status">Check off groceries at the store without changing your pantry.</small>
 <dialog id="tripDialog" aria-labelledby="tripTitle">
@@ -71,11 +72,48 @@
  </div>
 </dialog>
 <div id="items"></div><button class="primary" id="copy">Copy remaining list</button><div role="status" id="notice"></div><p class="packLink"><a href="pack-calculator.html">Compare two pack prices</a></p></aside></div>
-<div class="offlineKit"><a id="kit" href="https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.4.0/Supper-Swap-Store.zip" rel="noreferrer">Download the free offline kit (ZIP)</a>
-<small>Includes three or five dinners, a store checklist, a pack calculator and a printable three-night PDF. Unzip and open index.html. GitHub counts downloads.</small></div><div class="invite"><b>Already shopped?</b> <a href="feedback.html" target="_blank" rel="noopener noreferrer">Give feedback on the grocery list</a><br><small>Optional for adults. Opens a new tab. No list or recipes are sent.</small></div><div class="sharing">
+<style>
+#basket {margin:24px 0; padding:18px; border:1px solid #94a892; border-radius:18px; scroll-margin-top:10px}
+#basket summary {font:700 25px Georgia,serif;margin:0}
+#basket p {max-width:72ch}
+#basketRows {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:12px;margin:16px 0}
+.basketFood {padding:14px;background:#eef2dd;border-radius:12px;overflow-wrap:anywhere}
+.basketFood label {border:0;padding:5px 0}
+.basketFood small,#basket small {display:block;font-weight:400;margin:4px 0}
+.basketFood output {display:block;font-weight:650}
+.basketInputs {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#basketBill {border-left:5px solid #b53219;background:#fff1db;border-radius:5px;padding:12px 16px;margin:16px 0;font-variant-numeric:tabular-nums}
+#basketBill b {display:block;font-size:20px}
+#packTrip {margin:10px 0}
+#basketLink {display:block;margin-top:12px;font-weight:650}
+@media print {
+ #basketNotice,main>p:last-child,#basket:not([open]),#basketLink,#basketHelp,#packTrip,#basketSample,.basketInputs {display:none}
+ #basket {border:0;padding:0;break-before:page}
+ #basketRows {display:grid;grid-template-columns:1fr 1fr;font-size:13px;gap:5px 14px;line-height:1.25}
+ #basketRows small {font-size:12px;margin:2px 0}
+ #basketBill {padding:6px 12px;margin:10px 0}
+ .basketFood {padding:4px 0;break-inside:avoid;border-radius:0;border-bottom:1px solid #aaa}
+ .basketFood small {margin:0}
+}
+</style>
+<details id="basket">
+ <summary>What will whole packs cost?</summary>
+ <p id="basketHelp">One pack size per item. Start with the <b>made-up US prices</b> below and edit them to match your store. Enter usable amounts in the units shown, such as cups of drained beans per can, not the weight on the label. Edits save with this menu in this browser when storage is available.</p>
+ <div id="basketBill" role="status" aria-atomic="true"></div>
+ <small>USD before tax. Excludes staples, fees and discounts. Scaled amounts round up to hundredths. The amount used from new packs is priced proportionally. Food already at home adds no charge. Leftovers include any surplus at home.</small>
+ <small id="labelWarning" role="status"></small>
+ <small id="pantryExtra"></small>
+ <div id="basketRows"></div>
+ <button class="primary" id="packTrip" type="button">Shop by pack</button>
+ <button id="basketPrint" type="button" onclick="window.print()">Print menu &amp; packs</button>
+ <small id="basketNotice" role="status">A trip keeps its original list and checkmarks until you start over.</small>
+ <p id="basketSample"><a href="printable.html">Try a free printable week with a pack-by-pack shopping list</a></p>
+</details>
+<div class="offlineKit"><a id="kit" href="https://github.com/mjphd66-alt/three-dinner-planner/releases/download/free-v1.4.0/Supper-Swap-Store.zip" rel="noreferrer">Download the original free kit (v1.4.0 ZIP)</a>
+<small>Includes three or five dinners, a store checklist, a pack calculator and a printable three-night PDF. Excludes the new pack estimate and printable week. Unzip and open index.html. GitHub counts downloads.</small></div><div class="invite"><b>Already shopped?</b> <a href="feedback.html" target="_blank" rel="noopener noreferrer">Give feedback on the grocery list</a><br><small>Optional for adults. Opens a new tab. No list or recipes are sent.</small></div><div class="sharing">
 <p><a id="comparePacks" href="pack-calculator.html">Compare grocery pack prices and leftovers</a></p>
 <p><a href="pack-calculator.html" download>Save the calculator for offline use</a></p>
-<small>Save it next to planner.html to compare prices offline.</small>
+<small>Save related files next to planner.html for offline use.</small>
 <button type="button" id="copyDemo">Copy sample link</button>
 <span id="copyResult" role="status"></span>
 <small>Share the original three dinners. Your changes and pantry stay private.</small>
@@ -98,7 +136,7 @@ document.getElementById('copyDemo').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(link);status.textContent='Sample link copied.'}
  catch{const box=document.createElement('input');box.type='text';box.value=link;box.readOnly=true;box.setAttribute('aria-label','Sample link to copy');status.replaceChildren(box);box.focus();box.select()}
 })
-</script><p><a href="index.html">See the seven-ingredient menu</a> · <a href="planner.html" download>Save a copy for offline use</a></p></main><footer>For household planning only. No allergy screening or medical meal plans. This page works without a server. Your choices stay in this browser. <button id="reset">Reset menu</button></footer>
+</script><p><a href="index.html">See the seven-ingredient menu</a> · <a href="planner.html" download>Save a copy for offline use</a> · <a href="printable.html" download>Save preview</a> + <a href="eight-ingredients.pdf" download>free PDF</a></p></main><footer>For household planning only. No allergy screening or medical meal plans. This page works without a server. Your choices stay in this browser. <button id="reset">Reset menu</button></footer>
 <script>
 const $=id=>document.getElementById(id)
 const units=['tortillas','oz cooked chicken','cups shredded cheese','cups corn','cups cooked rice','cups drained black beans','cups salsa','oz dry pasta','cups tomato sauce','cups peas','eggs','cups diced peppers']
@@ -140,9 +178,11 @@ try{let v=JSON.parse(localStorage[storageKey]);if(v&&v.custom&&v.extra){units.pu
 if(v&&v.plan.length===weeks[0].length&&v.plan.every(i=>Number.isInteger(i)&&dishes[i])&&[2,4,6].includes(v.n)){plan=v.plan;n=v.n;bins=v.bins||{};pantry=v.pantry||{};if(!v.pantry)for(const [k,q] of Object.entries(totals()))if(v.done?.[k])pantry[k]=q;n=v.n;sent=v.sent}}catch{}
 function save(){try{localStorage[storageKey]=JSON.stringify({plan,pantry,bins,n,sent,week,weeks,custom:dishes.slice(base),extra:units.slice(unitBase)})}catch{$('notice').textContent='Storage unavailable. Copy your shopping list before leaving.'}}
 function totals(menu=plan){let t={};for(const i of menu)for(const [k,v] of Object.entries(dishes[i][2])) t[k]=(t[k]||0)+v*n/2;return t}
-function fmt(k,q){return (q>0&&q<.005?'<0.01':Number(q.toFixed(2)))+' '+(q===1?units[k].replace(/^cups/,'cup').replace(/^eggs/,'egg').replace(/^tortillas/,'tortilla'):units[k])}
+function fmt(k,q){return (q>0&&q<.005?'<0.01':requiredHundredths(q)/100)+' '+(q===1?units[k].replace(/^cups/,'cup').replace(/^eggs/,'egg').replace(/^tortillas/,'tortilla'):units[k])}
 function plate(c){return '<svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="43" fill="#d6e5ea"/><circle cx="45" cy="45" r="35" fill="white" stroke="#728f97"/><path fill="'+c+'" d="M18 42Q33 2 67 27Q84 62 47 74Q17 68 18 42"/><path fill="#ffecad" d="M27 33l22 23 15-25z"/><path stroke="white" fill="none" stroke-width="4" d="M29 50q9 18 26 10M29 29l25 14"/><path fill="#235b39" d="M43 38Q44 17 62 22Q59 36 43 38M43 38Q18 37 29 20Q41 23 43 38"/></svg>'}
-function missing(k,q){return Math.max(0,Number((q-(pantry[k]||0)).toFixed(2)))}
+// Round scaled recipe fractions up to a usable hundredth before subtracting stock.
+function requiredHundredths(q){return Math.ceil(q*100-1e-8)}
+function missing(k,q){return Math.max(0,requiredHundredths(q)-Math.round(100*(pantry[k]||0)))/100}
 let suggestion=null,appliedShortcut=false
 function compareOptions(){
  const before=totals(), keys=Object.keys(before)
@@ -168,12 +208,98 @@ function compareOptions(){
  return options.sort((a,b)=>a.next-b.next||a.newKinds-b.newKinds||b.night-a.night||a.more.length-b.more.length)
 }
 function packsFor(need,have,size){
- const unitsNeeded=Math.round(100*need), onHand=Math.round(100*have), per=Math.round(size*100)
+ const unitsNeeded=requiredHundredths(need), onHand=Math.round(100*have), per=Math.round(size*100)
  if(!(per>0))return null
  const packs=Math.ceil(Math.max(0,unitsNeeded-onHand)/per)
  return {packs,left:(onHand+packs*per-unitsNeeded)/100}
 }
 const sizes={}
+// Illustrative usable yields in the same units as the recipes. Prices are in cents.
+const storeExamples=[
+ [10,250,'Toast strips for soup.'],[12,650,'Fold into lunch wraps.'],
+ [2,280,'Melt over toast.'],[2,170,'Add to a bean salad.'],
+ [2,210,'Serve with a stir-fry.'],[1.5,110,'Mash for a dip.'],
+ [2,270,'Spoon over eggs.'],[16,190,'Save dry pasta for soup.'],
+ [2,200,'Spread on pita pizzas.'],[2,180,'Stir cooked peas into soup.'],
+ [12,360,'Make a scramble.'],[2,240,'Sauté for a sandwich.']
+]
+const labelKey=storageKey+'.packLabels1'
+const labels=new Map()
+try{
+ for(const [key,pair] of JSON.parse(localStorage.getItem(labelKey)||'[]')){
+  if(Array.isArray(pair)&&pair.length===2&&pair.every(v=>typeof v==='string'))labels.set(key,pair)
+ }
+}catch{$('labelWarning').textContent='Saved prices unavailable. Check labels before shopping.'}
+function saveLabels(){
+ try{
+  localStorage.setItem(labelKey,JSON.stringify([...labels]))
+  $('labelWarning').textContent=''
+ }catch{$('labelWarning').textContent='Could not save prices. Keep this tab open.'}
+}
+let packLines=[]
+const usd=cents=>'$'+(cents/100).toFixed(2)
+function drawBasket(){
+ const rows=[],extra=[]
+ for(const [k,q] of Object.entries(totals())){
+  if(!missing(k,q)){
+   const left=(Math.round(100*pantry[k])-requiredHundredths(q))/100
+   if(left>0)extra.push(fmt(k,left))
+   continue
+  }
+  const item=document.createElement('div')
+  item.className='basketFood'
+  const [size,price]=storeExamples[k]||[]
+  const [a,b]=labels.get(k)??[size??'',price? (price/100).toFixed(2):'']
+  const step=k==='0'||k==='10'?'1':'0.01'
+  item.innerHTML='<b>'+esc(units[k])+'</b><small>'+esc('Need '+fmt(k,q)+' · Have '+fmt(k,pantry[k]||0))+'</small>'+
+    '<div class="basketInputs"><label>Per pack<input type="number" inputmode="decimal" required min="'+step+'" max="99999" step="'+step+'"></label>'+
+    '<label>Price ($)<input type="number" inputmode="decimal" required min="0.01" max="9999.99" step="0.01"></label></div><output></output><small></small>'
+  const [per,cost]=item.querySelectorAll('input')
+  per.value=a;cost.value=b
+  per.setAttribute('aria-label','Per pack · '+units[k])
+  cost.setAttribute('aria-label','Pack price · '+units[k])
+  item.oninput=()=>{labels.set(k,[per.value,cost.value]);saveLabels();calculate()}
+  rows.push({item,k,q,per,cost})
+ }
+ $('pantryExtra').textContent=extra.length?'Already covered, with extra at home · '+extra.join(', '):''
+ $('basketRows').replaceChildren(...rows.map(r=>r.item))
+ calculate()
+
+ function calculate(){
+  let spend=0,used=0,incomplete=0
+  packLines=[]
+  for(const {item,k,q,per,cost} of rows){
+   const out=item.querySelector('output'),tip=item.lastElementChild
+   tip.textContent=''
+   if(!per.validity.valid||!cost.validity.valid){
+    out.textContent=per.step==='1'?'Enter whole pieces per pack and a positive USD price.':'Enter a positive size and price (up to two decimals).'
+    incomplete++
+    continue
+   }
+   const size=Number(per.value),price=Math.round(100*Number(cost.value))
+   const {packs,left}=packsFor(q,pantry[k]||0,size)
+   spend+=packs*price
+   used+=Math.round(100*missing(k,q))*price/Math.round(100*size)
+   const line=packs+(packs===1?' pack':' packs')+' × '+fmt(k,size)+' · '+usd(packs*price)
+   out.textContent=line+(price===storeExamples[k]?.[1]?' · Example price':'')
+   tip.textContent=left?fmt(k,left)+' left. '+(storeExamples[k]?.[2]||''):'No extra.'
+   packLines.push(out.textContent)
+  }
+  const bill=$('basketBill')
+  if(incomplete){
+   packLines=[]
+   bill.textContent='Total pending · '+incomplete+' item(s) need a valid pack size and price. You can still shop by quantity.'
+  }else{
+   bill.innerHTML='<b>Whole packs · '+usd(spend)+'</b>Used from new packs · '+usd(Math.round(used+1e-8))+
+    ' · Extra in those packs · '+usd(spend-Math.round(used+1e-8))
+  }
+  $('packTrip').disabled=!packLines.length
+  $('basketPrint').disabled=!!incomplete
+ }
+}
+$('basketLink').onclick=()=>{$('basket').open=true}
+if(location.hash==='#basket')$('basket').open=true
+
 function showPacks(){
  const key=$('food').value
  const input=$('size')
@@ -240,10 +366,11 @@ $('delta').textContent=old?(changes.length?'Change to shopping list · '+changes
 $('items').innerHTML=Object.keys(t).map(k=>'<div class="stock" id="stock'+k+'"><label><input type="checkbox" onchange="mark('+k+',this.checked)"><span></span><small></small></label><input aria-label="At home · '+esc(units[k])+'" type="number" placeholder="0" min="0" max="99999" step="0.01" value="'+(pantry[k]||'')+'" oninput="stock('+k+',this)" onblur="this.value=pantry['+k+']||0;update()"></div>').join('')
 update()}
 function stock(k,el){$('result').textContent='';if(!el.validity.valid){$('notice').textContent='Enter a non-negative number with up to two decimal places.';return;}pantry[k]=Number(el.value);$('delta').textContent='';update()}
-function mark(k,enough){$('result').textContent='';pantry[k]=enough?Math.ceil(totals()[k]*100)/100:0;$('stock'+k).lastChild.value=pantry[k];$('delta').textContent='';update()}
+function mark(k,enough){$('result').textContent='';pantry[k]=enough?requiredHundredths(totals()[k])/100:0;$('stock'+k).lastChild.value=pantry[k];$('delta').textContent='';update()}
 function remaining(){let t=totals();return Object.keys(t).filter(k=>missing(k,t[k])).map(k=>fmt(k,missing(k,t[k])))}
 function update(){
 advise()
+drawBasket()
 for(let [k,q] of Object.entries(totals())){
 let row=$('stock'+k),m=missing(k,q)
 row.classList.toggle('covered',!m);row.querySelector('input').checked=!m
@@ -254,7 +381,7 @@ let left=remaining().length;$('count').textContent=left===1?'1 item left':left+'
 $('undo').onclick=()=>{let old=totals();plan=previous;previous=null;render(old)}
 function swap(j){previous=[...plan];let old=totals(),i=plan[j];do{i=(i+1)%dishes.length}while(plan.includes(i));plan[j]=i;render(old);document.querySelectorAll('article button')[j].focus({preventScroll:true})}
 $('people').onchange=e=>{let old=totals();n=+e.target.value;render(old)}
-$('reset').onclick=()=>{if(!confirm('Clear this menu, shopping trip and saved recipes on this device?'))return;try{localStorage.removeItem(storageKey);localStorage.removeItem(storageKey+'.trip1')}catch{}location.reload()}
+$('reset').onclick=()=>{if(!confirm('Clear this menu, pack prices, shopping trip and saved recipes on this device?'))return;try{localStorage.removeItem(storageKey);localStorage.removeItem(storageKey+'.trip1');localStorage.removeItem(labelKey)}catch{}location.reload()}
 $('copy').onclick=async()=>{let s=remaining().join('\n');if(!s)return $('notice').textContent='All done!';try{await navigator.clipboard.writeText(s);$('notice').textContent='Copied!'}catch{prompt('Copy your list',s)}}
 if(!demo)$(fullWeek?'longMenu':'shortMenu').setAttribute('aria-current','page')
 $('menuNote').textContent=demo?'Sample workspace · Changes here leave your other menus untouched.':'Each menu saves separately in this browser.'
@@ -295,8 +422,12 @@ render();row()
  }
  function showTrip(){
   review(false)
-  const live=remaining()
+  const byPack=!!rows[0]?.byPack
+  const live=byPack?packLines:remaining()
+  $('tripTitle').textContent=byPack?'Pack checklist':'Store checklist'
   $('tripWarning').textContent=live.length?'Your plan changed. Start over to use the new list and clear checks.':'The current menu needs no groceries. Finish shopping to clear this trip.'
+  if(byPack&&!live.length&&remaining().length)$('tripWarning').textContent='Pack sizes or prices are missing. Close and complete the estimate first.'
+  if(byPack&&live.length)$('tripWarning').textContent='Pack estimate changed. Start over to use the new prices and quantities and clear checks.'
   $('tripRestart').disabled=!live.length
   $('tripWarning').hidden=live.length===rows.length&&rows.every((r,i)=>r.text===live[i])
   $('tripItems').replaceChildren(...rows.map(row=>{
@@ -310,17 +441,24 @@ render();row()
   progress()
   if(!dialog.open)dialog.showModal()
  }
- function begin(){
-  const items=remaining()
+ function begin(byPack=false){
+  const items=byPack?packLines:remaining()
   if(!items.length){hint.textContent='Your pantry covers this menu. There is nothing to buy.';return}
-  rows=items.map(text=>({text,checked:false}))
+  rows=items.map(text=>({text,checked:false,byPack}))
   saveTrip();showTrip()
  }
  start.onclick=()=>rows.length?showTrip():begin()
+ $('packTrip').onclick=()=>{
+  if(rows.length){
+   if(rows[0].byPack)return showTrip()
+   if(!confirm('Replace your quantity checklist with whole packs and clear checks?'))return
+  }
+  begin(true)
+ }
  new MutationObserver(()=>{if(!rows.length)hint.textContent=originalHint}).observe($('count'),{childList:true})
  $('tripClose').onclick=()=>dialog.close()
  $('tripRestart').onclick=()=>{
-  if(confirm('Replace this trip with the current shopping list and clear all checks?'))begin()
+  if(confirm('Replace this trip with the current shopping list and clear all checks?'))begin(!!rows[0]?.byPack)
  }
  $('tripFinish').onclick=()=>{review(true);$('tripFeedback').focus()}
  $('tripBack').onclick=()=>{review(false);$('tripFinish').focus()}
