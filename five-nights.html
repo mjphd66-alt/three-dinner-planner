@@ -31,7 +31,11 @@ svg{width:86px;flex:none}
 #past{padding-bottom:12px}
 #past p{margin-top:8px}
 #record:not(:empty){white-space:pre-line;border-left:3px solid #c88323;padding:7px 10px;background:#f8edcf;font-weight:650}
-#clear{color:#913b22;text-decoration:underline;text-underline-offset:3px}
+#second{border-top:1px solid #bfc7b4;margin-top:10px}
+#second .inputs{margin-top:7px}
+#addSize{display:block;color:#15493f;text-decoration:underline;text-underline-offset:3px}
+#addSize[hidden]{display:none}
+#clear,#removeSize{color:#913b22;text-decoration:underline;text-underline-offset:3px}
 #counted:not(:empty){display:block;font-size:15px;font-weight:500;margin:2px 0}
 .inputs label,.prompt{font-weight:700}
 input,button{font:inherit;color:inherit;accent-color:#175347}
@@ -154,9 +158,18 @@ footer{flex-wrap:wrap;margin-top:17px}
      <label>Packs bought<input type="number" id="bought" value="0" min="0" max="999" required inputmode="numeric" aria-describedby="basis warning" disabled></label>
      <label>Per pack then<input type="number" id="then" min="1" max="999" required inputmode="numeric" aria-describedby="basis warning" disabled></label>
     </div>
+    <div id="second" hidden>
+     <p id="extraHelp">Count each pack once. Add only the extra packs you’ve already bought.</p>
+     <div class="inputs">
+      <label>Extra packs bought<input type="number" id="extra" value="0" min="0" max="999" required inputmode="numeric" aria-describedby="extraHelp warning" disabled></label>
+      <label>Per extra pack<input type="number" id="extraSize" min="1" max="999" required inputmode="numeric" aria-describedby="extraHelp warning" disabled></label>
+     </div>
+     <button id="removeSize">Remove extra packs</button>
+    </div>
     <p id="basis">Use your starting count before this trip. Don’t add these packs to it or subtract tortillas already eaten. The next pack size won’t change this record.</p>
    </div>
    <p id="record" role="status"></p>
+   <button id="addSize" aria-controls="second" hidden>Bought more packs?</button>
    <button id="clear" hidden>Clear purchase</button>
   </div>
   <p role="alert" id="warning"></p>
@@ -203,6 +216,8 @@ const byId = id => document.getElementById(id)
 const home = byId('home'), size = byId('size')
 const options = [byId('folds'), byId('rice')]
 const bought = byId('bought'), then = byId('then'), toggle = byId('toggle')
+const extra = byId('extra'), extraSize = byId('extraSize')
+const purchaseRows = [[bought, then], [extra, extraSize]]
 let dinner = 0
 
 // Five-night totals for four. The same pair feeds both the list and comparison.
@@ -254,25 +269,31 @@ const rows = ingredients.map(([food, unit, ...totals], i) => {
 // The starting stock is from before the trip. Compare it with all five dinners.
 function supply() {
  const active = !bought.disabled
- const fields = active ? [home, size, bought, then] : [home, size]
+ const entries = purchaseRows.filter(([qty]) => !qty.disabled)
+ const fields = [home, size, ...entries.flat()]
  for (const field of fields) field.setAttribute('aria-invalid', !field.validity.valid)
  const bad = fields.find(field => !field.validity.valid)
  byId('warning').textContent = bad
    ? bad.labels[0].textContent + ' needs a whole number from ' + bad.min + ' to ' + bad.max + '.' : ''
- const recorded = active && bought.validity.valid && then.validity.valid
- const count = recorded ? bought.valueAsNumber : 0
- const pieces = count ? count * then.valueAsNumber : 0
+ const recorded = active && entries.every(([qty, per]) => qty.validity.valid && per.validity.valid)
+ const packs = recorded ? entries.filter(([qty]) => qty.valueAsNumber > 0) : []
+ const pieces = packs.reduce((sum, [qty, per]) => sum + qty.valueAsNumber * per.valueAsNumber, 0)
  const start = home.valueAsNumber
  const total = start + pieces
- const receipt = count ? count + (count === 1 ? ' pack' : ' packs') + ' × ' + then.valueAsNumber + ' = ' + pieces + (pieces === 1 ? ' tortilla' : ' tortillas') : ''
- const tally = count && home.validity.valid ? start + ' + ' + pieces + ' = ' + total + ' for five nights.' : ''
- byId('record').textContent = active && !recorded ? 'Check the packs bought and their original size.'
-   : count ? 'Bought ' + receipt + '.\n' + tally : ''
+ const breakdown = packs.map(([qty, per]) =>
+   qty.valueAsNumber + (qty.valueAsNumber === 1 ? ' pack' : ' packs') + ' × ' + per.valueAsNumber
+ ).join(' + ')
+ const receipt = pieces ? breakdown + ' = ' + pieces + (pieces === 1 ? ' tortilla' : ' tortillas') : ''
+ const tally = pieces && home.validity.valid ? start + ' + ' + pieces + ' = ' + total + ' for five nights.' : ''
+ byId('record').textContent = active && !recorded ? 'Check the packs bought and their sizes.'
+   : pieces ? 'Bought ' + receipt + '.\n' + tally : ''
  toggle.textContent = !byId('past').hidden ? 'Hide purchase details'
-   : active && (!recorded || count) ? 'Edit packs bought' : 'Already bought packs?'
- byId('clear').hidden = !active || (byId('past').hidden && recorded && !count)
+   : active && (!recorded || pieces) ? 'Edit packs bought' : 'Already bought packs?'
+ byId('addSize').hidden = !pieces || !extra.disabled
+ byId('clear').hidden = !active || (byId('past').hidden && recorded && !pieces)
+ byId('clear').textContent = extra.disabled ? 'Clear purchase' : 'Clear all purchases'
  byId('print').disabled = !!bad
- byId('counted').textContent = !bad && count ? start + ' to start + ' + pieces + ' bought = ' + total + '.' : ''
+ byId('counted').textContent = !bad && pieces ? start + ' to start + ' + pieces + ' bought = ' + total + '.' : ''
  return bad ? null : {total, pack: size.valueAsNumber, receipt, tally}
 }
 
@@ -346,7 +367,7 @@ function update() {
    difference(rows[1].totals[dinner] - rows[1].totals[alt], 'oz') + ' cooked chicken.'
 }
 options.forEach((button, i) => button.onclick = () => { dinner = i; update() })
-for (const field of [home, size, bought, then]) field.oninput = update
+for (const field of [home, size, ...purchaseRows.flat()]) field.oninput = update
 
 function expand(open) {
  byId('past').hidden = !open
@@ -358,11 +379,35 @@ toggle.onclick = () => {
   then.value = size.validity.valid ? size.value : ''
   bought.disabled = then.disabled = false
  }
- if (!byId('past').hidden && bought.valueAsNumber === 0 && then.validity.valid) clearPurchase()
+ if (!byId('past').hidden && !extra.disabled && extra.valueAsNumber === 0 && extraSize.validity.valid) clearExtra()
+ if (!byId('past').hidden && extra.disabled && bought.valueAsNumber === 0 && then.validity.valid) clearPurchase()
  else expand(byId('past').hidden)
  update()
 }
+byId('addSize').onclick = () => {
+ // Suggest today's size once. Only an explicit quantity counts as purchased.
+ extraSize.value = size.validity.valid ? size.value : ''
+ extra.disabled = extraSize.disabled = false
+ byId('second').hidden = false
+ expand(true)
+ update()
+ extra.focus()
+ extra.select()
+}
+function clearExtra() {
+ extra.value = 0
+ extraSize.value = ''
+ extra.disabled = extraSize.disabled = true
+ byId('second').hidden = true
+}
+byId('removeSize').onclick = () => {
+ clearExtra()
+ update()
+ if (byId('addSize').hidden) bought.focus()
+ else byId('addSize').focus()
+}
 function clearPurchase() {
+ clearExtra()
  bought.value = 0
  then.value = ''
  bought.disabled = then.disabled = true

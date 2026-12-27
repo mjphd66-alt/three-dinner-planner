@@ -23,6 +23,8 @@ Yes. Count **6 + 10 = 16 tortillas** for all five nights. Only **Next pack size*
 **Cheesy bean folds** need 20.<br>
 4 short · 1 more pack of 8 · **4 left**
 
+**Bought that 8-pack?** Use **Already bought packs?** to record **1 pack of 10**. Choose **Bought more packs?** and enter **1** extra pack of **8**. You now have 6 + 10 + 8 = **24 tortillas** for the week. Switch to the skillets and you’ll have **12 left**.
+
 </details>
 
 <details>

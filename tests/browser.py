@@ -166,6 +166,43 @@ def exercise(browser, root, mobile, offline=False):
     assert find('#past').is_hidden() and not find('#record').inner_text()
     assert find('#folds b').inner_text() == 'Buy 2 packs · 6 left'
     assert not find('#items input:checked').count()
+    # Recording the top-up is separate from checking a row or changing the next size.
+    find('#toggle').press('Enter')
+    find('#bought').fill('1')
+    find('#size').fill('8')
+    find('#toggle').press('Space')
+    boxes.first.check()
+    boxes.nth(3).check()
+    find('#addSize').press('Enter')
+    assert find('#extra:focus').count() and find('#extra').input_value() == '0'
+    assert find('#extraSize').input_value() == '8' and boxes.first.is_checked()
+    assert '1 more pack of 8' in find('.buy').inner_text()
+    find('#extra').fill('1')
+    assert not boxes.first.is_checked() and boxes.nth(3).is_checked()
+    assert find('#addSize').is_hidden()
+    find('#toggle').click()
+    assert '1 pack × 10 + 1 pack × 8 = 18 tortillas' in find('#record').inner_text()
+    assert find('.buy').inner_text() == 'Short 0 · 0 more packs · 4 left'
+    find('#rice').click()
+    find('#size').fill('6')
+    assert '6 + 18 = 24' in find('#math').inner_text()
+    assert find('.buy').inner_text() == 'Short 0 · 0 more packs · 12 left'
+    find('#folds').click()
+    find('#toggle').click()
+    find('#extraSize').fill('0')
+    assert find('#print').is_disabled() and boxes.first.is_disabled()
+    assert 'left' not in find('.buy').inner_text()
+    find('#removeSize').press('Space')
+    assert find('#addSize:focus').count() and find('#then').input_value() == '10'
+    assert find('.buy').inner_text() == 'Short 4 · 1 more pack of 6 · 2 left'
+    assert boxes.nth(3).is_checked()
+    find('#addSize').click()
+    assert find('#extraSize').input_value() == '6'
+    find('#extra').fill('2')
+    find('#clear').click()
+    assert find('#extra').is_disabled() and not find('#record').inner_text()
+    assert boxes.nth(3).is_checked()
+    find('#reset').click()
     capture('five-nights')
     print(width, 'five dinners, swap, stock, rounding and list checks OK')
 
